@@ -22,7 +22,7 @@
   <a href="exemplo/arvore.png"><img src="exemplo/arvore.png" width="73%" alt="Ampliar a árvore radial da família do Vale, com os ramos em cores diferentes"></a>
 </p>
 
-<p align="center"><em>Família do Vale · Demonstração fictícia · 6 pessoas, 2 capítulos e 7 páginas</em></p>
+<p align="center"><em>Família do Vale · Demonstração fictícia · 6 pessoas, 2 capítulos e 8 páginas</em></p>
 
 **E quando falta uma prova?** Duas vizinhas se chamavam Luzia Ribeiro. A linha tracejada entre Eva e Luzia indica que a filiação ainda é uma hipótese. O próximo passo é procurar o registro de nascimento de Eva e conferir o nome da mãe.
 
@@ -37,7 +37,7 @@ Com a Ancestrama, você pode partir de uma foto, de uma história ou de uma pesq
 
 ## Como começar
 
-1. **Instale a skill.** Extraia o ZIP e coloque a pasta `ancestrama` no diretório de skills do seu agente. Se o GitHub acrescentou um sufixo ao nome da pasta, remova-o. O arquivo [SKILL.md](SKILL.md) deve ficar diretamente dentro de `ancestrama`.
+1. **[Baixe a Ancestrama](https://github.com/marcelguinther/ancestrama/releases/latest/download/ancestrama.zip).** Extraia o ZIP e coloque a pasta `ancestrama` no diretório de skills do seu agente. Se o GitHub acrescentou um sufixo ao nome da pasta, remova-o. O arquivo [SKILL.md](SKILL.md) deve ficar diretamente dentro de `ancestrama`.
 2. **Experimente com a família do Vale.** Copie o pedido abaixo. Ele usa apenas os [dados fictícios incluídos](exemplo/familia.json).
 
    ```text
@@ -96,6 +96,8 @@ A pasta terá `Familia.pdf` e `Familia.html`. O HTML inclui o mesmo PDF para dow
 
 <details>
 <summary><strong>Formato dos dados e limites da árvore</strong></summary>
+
+O modelo Atlântico organiza as fontes por país e mostra as grafias dos nomes junto com os documentos que as sustentam. Para preservar a diagramação de uma edição aprovada, consulte o [guia de composição personalizada](referencias/15-entrega.md). Use apenas perfis locais que você tenha revisado. O exemplo e as novas árvores dispensam esse perfil.
 
 O gerador usa o [formato JSON da Ancestrama](referencias/dados.md). A importação direta de GEDCOM ainda não está disponível. O [modelo Atlântico](DESIGN.md) está em português e o diagrama usa os campos `pai` e `mae`. Registre outros vínculos nas fichas com as respectivas fontes. Adapte as variantes de nomes à língua e à comunidade pesquisadas.
 

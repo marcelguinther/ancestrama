@@ -3,7 +3,7 @@ name: ancestrama
 description: "Pesquise uma árvore genealógica, identifique antepassados e compare certidões, relatos, grafias e homônimos. Use para investigar parentesco ou migração, retomar uma pesquisa de família ou criar uma árvore interativa e um livro com fontes em HTML e PDF."
 license: MIT
 metadata:
-  version: "3.4.0"
+  version: "3.4.1"
   author: "Marcel Guinther Silveira Barbosa"
 ---
 
