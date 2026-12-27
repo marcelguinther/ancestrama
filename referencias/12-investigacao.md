@@ -1,0 +1,34 @@
+# Investigação cruzada
+
+## Primeiro, qual afirmação?
+
+Monte uma linha por evento com nome literal, pessoa e papel, data do fato, data do ato, local literal, jurisdição à época, fonte, informante, modo de leitura e evidência contrária. Vincule pelo identificador. Uma mesma fonte pode confirmar o casamento e deixar a filiação incerta. Diferencie datas de nascimento, batismo e registro. Uma notícia que confirma data e cônjuge não confirma pais que não menciona.
+
+- Separe identidade, vínculo familiar, local de nascimento, residência, porto, cidadania e pertencimento nacional. Mantenha o nome de exibição e registre separadamente as formas documentais e hipóteses. Nenhuma preferência de grafia deve virar assunto no material familiar.
+- Quando dois candidatos se parecem, crie duas cronologias. Compare filiações completas, cônjuge, condição civil, endereço ou lote, idades e trajetória dos filhos. Procure também evidência de que o suposto imigrante ficou na origem. Investigue nomes reutilizados depois de morte infantil. Um registro do irmão não substitui a certidão procurada.
+- Se dois países divergem por um ano, confira os registros de ambos os locais e os anos vizinhos no acervo de origem. Amplie a janela conforme idades, recasamentos, cobertura e primeiro filho. Teste a existência de outro casal. Não force fusão mesmo com quatro avós parecidos. Indique qual documento distinguiria os casos.
+
+## Nomes, fronteiras e leitura
+
+Os exemplos regionais abaixo são opcionais. Considere registros civis, religiosos, comunitários ou domésticos conforme a cobertura local. Respeite sistemas de nomes sem sobrenome fixo e procure os mesmos caracteres no idioma de origem.
+
+1. Anote o que está escrito antes de normalizar. Consulte primeiro ambos os cônjuges, depois apenas um, o sobrenome da mãe, irmãos, testemunhas e padrinhos. Use o idioma do livro e o do índice. A forma do nome em outro idioma é chave de busca, nunca prova de equivalência.
+2. Na Polônia sob domínio estrangeiro, confira paróquia, confissão, repartição, distrito histórico e aldeias homônimas. Pesquise Geneteka, o livro no Geneteka/Metryki ou Szukaj w Archiwach e o arquivo eclesiástico competente. Procure no acervo da jurisdição atual e nos fundos históricos cabíveis, sem deduzir o país atual do idioma do ato. Em manuscrito russo confira a forma latina entre parênteses, patronímicos, flexões e ortografia anterior às reformas. Exemplos de busca incluem João, Jan, Ян, Иван, Іоаннъ, Josefa, Józefa, Юзефа e Иосифа. Confirme a relação em cada caso. Compare formas em -ski, -ska, -ский e -ская. Pesquise também sem diacríticos, inclusive ł/l. Valide localmente a transliteração do sobrenome.
+3. Preserve as duas datas quando o livro traz calendários juliano e gregoriano. Verifique qual é qual para a região e época. Não aplique deslocamento fixo, nem explique divergência de ano por calendário sem demonstrá-la. Isole número do termo, fólio, imagem e ano do livro.
+4. Para alemão e territórios austríacos teste Karl, Carl, Carlos, ü/ue/u, ß/ss e grafias locais. Considere mudança de fronteira, nome histórico e administração francesa ou germânica conforme o período. Pesquise inventários do registro civil e da paróquia. Distingua súdito de império de nascido no país moderno.
+5. Para cruzar transcrições use o [índice local de nomes](busca.md) com `--lista` apontando ao JSON criado por `nomes.py montar` e `ferramentas/buscar_texto.py --help` para textos locais. Leia a imagem inteira, páginas contíguas, margens e colunas. Compare a mesma mão em letras conhecidas. Marque [ilegível] e alternativas. Em OCR registre páginas sem camada de texto. Não conte duas vezes edições repetidas. Preserve o original.
+
+## O que procurar se travar
+
+| Falta | Teste que distingue |
+|---|---|
+| Filiação recente | Comece com papéis familiares autorizados, casamento e averbações, compare nascimento de irmãos e óbitos. Identifique serventia, distrito antigo e mudanças municipais. Não use a data de terceiro para preencher lacuna. |
+| Casamento | Procure habilitação, proclamas, processo matrimonial e dispensas. Documentos diferentes podem incluir cópias de batismo. Catálogo de habilitações pode não conter o casamento civil. |
+| Batismo em colônia | Confirme curato, paróquia-mãe, capela, visitas itinerantes e destino dos livros. Amplie até o ano seguinte. Diferencie inventário, livro digitalizado e imagem efetivamente lida. |
+| Migração | Reconstrua do último ato de origem ao primeiro no destino. Compare lista nominal, parentes, idades, passaportes, entrada na colônia, terras e fontes portuárias. Trajeto de navio ou lista da tripulação não comprova embarque da família. |
+| Escola ou associação | Cruze linha, lote e professor com ano e idade. Procure matrícula, atas, fichas, mensalidades, listas de sócios, pais e delegados, inclusive anexos nos arquivos consulares, universitários e da comunidade. Nome de diretor não prova matrícula. Separe lista nominal de menção à escola, catálogo ou pista de OCR. |
+| Fundos fechados | Identifique cota, recorte, instituição e prova esperada. Verifique duplicatas públicas, fontes colaterais e papéis locais. Se necessário deixe minuta de consulta pedindo cobertura e orçamento antes de serviço pago. |
+
+## Quando houver finalidade jurídica
+
+Consulte instruções consulares da residência do requerente e lei vigentes. Cite URL oficial, artigo ou seção, data de consulta e conflito de orientações. Para cada via, faça uma matriz de requisito, geração exigida a partir do requerente, prova existente, lacuna e alternativa. Recalcule ao trocar o requerente. Para Karta Polaka separe prova de filiação, nacionalidade polonesa na geração relevante, requisitos pessoais e modalidades alternativas. Uma certidão de batismo, vínculo escolar ou indicação territorial pode orientar a busca sem bastar para o critério. Diferencie Karta, visto, residência e cidadania. Não garanta deferimento ou prazo individual. Trate coleta de originais, tradução, apostila e custos conforme o procedimento concreto.

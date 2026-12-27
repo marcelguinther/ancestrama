@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Ancestrama · Licença do código da interface
+@@LICENCA@@
+-->
+<html lang="pt-BR" data-modelo="atlantico">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Nossa família</title><style>@@CSS@@</style>
+</head>
+<body>
+<header>
+ <div class="topo">
+  <button id="marca" aria-label="Abrir a capa"><svg viewBox="0 0 28 32" fill="white" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M6 5v14q0 6 6 6h9M6 13h9q6 0 6-6" fill="none"/><circle cx="6" cy="5" r="3.6"/><circle cx="21" cy="6" r="4"/><circle cx="21" cy="25" r="4" fill="currentColor"/></svg>Nossa família</button>
+  <div class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="busca" placeholder="Procurar alguém" aria-label="Procurar alguém" autocomplete="off" aria-controls="achados" aria-expanded="false"><div id="achados" hidden></div></div>
+ </div>
+ <nav aria-label="Seções"></nav>
+</header>
+<main></main>
+<div id="impressao"></div>
+<dialog aria-label="Detalhes"><div class="barra"><button aria-label="Fechar" id="fechar">×</button></div><div id="painel"></div></dialog>
+<template id="oceano"><img src="data:image/jpeg;base64,@@CAPA@@" alt="Ilustração do Atlântico visto do espaço"></template>
+<template id="mundo"><svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Lugares registrados na história da família">@@MAPA@@</svg></template>
+<script type="application/json" id="dados">@@BASE@@</script>
+<script id="leitura">@@JS@@</script>
+</body></html>

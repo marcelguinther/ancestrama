@@ -1,0 +1,235 @@
+{
+  "titulo": "As linhas do Vale",
+  "raiz": "iara",
+  "capa": {
+    "subtitulo": "Uma família fictícia entre o Douro e o Guaíba",
+    "titulo": "Os caminhos da família do Vale"
+  },
+  "pessoas": [
+    {
+      "id": "iara",
+      "nome": "Iara do Vale",
+      "vivo": true,
+      "pai": "raul",
+      "mae": "eva",
+      "ligacao_pai": {
+        "nivel": "familia",
+        "porque": "Relato familiar fictício, sem certidão."
+      },
+      "ligacao_mae": {
+        "nivel": "familia",
+        "porque": "Relato familiar fictício, sem certidão."
+      }
+    },
+    {
+      "id": "raul",
+      "nome": "Raul do Vale",
+      "nasc": {
+        "ano": 1910,
+        "lugar": "sul"
+      },
+      "pai": "joao",
+      "mae": "beatriz",
+      "ligacao_pai": {
+        "nivel": "provado",
+        "docs": [
+          "bat"
+        ]
+      },
+      "ligacao_mae": {
+        "nivel": "provado",
+        "docs": [
+          "bat"
+        ]
+      },
+      "origem": {
+        "codigo": "br",
+        "nota": "Nasceu em Porto Alegre.",
+        "docs": [
+          "bat"
+        ]
+      }
+    },
+    {
+      "id": "eva",
+      "nome": "Eva Ribeiro",
+      "nasc": {
+        "ano": 1911
+      },
+      "mae": "luz",
+      "ligacao_mae": {
+        "nivel": "pista",
+        "porque": "Apenas uma inicial coincide."
+      }
+    },
+    {
+      "id": "joao",
+      "nome": "João do Vale",
+      "nasc": {
+        "ano": 1883,
+        "lugar": "norte"
+      },
+      "nome_paralelo": {
+        "nome": "Joannes do Vale",
+        "tipo": "documentado",
+        "docs": [
+          "livro-1907"
+        ]
+      },
+      "origem": {
+        "codigo": "pt",
+        "nota": "Natural do Porto.",
+        "docs": [
+          "livro-1907"
+        ]
+      },
+      "fatos": [
+        {
+          "ano": 1907,
+          "lugar": "sul",
+          "texto": "Assina o livro de casamento.",
+          "docs": [
+            "livro-1907"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beatriz",
+      "nome": "Beatriz Luz",
+      "nasc": {
+        "ano": 1887,
+        "lugar": "sul"
+      },
+      "conjuges": [
+        "joao"
+      ],
+      "origem": {
+        "codigo": "br",
+        "nota": "Natural de Porto Alegre.",
+        "docs": [
+          "livro-1907"
+        ]
+      }
+    },
+    {
+      "id": "luz",
+      "nome": "Luzia Ribeiro",
+      "nasc": {
+        "ano": 1880
+      },
+      "duvidas": [
+        "Há duas mulheres com este nome na mesma rua."
+      ]
+    }
+  ],
+  "lugares": [
+    {
+      "id": "sul",
+      "nome": "Porto Alegre",
+      "lat": -30.03,
+      "lon": -51.22,
+      "pais": "br"
+    },
+    {
+      "id": "norte",
+      "nome": "Porto",
+      "lat": 41.15,
+      "lon": -8.61,
+      "pais": "pt"
+    }
+  ],
+  "documentos": [
+    {
+      "id": "livro-1907",
+      "titulo": "Casamento de João e Beatriz",
+      "onde": "Acervo fictício do Sul, livro B, folha 17",
+      "lido": "Na margem aparece Joannes. A assinatura traz João.",
+      "pessoas": [
+        "joao",
+        "beatriz"
+      ],
+      "pais_nome": "Brasil"
+    },
+    {
+      "id": "bat",
+      "titulo": "Batismo de Raul",
+      "onde": "Acervo fictício do Sul, livro C, folha 4",
+      "lido": "O termo dá os nomes dos pais e a data de nascimento.",
+      "pais_nome": "Brasil",
+      "pessoas": [
+        "raul",
+        "joao",
+        "beatriz"
+      ]
+    }
+  ],
+  "livro": [
+    {
+      "titulo": "Dois nomes na mesma folha",
+      "periodo": "1907",
+      "texto": [
+        "João escreveu o próprio nome no rodapé. Na margem, outra mão escreveu Joannes. A página de casamento guarda as duas formas lado a lado.",
+        "Beatriz já morava em Porto Alegre. O termo diz que João nasceu no Porto, mas deixa em aberto o ano em que atravessou o Atlântico."
+      ],
+      "fontes": [
+        "livro-1907"
+      ],
+      "pessoas": [
+        "joao",
+        "beatriz"
+      ],
+      "ramo": "Vale",
+      "paises": [
+        "pt",
+        "br"
+      ],
+      "diagrama": [
+        [
+          "No termo",
+          "Joannes do Vale"
+        ],
+        [
+          "Na assinatura",
+          "João do Vale"
+        ]
+      ],
+      "legenda": "Duas formas no mesmo documento fictício.",
+      "revisado_circulacao": true
+    },
+    {
+      "titulo": "O nome da avó",
+      "periodo": "1910 – 1911",
+      "texto": [
+        "Três anos depois, João e Beatriz voltam a aparecer juntos no batismo de Raul.",
+        "Pelo lado de Eva, a lembrança de uma avó chamada Luzia ainda precisa de confirmação. Duas vizinhas usavam esse nome. O registro de nascimento de Eva pode identificar a mãe."
+      ],
+      "fontes": [
+        "bat"
+      ],
+      "pessoas": [
+        "raul",
+        "eva",
+        "luz"
+      ],
+      "ramo": "Ribeiro",
+      "paises": [
+        "br"
+      ],
+      "diagrama": [
+        [
+          "1910",
+          "Batismo de Raul"
+        ],
+        [
+          "1911",
+          "Nascimento de Eva"
+        ]
+      ],
+      "legenda": "O nome da avó de Eva ainda está em estudo.",
+      "revisado_circulacao": true
+    }
+  ],
+  "assinatura": "Arquivo da família do Vale",
+  "assinatura_publica": true
+}

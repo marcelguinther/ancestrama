@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ancestrama"
+  short_description: "Investigue sua história familiar e crie uma árvore com fontes"
+  default_prompt: "Use $ancestrama para comparar os registros da minha família, explicar o que eles comprovam e indicar a próxima fonte a consultar."
