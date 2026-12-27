@@ -14,7 +14,7 @@ function img(x,leg=''){
  return /^data:image\/(jpeg|png|gif|webp);base64,/.test(u)?'<figure><img alt="'+e(leg||x.legenda||'Imagem de arquivo')+'" src="'+e(u)+'"><figcaption>'+e(leg||x.legenda)+'</figcaption></figure>':'';
 }
 function cites(ids=[],print=false){
- return ids.map(i=>print?' <a href="#'+refId(i)+'">['+e(i)+']</a>':' <button data-ref="'+e(i)+'">['+e(i)+']</button>').join('');
+ return ids.map(i=>print&&!incluidos.has(i)?' ['+e(i)+']':print?' <a href="#'+refId(i)+'">['+e(i)+']</a>':' <button data-ref="'+e(i)+'">['+e(i)+']</button>').join('');
 }
 function who(i,print=false){
  let p=people.get(i);
@@ -46,7 +46,7 @@ function fonte(f){
 // A mesma entrada alimenta o leitor e a composição paginada.
 const indice=new Map(docs.map((x,i)=>[x.id,i]));
 const refId=id=>'fonte-'+indice.get(id);
-const cores=['#c32f49','#7141b3','#006c61','#1b62a0','#ad2358','#a74b11','#04758b','#435c95'];
+const cores=['#af334b','#7340ac','#185ca6','#ae2045','#07745e','#a72867','#056b93','#006c72','#193c55'];
 const ramo=i=>chapters[i]?.ramo||'História da família';
 const tons=[...new Set(chapters.map((c,i)=>ramo(i)))];
 const cor=i=>cores[(chapters[i]?.ramo?tons.indexOf(ramo(i)):i)%cores.length]||cores[2];
@@ -57,7 +57,29 @@ const pais=c=>flag({docs:[1],codigo:c});
 const categorias=new Map();
 const mencoes=new Map(docs.map(d=>[d.id,chapters.flatMap((c,i)=>c.fontes?.includes(d.id)?[n(i)]:[])]));
 const grupos=db.grupos||[];
-for(const f of docs){
+const comGrafia=db.pessoas.filter(p=>p.nome_paralelo?.docs?.some(k=>indice.has(k)));
+function quadros(print=false){
+ const caixa=(p,rel)=>'<div class="par">'+(rel?'<small>'+e(labels[rel.nivel]||'Vínculo em estudo')+'</small>':'')+'<b>'+e(p.nome)+'</b><span>'+e(alias(p))+'</span></div>';
+ return comGrafia.map(p=>{
+   const pais=[p.pai,p.mae].map(k=>people.get(k)).filter(Boolean);
+   const filhos=db.pessoas.filter(f=>f.pai===p.id||f.mae===p.id);
+   const i=chapters.findIndex(c=>c.pessoas?.includes(p.id));
+   const header=i>=0?ramo(i):'Nomes da família';
+   const fontes=p.nome_paralelo.docs.filter(k=>indice.has(k));
+   return '<section class="papel grafia" style="--cor:'+cor(Math.max(i,0))+'"><div class="regua">'+e(header)+'</div><h2>'+e(p.nome)+'</h2>'+
+     (pais.length?'<div class="parentes">'+pais.map(a=>caixa(a,p[a.id===p.pai?'ligacao_pai':'ligacao_mae']||{})).join('')+'</div><div class="fio"></div>':'')+caixa(p)+
+     (filhos.length?'<div class="fio"></div><div class="parentes">'+filhos.map(a=>caixa(a,a[a.pai===p.id?'ligacao_pai':'ligacao_mae']||{})).join('')+'</div>':'')+
+     '<p>'+e(fontes.map(k=>docs[indice.get(k)].lido||docs[indice.get(k)].titulo).join(' '))+'</p>'+
+     '<div class="notas">Fontes '+cites(fontes,print)+'</div></section>';
+ }).join('');
+}
+
+// Preserve a íntegra para as fichas. No livro, liste as fontes citadas.
+const lidas=docs.filter(f=>mencoes.get(f.id).length);
+const citadas=new Set(comGrafia.flatMap(p=>p.nome_paralelo.docs));
+const caderno=lidas.length&&db.fichas_pdf!==true?docs.filter(f=>mencoes.get(f.id).length||citadas.has(f.id)):docs;
+const incluidos=new Set(caderno.map(f=>f.id));
+for(const f of caderno){
  const g=grupos.find(x=>x.lista?.includes(f.id));
  const t=g?[g.pais,g.tema].filter(Boolean).join(' · '):f.pais_nome||f.acervo||'Acervo da família';
  if(!categorias.has(t))categorias.set(t,{itens:[],intro:g?.intro||'',flags:g?.flags||[]});
@@ -68,7 +90,7 @@ function primeira(print=false){
  const x=capa.imagem,u=x?.src||x;
  const propria=typeof u==='string'&&/^data:image\/(jpeg|png|gif|webp);base64,/.test(u);
  const foto=propria?'<img src="'+e(u)+'" alt="'+e(x.legenda||'Foto da capa')+'">':$('#oceano').innerHTML;
- const legenda=propria?[x.legenda,x.credito].filter(Boolean).join(' · '):'Atlântico visto do espaço · Ilustração com IA';
+ const legenda=propria?[x.legenda,x.credito].filter(Boolean).map(t=>t.replace(/\.$/,'')).join(' · '):'Atlântico visto do espaço · Ilustração com IA';
  const texto='<div class="dizeres"><div class="selo">'+edicao+'　/　'+(chapters.length?chapters.length+(chapters.length===1?' capítulo':' capítulos'):'Árvore da família')+'</div><h1>'+e(capa.titulo||title)+'</h1>'+(capa.subtitulo?'<p class="sub">'+e(capa.subtitulo)+'</p>':'')+(db.assinatura?'<b>'+e(db.assinatura)+'</b>':'')+'<small>'+e(legenda)+'</small></div>';
  return '<section class="capa">'+foto+texto+(print?'<div class="atalhos"><a href="#indice">Sumário</a><a href="#'+(chapters.length?'cap-0':'arvore')+'">Começar a ler →</a></div>':'')+'</section>';
 }
@@ -86,13 +108,13 @@ function sumario(print=false){
   const tag=print?'a':'button';
   return '<'+tag+' style="--cor:'+cor(i)+'" class="entrada" '+(print?'href="#cap-'+i+'"':'data-pag="'+i+'"')+'><b>'+n(i)+'</b>'+e(c.titulo)+'</'+tag+'>';
  });
- const atalhos=print?'<div class="fim"><a href="#arvore">Árvore da família ↗</a>'+ (db.fichas_pdf===true||!chapters.length?'<a href="#fichas">Fichas ↗</a>':'')+(docs.some(f=>f.imagem)?'<a href="#anexos">Documentos ↗</a>':'')+'<a href="#fontes">Fontes e créditos ↗</a></div>':'<button data-aba="arvore">Árvore da família</button><button data-aba="fontes">Fontes e créditos</button>';
- if(!print)return '<div class="sumario"><h2>Sumário</h2>'+entradas.join('')+atalhos+'</div>';
+ const atalhos=print?'<div class="fim"><a href="#arvore">Árvore da família ↗</a>'+ (db.fichas_pdf===true||!chapters.length?'<a href="#fichas">Fichas ↗</a>':'')+(caderno.some(f=>f.imagem)?'<a href="#anexos">Documentos ↗</a>':'')+'<a href="#fontes">Fontes e créditos ↗</a></div>':'<button data-aba="arvore">Árvore da família</button><button data-aba="fontes">Fontes e créditos</button>';
+ if(!print)return '<div class="sumario"><h2>Sumário</h2>'+entradas.join('')+atalhos+(comGrafia.length?'<details><summary>Nomes nos registros</summary>'+quadros()+'</details>':'')+'</div>';
  const total=Math.max(1,Math.ceil(entradas.length/16));
  return Array.from({length:total},(_,i)=>'<section class="papel" '+(!i?'id="indice"':'')+'><div class="regua">Sumário　 /　'+(i+1)+' de '+total+'</div><h2>'+e(capa.titulo||title)+'</h2>'+entradas.slice(i*16,i*16+16).join('')+atalhos+'</section>').join('');
 }
 function acervos(){
- return '<section class="painel"><h2>Fontes da pesquisa</h2><p>'+docs.length+' referências nesta edição. Alguns acervos exigem login.</p><div class="filtros"><input type="search" placeholder="Buscar nome, assunto ou código" aria-label="Buscar fonte" id="consulta"><select id="grupo" aria-label="Grupo de fontes"><option value="">Todos os grupos</option>'+[...categorias.keys()].map(t=>'<option>'+e(t)+'</option>').join('')+'</select></div><div id="fontes-visiveis"></div></section>';
+ return '<section class="painel"><h2>Fontes da pesquisa</h2><p>'+caderno.length+' referências nesta edição. Alguns acervos exigem login.</p><div class="filtros"><input type="search" placeholder="Buscar nome, assunto ou código" aria-label="Buscar fonte" id="consulta"><select id="grupo" aria-label="Grupo de fontes"><option value="">Todos os grupos</option>'+[...categorias.keys()].map(t=>'<option>'+e(t)+'</option>').join('')+'</select></div><div id="fontes-visiveis"></div></section>';
 }
 function filtrar(){
  const termo=key($('#consulta').value),grupo=$('#grupo').value;
@@ -109,9 +131,10 @@ function filtrar(){
 }
 function bibliografia(){
  let html='<div id="fontes" class="leituras"><h2>Fontes da pesquisa</h2>';
+ if(categorias.size>1)html+='<div class="indice-fontes">'+[...categorias].map(([nome,g],j)=>'<a class="entrada" href="#grupo-'+j+'"><b>'+e(g.flags.map(pais).join(''))+'</b>'+e(nome)+' ↗</a>').join('')+'</div>';
  let i=0;
  for(const [titulo,g] of categorias){
-  html+='<section class="bloco" style="--cor:'+cores[i++%cores.length]+'"><div class="regua">'+e(titulo)+'<span>'+g.flags.map(pais).join('')+'</span></div>'+(g.intro?'<p>'+e(g.intro)+'</p>':'')+g.itens.map(f=>'<div id="'+refId(f.id)+'" class="ref"><strong>'+e(f.id)+'</strong><div><b>'+e(f.titulo_curto||f.titulo)+'</b> '+externo(f)+'<small>'+e(f.localizador||f.onde)+'</small>'+(f.imagem?'<a href="#doc-'+indice.get(f.id)+'">Ver imagem ↗</a>':'')+'</div></div>').join('')+'<div class="fim"><a href="#indice">‹ Sumário</a>'+edicao+'</div></section>';
+  html+='<section id="grupo-'+i+'" class="bloco" style="--cor:'+cores[i++%cores.length]+'"><div class="regua">'+e(titulo)+'<span>'+g.flags.map(pais).join('')+'</span></div>'+(g.intro?'<p>'+e(g.intro)+'</p>':'')+g.itens.map(f=>'<div id="'+refId(f.id)+'" class="ref"><strong>'+e(f.id)+'</strong><div><b>'+e(f.titulo_curto||f.titulo)+'</b> '+externo(f)+'<small>'+e(f.localizador||f.onde)+'</small>'+(f.imagem?'<a href="#doc-'+indice.get(f.id)+'">Ver imagem ↗</a>':'')+'</div></div>').join('')+'<div class="fim"><a href="#indice">‹ Sumário</a>'+edicao+'</div></section>';
  }
  return html+(docs.length?'':'<p>Nenhuma referência cadastrada.</p>')+'</div>';
 }
@@ -239,10 +262,10 @@ const mapaNota='As linhas unem registros da mesma pessoa. Não indicam o itiner�
 function imprimir(){
  const el=$('#impressao');if(el.childElementCount)return;
  const t=diagrama(db.raiz),m=mapa();
- const anexos=docs.filter(x=>x.imagem).map((f,i)=>'<section id="doc-'+indice.get(f.id)+'" class="anexo">'+(!i?'<div id="anexos"></div>':'')+'<div class="regua">Documentos　/　'+e(f.id)+'</div><h2>'+e(f.titulo)+'</h2>'+img(f.imagem,f.credito)+'<small>'+e(f.onde)+'</small><div class="fim"><a href="#indice">Sumário</a><a href="#'+refId(f.id)+'">Fonte ↗</a></div></section>').join('');
+ const anexos=caderno.filter(x=>x.imagem).map((f,i)=>'<section id="doc-'+indice.get(f.id)+'" class="anexo">'+(!i?'<div id="anexos"></div>':'')+'<div class="regua">Documentos　/　'+e(f.id)+'</div><h2>'+e(f.titulo)+'</h2>'+img(f.imagem,f.credito)+'<small>'+e(f.onde)+'</small><div class="fim"><a href="#indice">Sumário</a><a href="#'+refId(f.id)+'">Fonte ↗</a></div></section>').join('');
  const poster='<section class="ramo-pdf" id="arvore"><div class="faixa"><h2>Árvore da família</h2><p>'+legenda+(t.pendente?' Exibição parcial. Consulte as fichas.':'')+'</p><a href="#indice">Sumário</a></div>'+t.arte+'</section>';
  const fichas=(db.fichas_pdf===true||!chapters.length)?'<section class="bloco" id="fichas"><h2>Fichas da família</h2>'+db.pessoas.slice().sort((a,b)=>a.nome.localeCompare(b.nome,'pt')).map(p=>ficha(p,true)).join('')+'</section>':'';
- el.innerHTML=primeira(true)+sumario(true)+chapters.map((c,i)=>capitulo(i,true)).join('')+anexos+poster+(m?'<section class="papel"><h2>Lugares da família</h2><p>'+mapaNota+'</p>'+m.arte+'<small>Base cartográfica · Natural Earth</small></section>':'')+fichas+bibliografia();
+ el.innerHTML=primeira(true)+sumario(true)+chapters.map((c,i)=>capitulo(i,true)).join('')+anexos+quadros(true)+poster+(m?'<section class="papel"><h2>Lugares da família</h2><p>'+mapaNota+'</p>'+m.arte+'<small>Base cartográfica · Natural Earth</small></section>':'')+fichas+bibliografia();
 }
 const abas=[
  ['arvore','Árvore','M12 7v4M5 16v-5h14v5M9 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0M2 19a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 19a3 3 0 1 0 6 0a3 3 0 1 0-6 0'],

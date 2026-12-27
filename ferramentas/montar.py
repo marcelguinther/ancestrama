@@ -100,6 +100,7 @@ def proteger(d,compartilhar,integral=False):
     def publico(obj):
         return not (obj.get('privado') or obj.get('privada'))
     if d.get('assinatura_publica') is not True:d.pop('assinatura',None)
+    grupos=d.get('grupos',[])
     limitar(d,'titulo raiz pessoas lugares documentos livro capa assinatura fichas_pdf')
     d['lugares']=[l for l in d.get('lugares',[]) if publico(l)]
     for l in d['lugares']:limitar(l,'id nome lat lon nota pais')
@@ -108,6 +109,11 @@ def proteger(d,compartilhar,integral=False):
     for a in d['documentos']:
         limitar(a,'id titulo pessoas pais_nome acervo onde lido transcricao explicacao credito imagem link revisado_circulacao')
     citaveis={a['id'] for a in d['documentos']}
+    for g in grupos:
+        if not publico(g) or g.get('revisado_circulacao') is not True: continue
+        limitar(g,'pais tema intro flags lista')
+        g['lista']=[k for k in g.get('lista',[]) if k in citaveis]
+        if g['lista']:d.setdefault('grupos',[]).append(g)
     for i,p in enumerate(d['pessoas']):
         if p['id'] in sigilo:
             p={k:v for k,v in p.items() if k in ('id','pai','mae','conjuges')}
@@ -184,7 +190,38 @@ def embutir(d,base):
                 except (ValueError,OSError,IndexError):raise SystemExit('Verifique o arquivo de imagem local de '+str(o.get('id',o.get('titulo',k))))
     return avisos
 
+def identidade(modelo):
+    """Marca da ferramenta na aba do navegador, autoria da pesquisa na capa."""
+    ico=base64.b64encode((MODELO.parent/'assets/monograma.png').read_bytes()).decode()
+    marca='<meta name="generator" content="Ancestrama"><link rel="icon" href="data:image/png;base64,'+ico+'">'
+    ofl=(MODELO/'OFL.txt').read_text(encoding='utf8').replace('--','—')
+    atalhos=(MODELO/'atalhos.js').read_text(encoding='utf8')
+    modelo=modelo.replace('</body>','<script>'+atalhos+'</script></body>',1)
+    return modelo.replace('</head>',marca+'<!--'+ofl+'--></head>',1)
+
+def preparar(d):
+    """Deriva rótulos apenas dos campos disponíveis depois do filtro de público."""
+    import copy
+    d=copy.deepcopy(d)
+    fontes={doc['id'] for doc in d.get('documentos',[])}
+    pessoas={p['id']:p for p in d['pessoas']}
+    for p in pessoas.values():
+        if not p.get('nome_paralelo'):
+            for g in p.get('grafias',[]):
+                tipo=str(g.get('tipo','')).lower()
+                if tipo not in ('assinatura','registro','documentado','índice','indice','possivel','possível','tradução','equivalente'):continue
+                if g.get('doc') not in fontes or not g.get('nome') or g['nome']==p['nome']:continue
+                categoria='possivel' if tipo in ('possivel','possível') else tipo
+                p['nome_paralelo']=dict(nome=g['nome'],rotulo=tipo.capitalize(),tipo=categoria,docs=[g['doc']])
+                break
+    for c in d.get('livro',[]):
+        if not c.get('ramo'):
+            nomes=[pessoas[k]['nome'] for k in c.get('pessoas',[]) if k in pessoas and pessoas[k]['nome']!='Pessoa reservada']
+            c['ramo']=nomes[0] if nomes else c.get('periodo') or 'Nossa família'
+    return d
+
 def montar(d):
+    d=preparar(d)
     modelo=(MODELO/'livro.html').read_text(encoding='utf-8')
     licenca=(MODELO.parent/'LICENSE').read_text(encoding='utf-8').strip()
     modelo=modelo.replace('@@LICENCA@@',licenca)
@@ -193,6 +230,8 @@ def montar(d):
     if '@@CAPA@@' in modelo:
         imagem=base64.b64encode((MODELO/'atlantico.jpg').read_bytes()).decode('ascii')
         modelo=modelo.replace('@@CAPA@@',imagem)
+    fonte=base64.b64encode((MODELO/'titulo.woff2').read_bytes()).decode()
+    modelo=identidade(modelo.replace('@@FONTE@@',fonte))
     return modelo.replace('@@BASE@@',json.dumps(d,ensure_ascii=False,allow_nan=False).replace('<',r'\u003c'))
 
 if __name__=='__main__':
@@ -202,7 +241,17 @@ if __name__=='__main__':
     cli.add_argument('--so-conferir',action='store_true')
     op=cli.add_mutually_exclusive_group()
     for a in ['--compartilhar','--privado-integral']:op.add_argument(a,action='store_true')
+    cli.add_argument('--perfil-revisado',metavar='SHA256')
     arg=cli.parse_args()
+    if not arg.so_conferir and (arg.perfil_revisado or arg.entrada.with_suffix('.atlantico.json').exists()):
+        import entregar,tempfile
+        if not arg.saida:cli.error('Indique um HTML novo.')
+        with tempfile.TemporaryDirectory() as tmp:
+            h,_=entregar.gerar(arg.entrada,Path(tmp)/'livro',arg.privado_integral,arg.perfil_revisado)
+            with arg.saida.open('xb') as saida:
+                arg.saida.chmod(0o600)
+                saida.write(h.read_bytes())
+        raise SystemExit(0)
     d=json.loads(arg.entrada.read_text(encoding='utf-8'))
     erros,avisos=conferir(d)
     if erros:raise SystemExit('\n'.join(erros))

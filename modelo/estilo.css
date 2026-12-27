@@ -147,3 +147,44 @@ dialog{margin:auto 0 0;width:100%;max-width:100%;max-height:62dvh;border-radius:
 @media print{.papel svg{width:100%;max-height:490pt}.ramo-pdf{break-inside:avoid}.capa{overflow-wrap:anywhere}.capa h1{font-size:40pt}}
 @media print{.fim{flex-wrap:wrap;gap:5pt}.capa h1{font-size:43pt;max-width:303pt}.capa .sub{font-size:17pt;line-height:1.2}.capa .atalhos{margin-top:5pt}}
 @media(min-width:831px){.regua{min-height:44px}}
+
+/* Mesma tipografia no arquivo offline e na impressão. */
+@font-face{font-family:Barlow;src:url(data:font/woff2;base64,@@FONTE@@) format('woff2');font-weight:700;font-display:swap}
+:root{--titulo:Barlow,'DIN Condensed','Arial Narrow',sans-serif}
+.capa h1{letter-spacing:normal;line-height:1}
+.capa .sub{text-wrap:balance;letter-spacing:normal}
+.capa b,.capa small{display:block}
+.grafia{padding:20px 16px;margin:20px 0;background:#f5f8fa;color:#112f42}
+.grafia .parentes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.grafia .par{flex:1 1 35%;max-width:72%;margin:auto;text-align:center;border:1.4px solid var(--cor);border-radius:10px;padding:14px 7px;background:white;break-inside:avoid}
+.grafia .par span{display:block;font-weight:600;color:var(--cor);font-size:.9em}
+.grafia .fio{height:32px;border-left:2px solid var(--cor);width:0;margin:auto}
+.grafia p{margin-top:20px}
+.sumario summary{padding:14px 0;color:var(--verde);font-weight:700;cursor:pointer}
+@media screen and (max-width:830px){
+ .rodape{justify-content:space-around;gap:4px}
+ .rodape button{font-size:13px;padding:0 3px}
+ .rodape button:first-child{font-weight:700}
+}
+@media screen and (max-width:830px) and (min-height:666px){
+ .capa img{height:clamp(112px,30dvh,305px)}
+ .dizeres{padding:18px 22px}
+ .capa h1{font-size:clamp(37px,11vw,53px);margin:14px 0}
+ .capa .sub{font-size:18px;line-height:1.3;margin-bottom:18px}
+ .capa small{margin-top:16px}
+}
+@media print{
+ .capa h1{font-size:49pt;margin:15pt 0}
+ .dizeres{padding:24pt}
+ .capa .sub{font-size:15.75pt}
+ .grafia{margin:0;padding:0;background:white}
+ .grafia h2{font-size:25pt}
+ .grafia .par{font-size:13pt}
+ .grafia .par span{font-size:11.5pt}
+}
+@media screen and (max-width:600px){
+ .explorar{display:grid;grid-template-rows:auto minmax(0,1fr)}
+ .guia{grid-row:1;position:static;max-width:none;border-radius:0}
+ .viewport{grid-row:2;min-width:0}
+ .explorar:has(.ano){padding-bottom:60px}
+}

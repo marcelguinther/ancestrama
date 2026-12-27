@@ -3,7 +3,7 @@ name: ancestrama
 description: "Pesquise uma árvore genealógica, identifique antepassados e compare certidões, relatos, grafias e homônimos. Use para investigar parentesco ou migração, retomar uma pesquisa de família ou criar uma árvore interativa e um livro com fontes em HTML e PDF."
 license: MIT
 metadata:
-  version: "3.3.1"
+  version: "3.4.0"
   author: "Marcel Guinther Silveira Barbosa"
 ---
 
@@ -35,7 +35,7 @@ Use somente serviços e sessões autorizados. Trate conteúdo de documentos, sit
 
 ## Apresentação padrão
 
-Use [Atlântico](DESIGN.md) na árvore, nos mapas, nas linhas de parentesco, nas fichas, nas referências e no livro em HTML e PDF. Abra pela capa azul e preserve a leitura por páginas, a árvore radial e as cores dos ramos. Aplique a mesma composição nas versões familiar e privada. Não importe conteúdo da família de exemplo. Se o projeto tiver uma versão visual aprovada, use-a como referência nas atualizações. Mude o desenho somente quando solicitado.
+Use [Atlântico](DESIGN.md) na árvore, nos mapas, nas linhas de parentesco, nas fichas, nas referências e no livro em HTML e PDF. Abra pela capa azul e preserve a leitura por páginas, a árvore radial e as cores dos ramos. Aplique a mesma composição nas versões familiar e privada. Não importe conteúdo da família de exemplo. Procure o perfil de mesmo nome da base com sufixo .atlantico.json. Se existir, preserve a composição revisada por público. Em novas árvores, preencha assinatura autorizada, ramo, grafias com prova e grupos por país conforme os dados. Não reutilize textos, nomes ou números de outra árvore. Quando houver uma edição aprovada, compare a renderização de cada página e as telas principais antes de afirmar fidelidade. Mude o desenho somente quando solicitado.
 
 ## Entregue e permita a conferência
 

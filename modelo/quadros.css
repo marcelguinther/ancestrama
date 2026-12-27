@@ -1,0 +1,10 @@
+#nomes-registros{margin:18px 0;text-align:left;color:#102f44}
+#nomes-registros summary{font-weight:700;cursor:pointer;padding:14px 0;color:#00675f}
+#nomes-registros section{border-top:4px solid var(--cor);background:#f5f8fa;padding:16px;margin:12px 0}
+#nomes-registros section>div:first-of-type{display:flex;gap:8px}
+#nomes-registros section>div:not(:first-of-type),#nomes-registros section>div>div{min-width:0;flex:1;overflow-wrap:anywhere;border:1px solid var(--cor);background:#fff;border-radius:9px;text-align:center;padding:12px 4px}
+#nomes-registros :is(small,b,span,strong){display:block}
+#nomes-registros :is(span,strong){text-align:center;color:var(--cor);font-weight:bold;font-size:15px}
+#nomes-registros strong{padding:8px}
+#nomes-registros small{font-size:12px;letter-spacing:.015em}
+#nomes-registros h2{margin:8px 0}

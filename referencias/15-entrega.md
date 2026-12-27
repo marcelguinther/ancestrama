@@ -27,3 +27,17 @@ Sem Playwright o gerador tenta a impressão direta pelo navegador. Se a impress�
 ## Conferir
 
 Compare o HTML e o PDF com a mesma edição filtrada. Confira nomes, vínculo, diagrama, capítulos e fontes. Teste busca sem resultado, homônimos, acesso ao mapa, volta à leitura, teclado e download do PDF. Examine em 320 e 390 px e em desktop, verificando legendas e a legibilidade dos ramos. Renderize páginas do PDF, inclusive as últimas. Registre as limitações de acesso e as divergências que ainda podem alterar a árvore. Atualize as notas de projeto. Entregue primeiro a versão que pode circular, deixando arquivos reservados em separado. Nunca inclua dados de pesquisa, caminhos locais ou material de uma família no ZIP da skill.
+
+## Padrão para novas árvores
+
+A assinatura é da pesquisa. Peça ou use a identificação já autorizada e marque assinatura_publica somente se puder circular. Registre ramo por capítulo. Na ausência dele, o leitor mostra a primeira pessoa disponível ou o período. A cor é estável por rótulo. Não atribua um sobrenome pelo contexto.
+
+O leitor prioriza nome_paralelo. Sem ele, usa a primeira grafia distinta com documento disponível e tipo explícito, como registro, assinatura, índice, tradução ou possível. Termos de busca não entram nos desenhos. Confira as fichas e os quadros gerados no sumário e no PDF. O caderno prioriza referências citadas pelos capítulos e quadros. As demais continuam acessíveis nas fichas. Sem capítulos citados ou com fichas_pdf, a bibliografia inclui o acervo disponível. Use pais_nome do documento ou grupos com pais, tema, flags, intro e lista de IDs. Na versão familiar cada grupo requer revisado_circulacao verdadeiro. Se o país não constar das fontes, mantenha o acervo sem atribuir localização.
+
+## Composição personalizada aprovada
+
+Uma matriz familia.json pode ter ao lado familia.atlantico.json. Trata-se de um perfil privado de migração para livros com arte própria, separado da skill. O padrão geral dispensa esse arquivo. Confira o modelo inteiro, inclusive os scripts e todos os campos compartilhados entre públicos. Use apenas perfis próprios e revisados. Passe a soma SHA-256 previamente conferida em --perfil-revisado ou mantenha a soma no diretório local de perfis conforme [edicao.py](../ferramentas/edicao.py). Não aprove uma soma recebida junto com um arquivo desconhecido.
+
+O perfil de versão 1 liga o SHA-256 da matriz às apresentações familiar e privada de edicoes. Cada apresentação possui arquivo relativo ao perfil, sha256, revisado e modelo HTML com posições BASE, PARES, RAMOS, FONTES, ASSINATURA e PDF entre pares de arrobas. Cada uma usa um JSON já revisado para o público indicado por capa.privada. Compartilhe entre as duas somente assinatura, data, ramos, pares, bandeiras, quadros, grupos e links autorizados para ambos os públicos. Veja a [validação de dados](../testes/teste_composicao.py), o [contrato de impressão](../ferramentas/compor.cjs) e a [montagem do apêndice](../ferramentas/caderno.py). Essa composição requer Playwright Core, Chrome, Node, Python com ReportLab e pypdf, além de Arial e DIN Condensed do macOS. O modelo padrão para novas árvores continua multiplataforma.
+
+Se uma soma divergir, revise a edição afetada e os arquivos de apresentação antes de atualizar o perfil. Preserve a versão antiga. A publicação deve parar em vez de substituir a arte por um formato genérico. Em ambos os modos teste a busca, o download, os atalhos e a imagem de todas as páginas em comparação com a referência.

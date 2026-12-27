@@ -39,3 +39,7 @@ SOFTWARE.
 ## Ilustração de capa
 
 A vista do Atlântico é uma ilustração gerada por IA. Ela não identifica passageiros, épocas nem a rota de qualquer viagem. As imagens da demonstração retratam uma família fictícia.
+
+## Títulos da edição Atlântico
+
+Barlow Condensed Bold, versão Latin do Fontsource, © 2017 The Barlow Project Authors. O arquivo de fonte segue a [SIL Open Font License 1.1](modelo/OFL.txt). A licença acompanha o leitor offline.
