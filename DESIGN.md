@@ -1,6 +1,6 @@
 # Atlântico
 
-Padrão de leitura da Ancestrama · 3.4
+Padrão de leitura da Ancestrama · 3.5
 
 ## Como o livro abre
 

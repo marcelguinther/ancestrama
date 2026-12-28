@@ -77,6 +77,7 @@ def gerar(entrada, destino, privado=False, chave=None):
         return edicao.gerar(entrada, destino, privado, projeto, navegador_local)
     d = json.loads(entrada.read_text(encoding="utf8"))
     d.setdefault("titulo", "Nossa família")
+    print(montar.ESCOPO_CONFERENCIA, file=sys.stderr)
     erros, avisos = montar.conferir(d)
     if erros:
         raise SystemExit("\n".join(erros))

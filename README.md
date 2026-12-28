@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="README.en.md">English</a> &nbsp;·&nbsp;
   <a href="exemplo/familia-do-vale.pdf"><strong>Ver o livro em PDF</strong></a> &nbsp;·&nbsp;
   <a href="#como-começar">Como começar</a>
 </p>
@@ -123,6 +124,8 @@ NODE_PATH="$HOME/.local/share/ancestrama/runtime/node_modules" node testes/leitu
 ## Privacidade da família
 
 **Mantenha o acervo fora do repositório.** Os scripts funcionam localmente e não chamam APIs de IA. Antes de fornecer documentos ao agente, confira como o serviço trata os dados enviados.
+
+**Ao abrir uma issue pública no GitHub**, reproduza o problema com a família fictícia do Vale e omita dados de pessoas reais, vivas ou falecidas, pois o conteúdo pode continuar circulando mesmo após a edição ou exclusão do relato.
 
 - **Edição familiar** · `--compartilhar` oculta fichas de pessoas vivas ou de situação incerta e filtra documentos e mídias. Revise textos, vínculos, fotos, legendas, locais, links, dados incorporados no HTML e o PDF. Mesmo sem o nome, alguns detalhes podem identificar alguém.
 - **Edição privada** · `--privado-integral` preserva os dados pessoais. Guarde os arquivos em uma pasta de acesso restrito.

@@ -2,6 +2,7 @@
 import argparse
 import base64
 import hashlib
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
@@ -33,7 +34,8 @@ def comparar(a,b):
             return any(afetado(v) for v in o)
         if not isinstance(o,dict):
             return False
-        return (bool(docs.intersection(o.get('docs',[]))) or o.get('lugar') in lugares
+        return (bool(docs.intersection(o.get('docs',[]))) or o.get('doc') in docs
+                or o.get('lugar') in lugares
                 or any(afetado(v) for v in o.values()))
     for d in (a,b):
         for x in d.get('documentos',[]):
@@ -64,11 +66,68 @@ def anexos(paths):
         grupos.setdefault(h.hexdigest(),[]).append(str(path))
     return list(grupos.values())
 
+class Blocos(HTMLParser):
+    """Lê os blocos de dados sem abrir links nem executar o leitor."""
+    def __init__(self):
+        super().__init__()
+        self.blocos = {'dados': [], 'pdf-integral': []}
+        self.atual = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'script':
+            self.atual = self.blocos.get(dict(attrs).get('id'))
+            if self.atual is not None:
+                self.atual.append('')
+
+    def handle_data(self, data):
+        if self.atual is not None:
+            self.atual[-1] += data
+
+    def handle_endtag(self, tag):
+        if tag == 'script':
+            self.atual = None
+
+
+def ler_html(path):
+    s = path.read_text(encoding='utf-8')
+    leitor = Blocos()
+    leitor.feed(s)
+    leitor.close()
+    dados = leitor.blocos['dados']
+    if len(dados) != 1:
+        raise ValueError('Bloco JSON dados ausente ou duplicado no HTML')
+    return json.loads(dados[0]), s, leitor.blocos['pdf-integral']
+
+
 def extrair_html(path):
-    s=path.read_text(encoding='utf-8')
-    m=re.search(r'<script\b[^>]*\bid=["\x27]dados["\x27][^>]*>(.*?)</script>',s,re.S)
-    if not m:raise ValueError('Bloco JSON dados ausente no HTML')
-    return json.loads(m[1]),s
+    dados, s, _ = ler_html(path)
+    return dados, s
+
+
+def pdf_incorporado(s, blocos):
+    # Os perfis personalizados inserem @@PDF@@ em uma posição própria.
+    # O conteúdo de um PDF em base64 começa com a assinatura de %PDF-.
+    if not blocos:
+        blocos = re.findall(r'(?<![A-Za-z0-9+/])JVBERi0[A-Za-z0-9+/]*={0,2}', s)
+    if not blocos:
+        return None, s  # HTML avulso, cujo botão abre a impressão.
+    if len(blocos) != 1:
+        raise ValueError('PDF incorporado duplicado no HTML')
+    try:
+        dados = base64.b64decode(''.join(blocos[0].split()), validate=True)
+    except ValueError as erro:
+        raise ValueError('Base64 inválida no PDF incorporado') from erro
+    if not dados.startswith(b'%PDF-'):
+        raise ValueError('PDF incorporado sem cabeçalho válido')
+    return dados, s.replace(blocos[0], '', 1)
+
+
+def texto_pdf(arquivo=None, dados=None):
+    origem = str(arquivo.resolve()) if arquivo else '-'
+    return subprocess.run(
+        ['pdftotext', '-enc', 'UTF-8', origem, '-'],
+        input=dados, check=True, capture_output=True
+    ).stdout.decode('utf-8')
 
 def verificar(base,anterior=None,arquivos=(),html=None,pdf=None,exigir=(),restrito=(),compartilhar=False):
     d=ler(base)
@@ -82,11 +141,29 @@ def verificar(base,anterior=None,arquivos=(),html=None,pdf=None,exigir=(),restri
     docs=mapa(d,'documentos')
     amostras={}
     if html:
-        e,raw=extrair_html(html)
+        e,raw,blocos=ler_html(html)
+        try:
+            download,raw=pdf_incorporado(raw,blocos)
+        except ValueError as erro:
+            erros.append(str(erro))
+        else:
+            if download is not None:
+                mesmo_pdf = pdf is not None and download == pdf.read_bytes()
+                if pdf is not None and not mesmo_pdf:
+                    erros.append('PDF incorporado no HTML diferente do PDF fornecido')
+                if restrito and not mesmo_pdf:
+                    amostras['PDF incorporado'] = texto_pdf(dados=download)
         amostras['HTML']=raw+' '+json.dumps(e,ensure_ascii=False)
         if [(x.get('titulo'),x.get('texto'),x.get('fontes')) for x in livro]!=[(x.get('titulo'),x.get('texto'),x.get('fontes')) for x in e.get('livro',[])]:
             erros.append('Texto, ordem ou fontes do livro divergentes no HTML')
-        if set(mapa(d,'pessoas'))!=set(mapa(e,'pessoas')):erros.append('Pessoas diferentes no HTML')
+        if compartilhar and e.get('edicao')=='Privada':
+            erros.append('HTML privado na conferência da edição familiar')
+        if d.get('raiz')!=e.get('raiz'):
+            erros.append('Pessoa inicial diferente no HTML')
+        def fichas(dados):
+            return {p['id']:(p.get('nome'),p.get('pai'),p.get('mae')) for p in dados.get('pessoas',[])}
+        if fichas(d)!=fichas(e) or len(d.get('pessoas',[]))!=len(e.get('pessoas',[])):
+            erros.append('Pessoas diferentes no HTML')
     for i in exigir:
         if i not in docs or not any(i in c.get('fontes',[]) for c in livro):
             erros.append('Documento ausente da base ou das fontes dos capítulos: '+i)
@@ -106,18 +183,18 @@ def verificar(base,anterior=None,arquivos=(),html=None,pdf=None,exigir=(),restri
                 if img.split(',')[-1]!=copia.split(',')[-1]:
                     erros.append('Imagem diferente ou ausente no HTML: '+i)
     if pdf:
-        txt=subprocess.run(['pdftotext','-enc','UTF-8',str(pdf.resolve()),'-'],check=True,capture_output=True).stdout.decode()
+        txt=texto_pdf(arquivo=pdf)
         amostras['PDF']=txt
         pags=[limpar(x) for x in txt.rstrip('\f').split('\f')]
         r['paginas_pdf']=len(pags)
-        texto_pdf='\n'.join(pags)
+        conteudo='\n'.join(pags)
         cursor=0
         for j,c in enumerate(livro,1):
             inicio=cursor
             for trecho in [c['titulo'],*c.get('texto',[])]:
                 trecho=limpar(trecho)
                 if not trecho:continue
-                pos=texto_pdf.find(trecho,cursor)
+                pos=conteudo.find(trecho,cursor)
                 if pos<0:
                     erros.append(f'Capítulo {j} divergente, repartido ou sem texto extraível no PDF')
                     cursor=inicio

@@ -1,0 +1,62 @@
+name: Relatar um problema
+description: Use a família fictícia do Vale para descrever o problema sem expor dados pessoais.
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Este relato é público. Não inclua nomes, datas, certidões, fotos ou arquivos de pessoas reais, vivas ou falecidas.
+        Reproduza o problema com a família fictícia do Vale. Editar ou apagar depois não garante que o conteúdo deixe de circular.
+  - type: input
+    id: versao
+    attributes:
+      label: Versão da Ancestrama
+      description: Consulte o campo `version` no início do arquivo `SKILL.md`.
+    validations:
+      required: true
+  - type: input
+    id: assistente
+    attributes:
+      label: Assistente e modelo usados
+      description: Se não souber, escreva “não sei”. Se usou apenas os scripts, escreva “sem assistente”.
+    validations:
+      required: true
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema operacional
+    validations:
+      required: false
+  - type: textarea
+    id: ocorrido
+    attributes:
+      label: O que aconteceu?
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava?
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir o problema com a família fictícia do Vale
+      description: Adapte o exemplo abaixo usando uma cópia de `exemplo/familia.json`.
+      value: Na cópia do exemplo, troquei o documento da ligação de Raul por outro e gerei o livro. Esperava um aviso, mas nada apareceu.
+    validations:
+      required: true
+  - type: textarea
+    id: erro
+    attributes:
+      label: Mensagem de erro
+      description: Retire nomes e caminhos de pastas pessoais antes de colar a mensagem.
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacidade
+    attributes:
+      label: Privacidade
+      options:
+        - label: Confirmo que o relato, inclusive o título e os anexos, não contém dados de pessoas reais.
+          required: true

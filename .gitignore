@@ -35,3 +35,11 @@
 !/modelo/titulo.woff2
 !/modelo/atalhos.js
 !/modelo/quadros.css
+!/README.en.md
+!/.github/
+!/.github/workflows/
+!/.github/workflows/verificar.yml
+!/.github/ISSUE_TEMPLATE/
+!/.github/ISSUE_TEMPLATE/relatar-problema.yml
+!/.github/ISSUE_TEMPLATE/config.yml
+!/testes/eventos.cjs

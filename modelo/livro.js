@@ -36,7 +36,8 @@ function ficha(p,print=false){
  (a?'<p class="destaque">'+e(alias(p))+cites(a.docs,print)+'</p>':'')+
  (flag(p.origem)?'<p>'+e(p.origem.nota)+cites(p.origem.docs,print)+'</p>':'')+
  (p.resumo?'<p>'+e(p.resumo)+'</p>':'')+links(p,print)+
- facts.filter(([,f])=>f).map(([tipo,f])=>'<p><b>'+e([tipo,f.ano,places.get(f.lugar)?.nome].filter(Boolean).join(' · '))+'</b> '+e(f.texto)+cites(f.docs,print)+'</p>').join('')+
+ facts.filter(([,f])=>f).map(([tipo,f])=>'<p><b>'+e([tipo,f.ano,places.get(f.lugar)?.nome].filter(Boolean).join(' · '))+'</b> '+e(f.texto)+cites(f.docs,print)+
+   (Object.hasOwn(labels,f.nivel)?'<small>'+e(labels[f.nivel])+'</small>':'')+'</p>').join('')+
  (p.grafias||[]).map(g=>'<small>'+e(g.tipo)+' · '+e(g.nome)+cites(g.doc?[g.doc]:[],print)+'</small>').join('')+
  (p.duvidas||[]).map(q=>'<aside>Em aberto · '+e(q)+'</aside>').join('')+'</div>';
 }

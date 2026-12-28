@@ -12,7 +12,7 @@ Descubra quem registrava o ato na data do evento. Confirme distrito, religião, 
 | Confirmar entrada | Passageiros e recepção na colônia | Último ato no exterior e primeiro ato local |
 | Separar homônimos | Dois domicílios e dois núcleos familiares | Atos simultâneos incompatíveis, assinaturas |
 
-Em livros brasileiros, consulte também proclamas, dispensas, traslados e averbações. Para registros estrangeiros, procure topônimos nas línguas locais, paróquias vizinhas e arquivos sucessores. Uma fronteira política posterior não determina como a pessoa se identificava. Listas escolares, associações e imprensa ajudam quando há vínculo nominal testável. Prefira acervos públicos, diocesanos e catálogos institucionais. Registre quais realmente abriu.
+Para escolher o acervo por época e lugar, siga as [fontes brasileiras](fontes-brasil.md). Em livros brasileiros, consulte também proclamas, dispensas, traslados e averbações. Para registros estrangeiros, procure topônimos nas línguas locais, paróquias vizinhas e arquivos sucessores. Uma fronteira política posterior não determina como a pessoa se identificava. Listas escolares, associações e imprensa ajudam quando há vínculo nominal testável. Prefira acervos públicos, diocesanos e catálogos institucionais. Registre quais realmente abriu.
 
 ## Leitura
 

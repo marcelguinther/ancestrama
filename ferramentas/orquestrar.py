@@ -6,9 +6,11 @@ import sys
 from pathlib import Path
 
 if __package__:
+    from .diario import acrescentar_jsonl, ler_jsonl
     from .estrategias import PIVOS, ROTAS
 else:
     sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from diario import acrescentar_jsonl, ler_jsonl
     from estrategias import PIVOS, ROTAS
 
 RESULTADOS = ("pista", "conflito", "inconclusivo", "negativo", "bloqueado",
@@ -65,28 +67,25 @@ def historico(p, itens, invalidados=None):
     if invalidados is None:invalidados={}
     arq = p / "decisoes.jsonl"
     estado = {}
-    if arq.exists():
-        for linha in arq.read_text(encoding="utf-8").splitlines():
-            if linha.strip():
-                ev = json.loads(linha)
-                exigir(ev["id"] in itens and ev["resultado"] in RESULTADOS, "Histórico incompatível com a fila")
-                if ev["resultado"] == "reabrir":
-                    # Um elo reaberto deixa a cadeia superior sob revisão.
-                    invalidar = [ev["id"]]
-                    vistos = set()
-                    while invalidar:
-                        alvo = invalidar.pop()
-                        if alvo in vistos:
-                            continue
-                        vistos.add(alvo)
-                        for filho, t in itens.items():
-                            if t.get("depende") == alvo or alvo in t.get("qualquer",[]):
-                                if filho in estado and estado[filho]["resultado"] != "suspenso":
-                                    invalidados[filho]=ev["id"]
-                                    del estado[filho]
-                                invalidar.append(filho)
-                invalidados.pop(ev["id"],None)
-                estado[ev["id"]] = ev
+    for ev in ler_jsonl(arq):
+        exigir(ev["id"] in itens and ev["resultado"] in RESULTADOS, "Histórico incompatível com a fila")
+        if ev["resultado"] == "reabrir":
+            # Um elo reaberto deixa a cadeia superior sob revisão.
+            invalidar = [ev["id"]]
+            vistos = set()
+            while invalidar:
+                alvo = invalidar.pop()
+                if alvo in vistos:
+                    continue
+                vistos.add(alvo)
+                for filho, t in itens.items():
+                    if t.get("depende") == alvo or alvo in t.get("qualquer",[]):
+                        if filho in estado and estado[filho]["resultado"] != "suspenso":
+                            invalidados[filho]=ev["id"]
+                            del estado[filho]
+                        invalidar.append(filho)
+        invalidados.pop(ev["id"],None)
+        estado[ev["id"]] = ev
     return estado
 
 def recortar(itens, ramo):
@@ -198,8 +197,7 @@ def registrar(p, i, resultado, nota, fonte="", controle="", revisao=""):
             exigir(texto(fonte),"Informe acervo e localização ou registro do bloqueio")
     ev=dict(id=i,resultado=resultado,nota=nota,fonte=fonte,controle=controle,revisao=revisao,
             data=datetime.datetime.now().astimezone().isoformat(timespec="seconds"))
-    with (p/"decisoes.jsonl").open("a",encoding="utf-8") as f:
-        f.write(json.dumps(ev,ensure_ascii=False)+"\n")
+    acrescentar_jsonl(p/"decisoes.jsonl", ev)
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
