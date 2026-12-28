@@ -18,6 +18,36 @@ Do not search the web. Explain in English which parent-child links are documente
 which come from family accounts, and which are only clues. Cite the sources.
 ```
 
+## Build the sample tree
+
+You need Python 3.10 or later and a web browser. You can use the unzipped sample on your computer without an AI assistant. The messages and the tree are in Portuguese.
+
+1. Open a terminal in the `ancestrama` folder, the one that contains `SKILL.md`.
+2. Check your Python version. On Windows, replace `python3` with `py -3` in each command. If `py` is unavailable, use `python` if `python --version` reports 3.10 or later.
+
+   ```sh
+   python3 --version
+   ```
+
+3. Check the sample data. Expect one line beginning with **A conferência verifica**. It explains that the tool checks whether the cited documents are listed in the data. You still need to judge whether they support a relationship.
+
+   ```sh
+   python3 -B ferramentas/montar.py exemplo/familia.json --so-conferir
+   ```
+
+4. Build the tree. The tool saves `arvore-demo.html` one level up, next to the `ancestrama` folder.
+
+   ```sh
+   python3 -B ferramentas/montar.py exemplo/familia.json ../arvore-demo.html --compartilhar
+   ```
+
+   The message **Fichas protegidas · 1** means one profile is protected. The `--compartilhar` option creates the sharing edition. Iara is marked as living, so she appears as **Pessoa reservada** (Private person).
+
+5. Open `arvore-demo.html` in your browser. Type **Joannes** in **Procurar alguém** (Find someone) and press Enter. The profile for **João do Vale** opens.
+6. Find the 1907 entry **Assina o livro de casamento** (Signs the marriage register). Select **[livro-1907]** on that line. You should see **Casamento de João e Beatriz** (João and Beatriz’s marriage) and **livro B, folha 17** (book B, folio 17).
+
+If you run step 4 again, change `../arvore-demo.html` to a new name such as `../arvore-demo-2.html`. The tool stops with `FileExistsError` if the file already exists.
+
 ## Read the sample book
 
 Open the [PDF](exemplo/familia-do-vale.pdf) and find **Árvore da família** (Family tree). In the [tree](exemplo/arvore.png), each line connects a child to a parent. The [five labels](referencias/dados.md) describe the evidence for that relationship.
