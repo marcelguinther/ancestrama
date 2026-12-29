@@ -1,24 +1,28 @@
-# Ancestrama 4.0 · Beta 3
+# Ancestrama 4.0.0
 
-[Guia em português](skill/README.md) · [English guide](skill/README.en.md) · [Prévia no GitHub](https://github.com/marcelguinther/ancestrama/releases/tag/v4.0.0-beta.3) · `4.0.0-beta.3`
+[Versão no GitHub](https://github.com/marcelguinther/ancestrama/releases/tag/v4.0.0) · [Guia da oficina](skill/README.md) · [English guide](skill/README.en.md)
 
-## Experimente sem terminal
+## Começar sem terminal
 
-1. **[Baixe Ancestrama.html](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-beta.3/Ancestrama.html)**. Este é o único arquivo necessário para testar a oficina. Use apenas dados fictícios nesta prévia.
-2. Em **Downloads**, abra o arquivo em um navegador com JavaScript. Se o aparelho exibir só uma prévia, use **Abrir com** e escolha o navegador. A oficina funciona offline, sem instalação, conta, servidor ou assistente.
-3. Selecione **Experimentar com a família do Vale**. Na prévia do livro, busque **Joannes** e abra a fonte do casamento de 1907. O exemplo já está no HTML.
+1. **[Baixe Ancestrama.html](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/Ancestrama.html)**. É o único arquivo necessário para usar a oficina no computador.
+2. Em **Downloads**, abra o arquivo em um navegador com JavaScript. Se aparecer só uma prévia de arquivo, use **Abrir com** e escolha o navegador. A oficina funciona offline, sem instalação, conta, servidor ou assistente. Abra **Como usar** para consultar a ajuda.
+3. Para explorar a demonstração, selecione **Experimentar com a família do Vale**. Busque **Joannes** na prévia e abra a fonte do casamento de 1907. Para trabalhar com seus dados, volte a **Início** e selecione **Começar uma pesquisa** ou **Abrir projeto**.
 
-Para retomar a pesquisa depois, use **Salvar projeto privado → Baixar projeto privado**. Se o navegador bloquear o download, use **Tentar baixar de novo**. Em **Conferir ZIP baixado**, selecione a cópia salva antes de sair. Para obter o livro em HTML e PDF, escolha o público, revise a prévia, gere a edição e selecione **Par em ZIP**. [Veja como distinguir os arquivos e retomar a pesquisa](skill/README.md#uma-rodada-sem-rede).
+Use uma cópia privada, fora da pasta da ferramenta. **Salvar projeto privado → Baixar projeto privado** permite retomar a pesquisa. O ZIP inclui histórico e originais sem criptografia. Se o navegador bloquear o download, use **Tentar baixar de novo**. Em **Conferir ZIP baixado**, selecione a cópia salva e confirme que é idêntica antes de sair.
 
-**Skill opcional para assistentes.** [Baixe ancestrama-skill-4.0-beta3.zip](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-beta.3/ancestrama-skill-4.0-beta3.zip). Extraia o pacote em uma pasta de teste separada dos projetos e da instalação [estável 3.5.0](https://github.com/marcelguinther/ancestrama/tree/main). As duas skills usam o nome `ancestrama`. Os links locais dos guias pressupõem a pasta `ancestrama` extraída, que inclui o mesmo HTML.
+Para obter o livro em HTML e PDF, escolha o público, revise a prévia, gere a edição e selecione **Par em ZIP**. Confira a edição familiar antes de qualquer circulação, inclusive imagens, texto livre e dados incorporados. [Veja como distinguir os arquivos e retomar a pesquisa](skill/README.md#sua-pesquisa).
 
-## Pendências da Beta 2 a revisar na Beta 3
+**Skill opcional para assistentes.** [Baixe ancestrama-skill-4.0.0.zip](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/ancestrama-skill-4.0.0.zip) e extraia a pasta `ancestrama`. Use essa pasta com o assistente. O ZIP inclui a mesma oficina. Os links locais nos guias da skill partem da pasta extraída. Para conferir os downloads, consulte [SHA256.txt](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/SHA256.txt).
 
-Os roteiros abaixo descrevem o que observar. Registre cada tentativa na versão em uso, sem transferir resultados entre versões.
+## Limites e piloto com dados fictícios
+
+A versão 4.0.0 é destinada ao uso no computador. Não houve aceite com participantes nem validação em celulares e tablets físicos. A abertura local do HTML, os downloads e o retorno à sessão podem variar em dispositivos móveis. Prefira o computador para editar e salvar. Experimente o PDF revisado para leitura no celular.
+
+Use apenas dados fictícios no piloto e na reprodução de falhas. Estes roteiros descrevem o que observar. Registre cada tentativa na versão em uso, sem transferir resultados entre versões.
 
 | Verificação | Evidência procurada |
 |---|---|
-| [Download e conferência](skill/README.md#reteste-das-pendências-da-beta-2) | Recuperar o ZIP após cancelamento, recusar uma cópia anterior e descartar um resultado de conferência quando os arquivos mudarem. |
+| [Download e conferência](skill/README.md#testes-de-download-e-conferência) | Recuperar o ZIP após cancelamento, recusar uma cópia anterior e descartar um resultado de conferência quando os arquivos mudarem. |
 | [Seleção automática](skill/README.md#seleção-automática) | Observar a versão escolhida em sessões independentes com pedidos de genealogia e pedidos próximos de outro domínio. |
 | [Aparelhos e acessibilidade](skill/README.md#acessibilidade-e-toque) | Conferir oficina, leitor HTML e PDF com toque, teclado, ampliação e leitor de tela, além da [ida e volta do projeto](skill/README.md#transferência-entre-aparelhos). |
 | [Licenças e créditos](skill/README.md#revisão-de-licenças) | Conferir as dependências, as fontes transformadas, as imagens e os avisos nos arquivos distribuídos. |
@@ -29,7 +33,7 @@ Use os [pedidos do piloto com cinco pessoas](skill/README.md#aceite-humano) ou a
 
 No [teste do Safari](skill/README.md#safari-em-primeiro-e-segundo-plano), gere e confira os dois públicos com a aba visível. Repita mudando de aba durante a operação e voltando à oficina. Registre o que ocorreu após o retorno, inclusive eventuais bloqueios. Mantenha as execuções automatizadas do WebKit em registro próprio.
 
-## Roteiro de avaliação
+## Roteiro de avaliação com a família fictícia do Vale
 
 1. Na fonte de 1907, confira a leitura da margem e da assinatura, livro B, folha 17. A amostra inclui a leitura, sem imagem do ato.
 2. Em **Família**, confira se o nome “Iara do Vale” ficou oculto. Revise o material, marque a caixa de revisão e gere o livro. Abra o HTML baixado sem rede e confirme o download do PDF pelo leitor. Compare com o PDF separado.
@@ -40,7 +44,7 @@ No [teste do Safari](skill/README.md#safari-em-primeiro-e-segundo-plano), gere e
 
 ## Situação da migração
 
-O código anterior é a referência de comparação no diretório superior. Só a árvore de fontes v4 alimenta a nova oficina junto aos recursos autorizados do leitor da 3.5. O manifesto v1 continua identificando a base e o diário. O ZIP guarda revisões em arquivos novos e preserva as versões de índices e notas alterados. Se o editor encontrar um índice manual, é possível salvar sem recalcular os índices. A retomada automática precisará de revisão.
+A raiz do repositório conserva as ferramentas da versão 3.5 como referência de compatibilidade. A oficina usa o código de `v4` e recursos selecionados do leitor da 3.5. Para usar a skill, escolha o ZIP da versão 4.0.0. O manifesto v1 continua identificando a base e o diário. O ZIP guarda revisões em arquivos novos e preserva as versões de índices e notas alterados. Se o editor encontrar um índice manual, é possível salvar sem recalcular os índices. A retomada automática precisará de revisão.
 
 ## Conferência e pesquisa
 
@@ -84,11 +88,11 @@ Use **Recompor os dois livros**. Confira separadamente os capítulos, o sumário
 
 O planejador compara os campos por ID com o original e com os recortes de cada público. Se uma mudança atinge a ascendência visível, o desenho vetorial substitui a página correspondente nos dois tamanhos. Mudanças em fichas fora da radial podem atualizar apenas o leitor. O PDF do leitor sempre acompanha a prova. Confira as grafias, o texto e as referências antes de circular qualquer edição.
 
-O conversor desta prévia exige o perfil radial compatível, pôster na abertura do caderno, PDFs clássicos de revisão única sem criptografia, sem rotação ou links na página da árvore a substituir e sem retratos nos nós. A tipografia da árvore usa Arimo. O texto da nova página continua selecionável. A prova procura preservar a marcação original, inserir seções para páginas sem estrutura e descrever a árvore com o recorte de cada público. Se a hierarquia for incompatível, a oficina avisa que há páginas sem marcação. O texto alternativo de árvores extensas remete ao HTML. A leitura de um capítulo recomposto precisa de conferência humana, inclusive nas páginas com fotos e links. Mudar IDs, retirar fichas, alterar os recortes de sigilo, substituir mídias fora dos capítulos ou modificar quadros e fontes exige outra revisão editorial. O limite do desenho é de 3.000 posições e 60 gerações acima da raiz. Quando a largura, a fonte ou a posição das legendas não comportam o conteúdo, a prova pode ser bloqueada.
+O conversor exige o perfil radial compatível, pôster na abertura do caderno, PDFs clássicos de revisão única sem criptografia, sem rotação ou links na página da árvore a substituir e sem retratos nos nós. A tipografia da árvore usa Arimo. O texto da nova página continua selecionável. A prova procura preservar a marcação original, inserir seções para páginas sem estrutura e descrever a árvore com o recorte de cada público. Se a hierarquia for incompatível, a oficina avisa que há páginas sem marcação. O texto alternativo de árvores extensas remete ao HTML. A leitura de um capítulo recomposto precisa de conferência humana, inclusive nas páginas com fotos e links. Mudar IDs, retirar fichas, alterar os recortes de sigilo, substituir mídias fora dos capítulos ou modificar quadros e fontes exige outra revisão editorial. O limite do desenho é de 3.000 posições e 60 gerações acima da raiz. Quando a largura, a fonte ou a posição das legendas não comportam o conteúdo, a prova pode ser bloqueada.
 
 O comprovante detecta alterações a partir do preparo. A confiança inicial depende da revisão do material de origem e da proteção do comprovante. Nunca abra um HTML de procedência desconhecida. Verifique os downloads antes de guardá-los. A detecção de nomes pode incluir homônimos e não cobre o conteúdo visual das fotos.
 
-Use cópias fictícias separadas. O limite do projeto é de 4.096 entradas, 64 MiB por arquivo, 128 MiB expandidos e 144 MiB no ZIP. O navegador controla os downloads e as permissões da pasta. A fonte do PDF cobre um subconjunto dos alfabetos. Uma falha de composição deve permanecer visível. O HTML avulso está disponível no modelo padrão. Ainda são necessárias avaliação de acessibilidade, validação de perfis próprios e provas com outras plataformas e aparelhos físicos.
+Trabalhe em cópia e guarde os originais. O limite do projeto é de 4.096 entradas, 64 MiB por arquivo, 128 MiB expandidos e 144 MiB no ZIP. O navegador controla os downloads e as permissões da pasta. A fonte do PDF cobre um subconjunto dos alfabetos. Uma falha de composição deve permanecer visível. O HTML avulso está disponível no modelo padrão. Ainda são necessárias avaliação de acessibilidade, validação de perfis próprios e provas com outras plataformas e aparelhos físicos.
 
 ## Acessibilidade e compatibilidade
 
@@ -98,7 +102,7 @@ A verificação de navegadores em `.github/workflows/previa-v4.yml` executa o ro
 
 ## Construção e testes
 
-Na raiz de desenvolvimento, o comando `node v4/build.cjs` gera `v4/dist/Ancestrama.html`. `node v4/skill.cjs` cria o pacote opcional `v4/dist/ancestrama-skill-4.0-beta3.zip`. Os guias em `v4/skill` são fontes para o pacote.
+Na raiz de desenvolvimento, o comando `node v4/build.cjs` gera `v4/dist/Ancestrama.html`. `node v4/skill.cjs` cria o pacote opcional `v4/dist/ancestrama-skill-4.0.0.zip`. Os guias em `v4/skill` são fontes para o pacote.
 
 A bancada usa Node 24, o ambiente Python de testes da Ancestrama 3.5, Poppler, Chrome, WebKit automatizado e Playwright Core. Aponte `WEBKIT_BIN` para o executável do motor da bancada, `NODE_PATH` para a pasta de módulos e, se necessário, `FIREFOX_BIN` para Firefox. A validação estrutural usa o validador local de skill-creator. Essas ferramentas servem à equipe. A oficina só requer um navegador moderno com JavaScript.
 

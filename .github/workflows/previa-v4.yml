@@ -1,10 +1,11 @@
-name: Verificar prévia 4.0
+name: Verificar Ancestrama 4.0.0
 on:
   push:
-    branches: [preview/v4]
+    branches: [preview/v4, main]
   pull_request:
     paths:
       - 'v4/**'
+      - 'agents/openai.yaml'
       - 'assets/**'
       - 'exemplo/**'
       - 'ferramentas/**'
@@ -16,6 +17,8 @@ on:
       - 'AVISOS.md'
       - 'DESIGN.md'
       - 'LICENSE'
+      - 'README*.md'
+      - 'SKILL.md'
   workflow_dispatch:
 
 permissions:
@@ -31,19 +34,47 @@ defaults:
 
 env:
   PLAYWRIGHT_VERSION: '1.66.1'
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
 
 jobs:
   previa:
-    name: Pacote, referência e Chromium (Linux)
+    name: Pacote, referência e verificação no Linux
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     outputs:
+      aprovacao: ${{ steps.previa_aprovada.outputs.execucao }}
       projeto_linux: ${{ steps.projeto.outputs.artifact-id }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Consultar a aprovação do mesmo commit em preview/v4
+        id: previa_aprovada
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          if aprovado=$(
+            curl --fail --silent --show-error --connect-timeout 5 --max-time 10 --get \
+              --data-urlencode 'branch=preview/v4' \
+              --data-urlencode 'event=push' \
+              --data-urlencode 'status=success' \
+              --data-urlencode "head_sha=$GITHUB_SHA" \
+              --data-urlencode 'per_page=1' \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/previa-v4.yml/runs" |
+            jq -r --arg sha "$GITHUB_SHA" '
+              .workflow_runs[0]
+              | select(.head_sha == $sha and .head_branch == "preview/v4" and .event == "push" and .conclusion == "success")
+              | .id'
+          ) && [[ "$aprovado" =~ ^[1-9][0-9]*$ ]]; then
+            printf 'execucao=%s\n' "$aprovado" >> "$GITHUB_OUTPUT"
+            printf 'Matriz aprovada em %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$aprovado"
+          else
+            echo "A matriz completa será executada para este commit."
+          fi
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+      - &configurar_node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
           package-manager-cache: false
@@ -52,13 +83,14 @@ jobs:
           python-version: '3.14'
       - name: Construir a oficina e a skill
         run: |
-          pacote=v4/dist/ancestrama-skill-4.0-beta3.zip
+          pacote=v4/dist/ancestrama-skill-4.0.0.zip
           node v4/build.cjs
           node v4/skill.cjs
           unzip -tq "$pacote"
           unzip -p "$pacote" ancestrama/Ancestrama.html | cmp v4/dist/Ancestrama.html -
           sha256sum v4/dist/Ancestrama.html "$pacote"
       - name: Gerar os dois públicos e salvar o projeto fictício no Chromium
+        if: ${{ steps.previa_aprovada.outputs.execucao == '' }}
         run: |
           bancada="$RUNNER_TEMP/bancada"
           npm install --prefix "$bancada" --no-save --ignore-scripts --no-audit --no-fund "playwright-core@$PLAYWRIGHT_VERSION"
@@ -67,6 +99,7 @@ jobs:
           node v4/test/oficina.cjs "$RUNNER_TEMP/Prova de edição" chromium
       - name: Transferir somente o projeto fictício do Linux
         id: projeto
+        if: ${{ steps.previa_aprovada.outputs.execucao == '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: projeto-ficticio-linux
@@ -86,7 +119,7 @@ jobs:
   navegadores:
     name: Oficina offline (${{ matrix.os }}, ${{ matrix.motor }})
     needs: previa
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.previa.outputs.aprovacao == '' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 18
     strategy:
@@ -96,24 +129,16 @@ jobs:
           - {os: ubuntu-24.04, motor: firefox}
           - {os: ubuntu-24.04, motor: webkit}
           - {os: windows-2025, motor: chrome}
-          - {os: windows-2025, motor: msedge}
           - {os: windows-2025, motor: firefox}
-          - {os: macos-15, motor: chrome}
-          - {os: macos-15, motor: webkit}
+          - {os: macos-latest, motor: chrome}
+          - {os: macos-latest, motor: webkit}
     env:
       MOTOR: ${{ matrix.motor }}
-      GIT_CONFIG_COUNT: '1'
-      GIT_CONFIG_KEY_0: core.autocrlf
-      GIT_CONFIG_VALUE_0: 'false'
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: '24'
-          package-manager-cache: false
-      - name: Preparar o navegador na máquina de testes
+      - *checkout
+      - *configurar_node
+      - &preparar_navegador
+        name: Preparar o navegador na máquina de testes
         run: |
           bancada="$RUNNER_TEMP/bancada"
           pacotes=("playwright-core@$PLAYWRIGHT_VERSION")
@@ -131,7 +156,8 @@ jobs:
               fi
               ;;
           esac
-      - name: Gerar os dois públicos, conferir sigilo e recuperar o projeto
+      - &testar_oficina
+        name: Gerar os dois públicos, conferir sigilo e recuperar o projeto
         run: |
           node v4/build.cjs
           node v4/test/oficina.cjs "$RUNNER_TEMP/Prova de edição" "$MOTOR"
@@ -141,22 +167,39 @@ jobs:
           node v4/test/editor.cjs
           node --test --test-name-pattern="^Chrome" v4/test/{segundo-plano,download}.cjs
           node --test --test-concurrency=1 v4/test/auditoria-sessao.cjs v4/test/acessibilidade.cjs v4/test/pdf-acessivel.cjs
+      - name: Conferir montagem editorial e sigilo no Chrome
+        if: ${{ runner.os == 'Windows' && matrix.motor == 'chrome' }}
+        run: node --test --test-concurrency=1 v4/test/{montagem,seguranca}.cjs
       - name: Conferir a geração em segundo plano no WebKit
         if: ${{ runner.os == 'macOS' && matrix.motor == 'webkit' }}
         run: node --test --test-name-pattern="^WebKit" v4/test/{segundo-plano,download}.cjs
+
+  edge:
+    name: Oficina offline e projeto recebido (Windows, Edge)
+    needs: previa
+    if: ${{ !cancelled() && needs.previa.outputs.aprovacao == '' }}
+    runs-on: windows-2025
+    timeout-minutes: 18
+    env:
+      MOTOR: msedge
+    steps:
+      - *checkout
+      - *configurar_node
+      - *preparar_navegador
+      - *testar_oficina
       - name: Receber o projeto fictício do Linux
-        if: ${{ matrix.motor == 'msedge' && needs.previa.outputs.projeto_linux != '' }}
+        if: ${{ needs.previa.outputs.projeto_linux != '' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: projeto-ficticio-linux
           path: ${{ runner.temp }}/Projeto recebido
           digest-mismatch: error
       - name: Reabrir e salvar no Edge do Windows
-        if: ${{ matrix.motor == 'msedge' && needs.previa.outputs.projeto_linux != '' }}
+        if: ${{ needs.previa.outputs.projeto_linux != '' }}
         run: |
           node v4/test/portabilidade.cjs "$RUNNER_TEMP/Projeto recebido/Projeto.zip" msedge "$RUNNER_TEMP/Projeto-retorno.zip"
       - name: Transferir somente o projeto fictício regravado no Windows
-        if: ${{ matrix.motor == 'msedge' && needs.previa.outputs.projeto_linux != '' }}
+        if: ${{ needs.previa.outputs.projeto_linux != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: projeto-ficticio-windows
@@ -168,17 +211,12 @@ jobs:
 
   retorno:
     name: Reabrir no Linux o projeto regravado no Windows
-    needs: [previa, navegadores]
+    needs: [previa, edge]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: '24'
-          package-manager-cache: false
+      - *checkout
+      - *configurar_node
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: projeto-ficticio-windows

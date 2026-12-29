@@ -177,7 +177,14 @@ test('montagem das duas edições no Chrome sem rede', { timeout: 120000 }, asyn
         assert.equal(par.folhas.length, 1);
         assert.equal(normal(par.livro[1]), normal(par.folhas[0]));
         assert.equal(par.livro[0], original.livro[0]);
-        assert.equal(par.imagens[0], original.imagens[0], 'Pixels ou link da capa divergiram.');
+        // Ao marcar a página, a oficina descreve o link sem rótulo do original.
+        // Todo o restante, incluindo pixels, posição, URL e título, deve coincidir.
+        const capa = JSON.parse(original.imagens[0]);
+        const links = capa.at(-1);
+        assert.equal(links.length, 1);
+        assert.deepEqual(links[0].slice(-2), ['', null]);
+        if (mudou) links[0][links[0].length - 2] = 'Abrir link em acervo.invalid';
+        assert.deepEqual(JSON.parse(par.imagens[0]), capa, 'Pixels ou link da capa divergiram.');
         assert.ok(par.extras.includes('https://acervo.invalid/' + marcas[tipo]));
         assert.equal(par.pdf === original.pdf, !mudou);
         assert.equal(par.poster === original.poster, !mudou);

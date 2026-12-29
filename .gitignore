@@ -67,5 +67,3 @@
 !/v4/skill/referencias/*.md
 !/.github/workflows/previa-v4.yml
 !/.gitattributes
-!/v4/skill/agents/
-!/v4/skill/agents/openai.yaml

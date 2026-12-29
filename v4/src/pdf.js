@@ -6,7 +6,7 @@
  const px=.75, largura=345.12, altura=667.92, util=altura-52;
  const rgb=s=>(s.match(/\d+/g)||[]).slice(0,3).map(Number);
  const pdf=new PDFDocument({autoFirstPage:false,margin:0,pdfVersion:'1.7',lang:'pt-BR',tagged:true,displayTitle:true,
-  info:{Title:document.title,Subject:edicao,Creator:'Ancestrama 4.0 · prévia'}});
+  info:{Title:document.title,Subject:edicao,Creator:'Ancestrama 4.0.0'}});
  const livro={tipo:'Document',tag:pdf.struct('Document')};
  pdf.addStructure(livro.tag);
  function estrutura(pai,tipo,opcoes){
@@ -128,7 +128,7 @@
    if(rest){t.setAttribute('x',pos+size*.76);t.textContent=rest}else t.remove();
   }
   for(const img of svg.querySelectorAll('image')){
-   if(!/^data:image\/(png|jpeg);base64,/.test(img.getAttribute('href')||''))throw Error('O retrato da árvore precisa estar em PNG ou JPEG nesta prévia.');
+   if(!/^data:image\/(png|jpeg);base64,/.test(img.getAttribute('href')||''))throw Error('O retrato da árvore precisa estar em PNG ou JPEG.');
   }
   pdf.save();
   SVGtoPDF(pdf,new XMLSerializer().serializeToString(svg),x,y,{
@@ -183,7 +183,7 @@
   const cabe=()=>Array.from(text).every(c=>pdf._font.font.hasGlyphForCodePoint(c.codePointAt(0)));
   if(!cabe()){
    pdf.font('Arimo700');
-   if(!cabe())throw Error('Há caracteres que as fontes desta prévia não conseguem reproduzir no PDF. O HTML e o projeto continuam disponíveis.');
+   if(!cabe())throw Error('Há caracteres que as fontes disponíveis não conseguem reproduzir no PDF. O HTML e o projeto continuam disponíveis.');
    avisos.add('A fonte de parte do texto mudou para preservar caracteres. Confira o PDF.');
   }
   const natural=pdf.widthOfString(text);

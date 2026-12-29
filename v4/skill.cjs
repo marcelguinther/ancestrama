@@ -34,9 +34,13 @@ function empacotar() {
   const incluir = (destino, bytes) => { files['ancestrama/' + destino] = Buffer.from(bytes) };
   for (const nome of ['LICENSE', 'AVISOS.md', 'assets/monograma.png', 'modelo/OFL.txt',
     'modelo/terra.svg', 'exemplo/familia.json', 'referencias/fontes-brasil.md']) incluir(nome, ler('../' + nome));
-  incluir('DESIGN.md', ler('../DESIGN.md').toString().replace(' · 3.5', ' · 4.0 Beta 3'));
+  incluir('DESIGN.md', ler('../DESIGN.md').toString().replace(' · 3.5', ' · 4.0.0'));
   for (const nome of ['Arimo', 'fflate', 'svg', 'pdfkit', 'pdfjs','componentes']) incluir('licencas/' + nome + '.LICENSE', vendor(nome + '.LICENSE'));
-  for (const nome of ['agents/openai.yaml', 'SKILL.md', 'README.md', 'README.en.md']) incluir(nome, ler('skill/' + nome));
+  incluir('agents/openai.yaml', ler('../agents/openai.yaml'));
+  // A entrada única da raiz usa caminhos do repositório. A cópia instalada funciona offline.
+  incluir('SKILL.md', Buffer.from(ler('../SKILL.md').toString().replaceAll('](v4/skill/', '](')
+    .replace('](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/Ancestrama.html)', '](Ancestrama.html)')));
+  for (const nome of ['README.md', 'README.en.md']) incluir(nome, ler('skill/' + nome));
   for (const guia of ['11-operacao', '12-investigacao', '13-reconciliacao', '14-projeto', '15-entrega', 'busca', 'dados', 'assistente']) {
     const nome = 'referencias/' + guia + '.md';
     incluir(nome, ler('skill/' + nome));
@@ -62,7 +66,7 @@ function empacotar() {
 module.exports = { adaptador, empacotar };
 if (require.main === module) {
   const zip = empacotar();
-  const destino = 'dist/ancestrama-skill-4.0-beta3.zip';
+  const destino = 'dist/ancestrama-skill-4.0.0.zip';
   fs.writeFileSync(path.join(__dirname, destino), zip);
   console.log(destino + ' · ' + zip.length + ' bytes');
 }

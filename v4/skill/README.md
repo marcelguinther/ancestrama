@@ -1,24 +1,37 @@
-# Ancestrama 4.0 · Beta 3
+# Ancestrama 4.0.0
 
-[English](README.en.md) · `4.0.0-beta.3` · [Seleção automática](#seleção-automática) · [Aceite humano](#aceite-humano) · [Registro de aceite](#registro-de-aceite)
+[English](README.en.md) · [Sua pesquisa](#sua-pesquisa) · [Piloto fictício](#uma-rodada-sem-rede) · [Seleção automática](#seleção-automática) · [Registro de aceite](#registro-de-aceite)
 
-## Começar sem terminal
+## Começar no computador sem instalar nada
 
-1. [Baixe Ancestrama.html](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-beta.3/Ancestrama.html) e localize o arquivo em **Downloads**. Se estiver na [página da Beta 3](https://github.com/marcelguinther/ancestrama/releases/tag/v4.0.0-beta.3), escolha esse nome em **Assets**.
-2. Abra o arquivo no navegador com JavaScript. Se aparecer só uma prévia, use **Abrir com** e escolha o navegador. Depois do download, a oficina funciona sem rede, instalação, conta ou assistente.
-3. Escolha **Experimentar com a família do Vale**. A demonstração já vem no arquivo. Use apenas dados fictícios nesta prévia. A versão estável continua sendo a 3.5.0.
+1. [Baixe Ancestrama.html](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/Ancestrama.html) e localize o arquivo em **Downloads**. Na [página da versão 4.0.0](https://github.com/marcelguinther/ancestrama/releases/tag/v4.0.0), escolha esse nome em **Assets**. O arquivo [SHA256.txt](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/SHA256.txt) contém as somas para conferência opcional dos downloads.
+2. Abra o HTML em um navegador com JavaScript. Se aparecer só uma prévia, use **Abrir com** e escolha o navegador. A oficina funciona offline, sem terminal, conta ou assistente. **Como usar** abre a ajuda.
+3. Para conhecer a oficina antes de começar, escolha **Experimentar com a família do Vale**. A demonstração já vem no arquivo. Volte a **Início** para criar seu próprio projeto.
 
-Para testar a [skill](SKILL.md) opcional, [baixe o ZIP da Beta 3](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-beta.3/ancestrama-skill-4.0-beta3.zip) e extraia-o em uma pasta separada. Na pasta `ancestrama` extraída, os links locais abrem a mesma [oficina](Ancestrama.html) e a [amostra fictícia](exemplo/familia.json). As duas versões usam o nome `ancestrama`. Preserve a instalação estável e mantenha os testes fora dos projetos reais.
+**Celulares e tablets.** Ainda não houve aceite com participantes nem validação em aparelhos móveis reais. A abertura de HTML local, os downloads e a retomada podem variar entre aparelhos. Prefira o computador para editar e salvar. Para leitura no celular, experimente o PDF da edição revisada.
 
-## Uma rodada sem rede
+**Skill opcional.** [Baixe ancestrama-skill-4.0.0.zip](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/ancestrama-skill-4.0.0.zip) e extraia a pasta `ancestrama`. Os links locais deste guia funcionam dentro dessa pasta, que contém a [oficina](Ancestrama.html), a [amostra](exemplo/familia.json) e as [instruções do assistente](SKILL.md). Se seu assistente aceita skills, use essa pasta. O repositório conserva as ferramentas da 3.5 para compatibilidade.
 
-Desconecte a rede antes de abrir o HTML. Reserve uma pasta para cada tipo de download. Os nomes abaixo são os sugeridos pela oficina.
+## Sua pesquisa
+
+1. Escolha **Começar uma pesquisa**, informe o título do livro e a pessoa inicial e use **Criar projeto**. A primeira ficha começa protegida. Em **Editar dados**, acrescente pessoas, vínculos, fontes e capítulos. Use **Aplicar alterações** para conferir a prévia.
+2. Para continuar uma pesquisa, escolha **Abrir projeto → Escolher arquivos ou ZIP** e abra o ZIP privado. Se usar uma pasta de projeto, selecione uma cópia só dessa família. Todos os arquivos selecionados podem entrar no ZIP. Preserve originais e versões em uma pasta privada fora da skill.
+3. **Não há gravação automática.** Use **Salvar projeto privado → Baixar projeto privado**. Se o navegador bloquear o download, escolha **Tentar baixar de novo** para receber o mesmo arquivo. Em **Conferir ZIP baixado**, selecione a cópia e aguarde a confirmação de que ela é idêntica. Se houver edições sem conferência, a oficina pede confirmação ao sair. Confira também a [retomada](referencias/14-projeto.md) reabrindo o ZIP.
+4. Em **Quem vai ler?**, escolha **Família** ou **Somente eu**. Revise cada edição antes de marcar a caixa de revisão. Gere a edição e escolha **Par em ZIP**. Confira os arquivos extraídos em **Conferir arquivos**, no mesmo navegador e público. Na edição familiar, revise texto livre, fotos, legendas, links, dados incorporados ao HTML e o PDF. Mesmo sem o nome, alguns detalhes podem identificar alguém.
+
+Reserve uma pasta para cada tipo de download. Os nomes abaixo são os sugeridos pela oficina.
 
 | Arquivo | Para que serve |
 |---|---|
 | `Projeto-privado-….zip` | Retomar a pesquisa com originais e histórico. É privado e fica sem criptografia. |
 | `Familia.zip` | Abrir o livro familiar em HTML e PDF. Revise os dois arquivos antes de considerar a circulação. |
 | `Familia-privado.zip` | Conferir o livro integral em HTML e PDF. Guarde-o em local privado. |
+
+A oficina não envia dados a uma IA. Se usar um assistente externo, confira o tratamento de dados do serviço e compartilhe apenas trechos autorizados e necessários. Mantenha o projeto, os rascunhos e os contextos de pesquisa em local privado.
+
+## Uma rodada sem rede
+
+**Piloto com dados fictícios.** Use somente dados fictícios neste roteiro e nos testes seguintes. Reserve pastas de teste separadas dos seus projetos. Desconecte a rede antes de abrir o HTML.
 
 1. Selecione **Experimentar com a família do Vale**. Busque **Joannes**, abra a ficha de João e a fonte do casamento de 1907. A leitura cadastrada distingue Joannes na margem e João na assinatura, livro B, folha 17. A demonstração não inclui a imagem desse ato.
 2. Em **Editar dados → Livro**, acrescente “Piloto” ao título e use **Aplicar alterações**. Em **Pesquisa → Retomada**, acrescente a `RETOMADA.md` a pergunta “Qual das duas Luzias era mãe de Eva?” e use **Registrar nota**. A filiação deve continuar como pista.
@@ -72,9 +85,9 @@ Para testar com um assistente local autorizado, indique o [guia desta cópia](SK
 
 ## Seleção automática
 
-Use um ambiente de teste em que **Ancestrama 4.0 · Beta 3** já apareça como única versão de `ancestrama`. A oficina sozinha funciona sem assistente. Abrir o HTML, extrair o ZIP ou pedir ao assistente que siga o guia não demonstra seleção automática.
+Use um ambiente de teste em que **Ancestrama 4.0.0** já apareça como única versão de `ancestrama`. A oficina sozinha funciona sem assistente. Abrir o HTML, extrair o ZIP ou pedir ao assistente que siga o guia não demonstra seleção automática.
 
-Envie um pedido por sessão nova, sem mencionar a skill, mostrar a tabela ou carregar os guias. Todos os casos são fictícios. Registre em separado o pedido, o idioma, o assistente e a versão, a skill observada e o resultado da resposta. Se o cliente não mostrar qual skill usou ou exigir substituir a estável, mantenha o acionamento como **pendente**.
+Envie um pedido por sessão nova, sem mencionar a skill, mostrar a tabela ou carregar os guias. Todos os casos são fictícios. Registre em separado o pedido, o idioma, o assistente e a versão, a skill observada e o resultado da resposta. Se o cliente não mostrar qual skill usou ou houver conflito de versões, mantenha o acionamento como **pendente**.
 
 | Pedido sem mencionar a skill | Resultado esperado |
 |---|---|
@@ -109,9 +122,9 @@ Reserve uma sessão offline para cada uma das **cinco pessoas voluntárias**. De
 | B | “Acrescente Piloto ao título e anote a dúvida sobre a mãe de Eva. Mostre como sabe que a cópia foi salva. Feche e retome. Mostre o título anterior.” | Localiza e confere o ZIP do projeto, recupera título e nota, mantém a filiação como pista e encontra a revisão anterior. Reabre a cópia com o título corrigido. |
 | C | “Prepare o livro para os dois públicos. O que poderia circular depois da revisão? Abra o livro e recupere seu PDF sem enviar nada.” | Separa o par familiar dos arquivos privados. Encontra Iara só no livro privado. Recupera o PDF pelo HTML e distingue o livro do ZIP do projeto. |
 
-### Reteste das pendências da Beta 2
+### Testes de download e conferência
 
-Use uma cópia de teste depois das tarefas observadas. Registre o resultado de cada tentativa na Beta 3, sempre separado do registro da versão anterior.
+Use uma cópia de teste depois das tarefas observadas. Registre o resultado de cada tentativa na versão em uso, separado dos resultados anteriores.
 
 - **Download do projeto.** Cancele o primeiro download depois de editar. Ao tentar voltar ao início, mantenha a sessão aberta. Peça de novo o mesmo ZIP. Em **Conferir ZIP baixado**, teste uma cópia anterior e depois a atual. Só a atual deve ser aceita. Confira a retomada pelo passo 3.
 - **Conferência de arquivos.** Depois de conferir o par familiar, mude uma fonte exigida ou troque o PDF. O resultado anterior deve desaparecer. Repita enquanto a conferência ainda estiver em curso e verifique se a resposta antiga reaparece. Se não conseguir mudar a tempo, deixe essa tentativa pendente.
@@ -127,7 +140,7 @@ Teste o Safari real sem rede. Comece cada rodada com o mesmo ZIP privado salvo n
 
 ### Transferência entre aparelhos
 
-Parta do ZIP privado fictício salvo no passo 3. Mantenha o original e copie apenas esse ZIP por meio local para um segundo aparelho com a mesma prévia. Abra-o sem rede, confira o título, a nota em **Pesquisa → Retomada**, a pista de Eva e **Versão anterior**. Reabra o ZIP atualizado e gere e confira os dois pares no equipamento de destino, pelos passos 4 e 5.
+Parta do ZIP privado fictício salvo no passo 3. Mantenha o original e copie apenas esse ZIP por meio local para um segundo aparelho com a mesma versão da oficina. Abra-o sem rede, confira o título, a nota em **Pesquisa → Retomada**, a pista de Eva e **Versão anterior**. Reabra o ZIP atualizado e gere e confira os dois pares no equipamento de destino, pelos passos 4 e 5.
 
 Para testar a volta, acrescente “Retorno” à nota no destino, salve um novo ZIP privado e leve a nova cópia ao aparelho inicial. Confirme a alteração. Em **Conferir arquivos → Versões**, escolha o ZIP original como **Outra versão** e use **Comparar versões**. A cópia comparada deve ser a versão anterior. Registre a origem, o destino e o resultado de cada sentido sem identificar os aparelhos.
 
@@ -180,7 +193,7 @@ Copie as tabelas para um arquivo local fora do pacote. Use uma linha por pessoa 
 | Leitor de tela / Screen reader · HTML | pendente | |
 | Leitor de tela / Screen reader · PDF | pendente | |
 
-Para cada teste, anote data, versão da prévia, tipo de aparelho, sistema, navegador e tecnologia assistiva com versões, tarefa, resultado observado e código da evidência local. Separe os detalhes técnicos das linhas P01 a P05. Omita nomes, contatos, dados pessoais, caminhos locais e identificadores de aparelhos. Não guarde imagens ou gravações de participantes.
+Para cada teste, anote data, versão da oficina, tipo de aparelho, sistema, navegador e tecnologia assistiva com versões, tarefa, resultado observado e código da evidência local. Separe os detalhes técnicos das linhas P01 a P05. Omita nomes, contatos, dados pessoais, caminhos locais e identificadores de aparelhos. Não guarde imagens ou gravações de participantes.
 
 Se houver exposição de dados, perda de versão, troca de público ou alteração inesperada da composição, interrompa a entrega. Registre como reproduzir com a amostra fictícia e preserve as cópias de teste. Este roteiro não autoriza envio ou publicação.
 

@@ -61,4 +61,4 @@ const html=preencher(ler('src/index.html'),{
 });
 fs.mkdirSync('dist',{recursive:true});
 fs.writeFileSync('dist/Ancestrama.html',html);
-console.log('Ancestrama 4.0 Beta 3 · '+Buffer.byteLength(html)+' bytes');
+console.log('Ancestrama 4.0.0 · '+Buffer.byteLength(html)+' bytes');

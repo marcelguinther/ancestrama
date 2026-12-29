@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>Sua história, geração por geração.</strong><br>
-  Uma skill de IA para investigar suas origens e criar uma árvore genealógica com fontes.
+  Crie uma árvore genealógica e um livro de família com fontes, no seu computador.
 </p>
 
 <p align="center">
@@ -13,11 +13,40 @@
   <a href="#como-começar">Como começar</a>
 </p>
 
-> **Prévia 4.0 · Beta 3 para testes com dados fictícios.** [Baixe Ancestrama.html](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-beta.3/Ancestrama.html) e abra o arquivo no navegador, sem instalação ou terminal. [Veja o guia e a skill opcional](v4/README.md). As instruções abaixo são da [versão estável 3.5.0](https://github.com/marcelguinther/ancestrama/tree/main).
+**[Baixe Ancestrama.html](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/Ancestrama.html)** e abra no navegador do computador. Esse arquivo contém a oficina completa e a demonstração. Funciona offline, sem instalação, terminal, conta ou assistente de IA.
+
+[Versão 4.0.0](https://github.com/marcelguinther/ancestrama/releases/tag/v4.0.0) · [Guia da oficina](v4/README.md) · [Skill opcional](#usar-com-um-assistente) · [Somas SHA-256](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/SHA256.txt)
+
+## Como começar
+
+1. Em **Downloads**, abra `Ancestrama.html` em um navegador com JavaScript. Se aparecer apenas uma prévia do arquivo, escolha **Abrir com** e selecione o navegador. Use **Como usar** para abrir a ajuda.
+2. Para conhecer a oficina, escolha **Experimentar com a família do Vale**. Procure **Joannes** e abra a fonte do casamento de 1907 na ficha de João. Para usar seus dados, volte a **Início**.
+3. Escolha **Começar uma pesquisa**, informe o título e o nome da pessoa inicial e use **Criar projeto**. Essa ficha começa protegida. Em **Editar dados**, acrescente pessoas, vínculos, fontes e capítulos. Clique em **Aplicar alterações** para ver a prévia.
+4. **Salve antes de fechar.** Escolha **Salvar projeto privado → Baixar projeto privado**. Em **Conferir ZIP baixado**, selecione a cópia salva e confirme que é idêntica. Se o navegador bloquear o download, escolha **Tentar baixar de novo**. Para continuar depois, abra a oficina e use **Abrir projeto → Escolher arquivos ou ZIP**.
+
+A versão 4.0.0 é voltada ao computador. O piloto com pessoas e os testes em celulares e tablets físicos ainda estão pendentes. A abertura de HTML local, os downloads e a retomada podem variar em aparelhos móveis. Para leitura no celular, experimente o PDF revisado.
+
+## Qual arquivo guardar
+
+| Arquivo | Para que serve |
+|---|---|
+| `Ancestrama.html` | Abrir a oficina. As mudanças da sua pesquisa ficam no projeto salvo à parte. |
+| `Projeto-privado-….zip` | Retomar a pesquisa com originais e histórico. Guarde-o em pasta privada. O ZIP fica sem criptografia. |
+| `Familia.zip` | Ler a edição familiar em HTML e PDF. Revise ambos antes de considerar o compartilhamento. |
+| `Familia-privado.zip` | Consultar a edição integral em HTML e PDF. Mantenha ambos em local privado. |
+
+Para gerar o livro, selecione **Família** ou **Somente eu**. Confira o conteúdo, confirme a revisão, gere a edição e clique em **Par em ZIP**. Extraia o par e use **Conferir arquivos** no mesmo navegador e com o mesmo público. O leitor HTML também permite baixar o PDF sem rede.
+
+## Privacidade da família
+
+- Trabalhe em uma cópia, preserve os originais e mantenha o acervo fora do repositório e da pasta da skill. Se selecionar uma pasta de projeto, todos os arquivos dela podem entrar na cópia privada.
+- O filtro familiar ajuda a ocultar dados reservados. Revise textos, vínculos, fotos, legendas, locais, links, dados incorporados ao HTML e o PDF. Mesmo sem o nome, alguns detalhes podem identificar alguém.
+- A oficina não consulta acervos nem envia dados a uma IA. Se usar um assistente, confira como o serviço trata os dados. Forneça só os trechos necessários e autorizados.
+- Para reproduzir um problema ou abrir uma discussão pública, use apenas exemplos fictícios. Omita documentos, nomes, caminhos locais e outros dados da família.
 
 ## Da primeira pista ao livro da família
 
-**João e Joannes eram a mesma pessoa?** No casamento de 1907 da família fictícia do Vale, o nome na margem era *Joannes*. No rodapé, o noivo assinou *João*. A Ancestrama reúne as duas grafias na mesma ficha e cita a fonte exata, o livro B, folha 17.
+**João e Joannes eram a mesma pessoa?** Segundo a leitura do casamento de 1907 da família fictícia do Vale, a margem traz *Joannes* e a assinatura traz *João*. A Ancestrama reúne as duas grafias na mesma ficha e cita a fonte exata, o livro B, folha 17. A demonstração contém a leitura, sem a imagem do ato.
 
 <p align="center">
   <a href="exemplo/familia-do-vale.pdf"><img src="exemplo/capa.png" width="19%" alt="Abrir o livro Os caminhos da família do Vale em PDF"></a>
@@ -29,29 +58,19 @@
 
 **E quando falta uma prova?** Duas vizinhas se chamavam Luzia Ribeiro. A linha tracejada entre Eva e Luzia indica que a filiação ainda é uma hipótese. O próximo passo é procurar o registro de nascimento de Eva e conferir o nome da mãe.
 
-Com a Ancestrama, você pode partir de uma foto, de uma história ou de uma pesquisa em andamento.
+## Usar com um assistente
 
-| O que você tem | O que pode descobrir ou produzir |
-| --- | --- |
-| Uma certidão antiga | Uma transcrição com trechos ilegíveis marcados e uma explicação do que o documento comprova. |
-| Nomes e datas que divergem | Uma cronologia para cada candidato, com as coincidências e os conflitos que ajudam a distinguir homônimos. |
-| Uma pesquisa em várias pastas | Um diário de consultas, decisões e próximos passos para retomar o trabalho sem começar do zero. |
-| Uma história para compartilhar | Um livro em PDF e uma árvore interativa em HTML com busca, mapas e fontes por capítulo. Ambos abrem offline. |
+A [skill opcional](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/ancestrama-skill-4.0.0.zip) orienta o assistente a comparar registros, distinguir homônimos e indicar o alcance de cada fonte. O acesso a imagens e a acervos depende dos recursos e das permissões do assistente.
 
-## Como começar
+Extraia `ancestrama-skill-4.0.0.zip`. Se seu assistente aceita skills, use a pasta `ancestrama` extraída, com `SKILL.md` no primeiro nível. Se ele aceita pastas como contexto, indique a mesma pasta e peça que siga esse arquivo. O ZIP inclui a oficina e seus guias. As ferramentas 3.5 continuam na raiz do repositório para compatibilidade. Use o ZIP da versão 4.0.0 para instalar a skill.
 
-1. **[Baixe a Ancestrama](https://github.com/marcelguinther/ancestrama/releases/latest/download/ancestrama.zip).** Extraia o ZIP e coloque a pasta `ancestrama` no diretório de skills do seu agente. Se o GitHub acrescentou um sufixo ao nome da pasta, remova-o. O arquivo [SKILL.md](SKILL.md) deve ficar diretamente dentro de `ancestrama`.
-2. **Experimente com a família do Vale.** Copie o pedido abaixo. Ele usa apenas os [dados fictícios incluídos](exemplo/familia.json).
+Para experimentar com a [família fictícia do Vale](exemplo/familia.json), use este pedido.
 
-   ```text
-   Use $ancestrama para investigar o exemplo da família do Vale, sem acessar a internet.
-   Por que João e Joannes aparecem na mesma ficha? Luzia era a mãe de Eva?
-   Mostre as fontes, o que ainda é incerto e qual documento procurar a seguir.
-   ```
-
-3. **Comece sua pesquisa.** Escolha uma pasta privada fora do repositório. Conte o que sabe sobre uma pessoa, onde ela viveu e o que você quer descobrir. Se já tem um projeto, preserve o manifesto `genealogia.json` e siga o [guia de retomada](referencias/14-projeto.md).
-
-Se o seu agente não tiver um diretório de skills, abra a pasta como contexto e peça que ele siga o [SKILL.md](SKILL.md). Em um chat que aceita apenas texto, forneça as instruções e os trechos necessários para a análise.
+```text
+Use $ancestrama para investigar o exemplo da família do Vale, sem acessar a internet.
+Por que João e Joannes aparecem na mesma ficha? Luzia era a mãe de Eva?
+Mostre as fontes, o que ainda é incerto e qual documento procurar a seguir.
+```
 
 ### Três pedidos para a sua família
 
@@ -64,73 +83,9 @@ Se o seu agente não tiver um diretório de skills, abra a pasta como contexto e
 **Para preparar o livro**
 > Conte a história dos meus avós em capítulos curtos. Inclua as fontes em cada capítulo, gere o PDF e a árvore interativa e destaque o que preciso revisar antes de compartilhar.
 
-## Modelos e requisitos
+## Projetos existentes
 
-Segundo o autor, a Ancestrama foi validada com **GPT-6.3 Astra**. Você pode usar qualquer modelo capaz de seguir as instruções. Para cruzar muitos registros ou resolver conflitos de identidade, prefira modelos mais potentes, com bom raciocínio e contexto longo. Para manuscritos, escolha um modelo com visão e confira a transcrição na imagem original.
-
-| Recurso | O que você precisa |
-| --- | --- |
-| Comparar relatos e transcrições | Um agente de IA com acesso ao material escolhido. |
-| Consultar acervos online | Navegação e autorização de acesso ao acervo. |
-| Validar dados e gerar a árvore HTML | Python 3.10 ou superior, com a biblioteca padrão. |
-| Gerar o livro em PDF | Chrome, Chromium ou Edge, além do Python. Recomendamos Node.js com Playwright para imprimir. |
-
-<details>
-<summary><strong>Gerar a demonstração localmente, sem IA</strong></summary>
-
-Na pasta da skill, execute os comandos abaixo. No Windows, você pode substituir `python3` por `py -3`.
-
-```sh
-python3 -B ferramentas/montar.py exemplo/familia.json --so-conferir
-python3 -B ferramentas/montar.py exemplo/familia.json ../arvore-demo.html --compartilhar
-```
-
-Abra `arvore-demo.html` no navegador. Digite **Joannes** em **Procurar alguém** e pressione Enter. Na ficha de João, abra a referência do casamento.
-
-Para gerar o par completo, escolha uma pasta de saída que ainda não exista.
-
-```sh
-python3 -B ferramentas/entregar.py exemplo/familia.json ../livro-demo --compartilhar
-```
-
-A pasta terá `Familia.pdf` e `Familia.html`. O HTML inclui o mesmo PDF para download. O [guia de entrega](referencias/15-entrega.md) explica como configurar o navegador, o Playwright e a verificação de texto com Poppler.
-
-</details>
-
-<details>
-<summary><strong>Formato dos dados e limites da árvore</strong></summary>
-
-O modelo Atlântico organiza as fontes por país e mostra as grafias dos nomes junto com os documentos que as sustentam. Para preservar a diagramação de uma edição aprovada, consulte o [guia de composição personalizada](referencias/15-entrega.md). Use apenas perfis locais que você tenha revisado. O exemplo e as novas árvores dispensam esse perfil.
-
-O gerador usa o [formato JSON da Ancestrama](referencias/dados.md). A importação direta de GEDCOM ainda não está disponível. O [modelo Atlântico](DESIGN.md) está em português e o diagrama usa os campos `pai` e `mae`. Registre outros vínculos nas fichas com as respectivas fontes. Adapte as variantes de nomes à língua e à comunidade pesquisadas.
-
-</details>
-
-<details>
-<summary><strong>Executar os testes</strong></summary>
-
-Os testes usam dados fictícios e verificam as ferramentas locais. A precisão das leituras depende do modelo e da qualidade das fontes.
-
-```sh
-python3 -B -m unittest discover -s testes -p "teste*.py"
-```
-
-Para testar a navegação offline, gere o livro de exemplo e instale o Playwright conforme o [guia de entrega](referencias/15-entrega.md). Em sistemas Unix, com Chrome e Node.js disponíveis, execute o comando abaixo.
-
-```sh
-NODE_PATH="$HOME/.local/share/ancestrama/runtime/node_modules" node testes/leitura.cjs ../livro-demo/Familia.html
-```
-
-</details>
-
-## Privacidade da família
-
-**Mantenha o acervo fora do repositório.** Os scripts funcionam localmente e não chamam APIs de IA. Antes de fornecer documentos ao agente, confira como o serviço trata os dados enviados.
-
-**Ao abrir uma issue pública no GitHub**, reproduza o problema com a família fictícia do Vale e omita dados de pessoas reais, vivas ou falecidas, pois o conteúdo pode continuar circulando mesmo após a edição ou exclusão do relato.
-
-- **Edição familiar** · `--compartilhar` oculta fichas de pessoas vivas ou de situação incerta e filtra documentos e mídias. Revise textos, vínculos, fotos, legendas, locais, links, dados incorporados no HTML e o PDF. Mesmo sem o nome, alguns detalhes podem identificar alguém.
-- **Edição privada** · `--privado-integral` preserva os dados pessoais. Guarde os arquivos em uma pasta de acesso restrito.
+Em **Abrir projeto**, use o ZIP privado, uma cópia da pasta com `genealogia.json` ou a matriz JSON da Ancestrama com seus anexos. Se houver perfil editorial ou histórico, preserve o conjunto completo. A oficina não importa GEDCOM diretamente. Veja os [formatos, limites e requisitos para edições aprovadas](v4/README.md#perfis-e-limites).
 
 ## Licença e autoria
 

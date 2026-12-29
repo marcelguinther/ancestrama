@@ -1,24 +1,37 @@
-# Ancestrama 4.0 · Beta 3
+# Ancestrama 4.0.0
 
-[Português](README.md) · `4.0.0-beta.3` · [Automatic selection](#automatic-selection) · [Human acceptance](#human-acceptance) · [Acceptance log](README.md#registro-de-aceite)
+[Português](README.md) · [Your research](#your-research) · [Fictional pilot](#one-offline-session) · [Automatic selection](#automatic-selection) · [Acceptance log](README.md#registro-de-aceite)
 
-## Start without a terminal
+## Start on a computer without installing anything
 
-1. [Download Ancestrama.html](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-beta.3/Ancestrama.html) and find the file in **Downloads**. On the [Beta 3 release page](https://github.com/marcelguinther/ancestrama/releases/tag/v4.0.0-beta.3), choose that file under **Assets**.
-2. Open the file in a browser with JavaScript enabled. If you see only a file preview, use **Open with** and choose your browser. After the download, the app works offline without installation, an account or an assistant.
-3. Select **Experimentar com a família do Vale** to open the built-in demo. The controls are in Portuguese. Use only fictional data in this preview. Version 3.5.0 remains the stable release.
+1. [Download Ancestrama.html](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/Ancestrama.html) and find it in **Downloads**. On the [4.0.0 release page](https://github.com/marcelguinther/ancestrama/releases/tag/v4.0.0), choose that file under **Assets**. [SHA256.txt](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/SHA256.txt) contains optional download checksums.
+2. Open the HTML in a browser with JavaScript enabled. If you see only a file preview, use **Open with** and choose your browser. The app works offline without a terminal, an account or an assistant. Its controls are in Portuguese. Choose **Como usar** for help.
+3. To try the built-in demo, choose **Experimentar com a família do Vale**. Return to **Início** to start your own project.
 
-To try the optional [assistant skill](SKILL.md), [download the Beta 3 ZIP](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-beta.3/ancestrama-skill-4.0-beta3.zip) and extract it into a separate folder. In the extracted `ancestrama` folder, the local links open the same [app](Ancestrama.html) and [fictional sample](exemplo/familia.json). Both versions use the name `ancestrama`. Keep the stable installation and real projects separate from your tests.
+**Phones and tablets.** User acceptance testing and validation on physical mobile devices are still pending. Opening local HTML files, downloading and resuming work can vary by device. Use a computer for editing and saving. Try the reviewed PDF for reading on a phone.
 
-## One offline session
+**Optional assistant skill.** [Download ancestrama-skill-4.0.0.zip](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/ancestrama-skill-4.0.0.zip) and extract the `ancestrama` folder. This guide’s local links work inside that folder, which contains the [app](Ancestrama.html), [sample](exemplo/familia.json) and [assistant instructions](SKILL.md). If your assistant supports skills, use that folder. The repository retains earlier 3.5 tools for compatibility.
 
-Disconnect before opening the HTML. Set aside a folder for each download type. The app suggests these names.
+## Your research
+
+1. Choose **Começar uma pesquisa**, enter a book title and the name of the person at the center of the tree, and choose **Criar projeto**. The first record starts private. Under **Editar dados**, add people, relationships, sources and chapters. Choose **Aplicar alterações** to preview changes.
+2. To resume research, choose **Abrir projeto → Escolher arquivos ou ZIP** and open the private project ZIP. If you use a project folder, select a copy containing only that family. The ZIP can include every selected file. Keep originals and revisions in a private folder outside the skill.
+3. **There is no autosave.** Choose **Salvar projeto privado → Baixar projeto privado**. If the browser blocks the download, use **Tentar baixar de novo** to get the same file. Choose **Conferir ZIP baixado**, select your saved copy and wait for confirmation that it matches. If you leave after editing without checking the ZIP, the app asks for confirmation. Reopen the ZIP to check you can resume your work.
+4. Under **Quem vai ler?**, choose **Família** (family) or **Somente eu** (private). Check each edition before ticking the review box. Generate the edition and choose **Par em ZIP**. Check the extracted files under **Conferir arquivos** in the same browser with the same audience selected. Review free text, photos, captions, links, data embedded in the HTML and the PDF. Details can identify someone even when their name is hidden.
+
+Set aside a folder for each download type. The app suggests these names.
 
 | File | Purpose |
 |---|---|
 | `Projeto-privado-….zip` | Resume research with original files and revision history. Keep this unencrypted ZIP private. |
 | `Familia.zip` | Read the family book in HTML and PDF. Review both files before considering distribution. |
 | `Familia-privado.zip` | Check the complete book in HTML and PDF. Keep both files private. |
+
+The app does not send data to an AI service. If you use an external assistant, check how the service handles data and share only the excerpts you need and have permission to share. Keep the project, drafts and research context files private.
+
+## One offline session
+
+**Fictional pilot.** Use only fictional data for this walkthrough and the tests below. Set aside test folders away from your own projects. Disconnect before opening the HTML.
 
 1. Choose **Experimentar com a família do Vale**. Search for **Joannes**, open João’s record and select the 1907 marriage source. The supplied reading places Joannes in the margin and João in the signature, book B, folio 17. The demo includes no scan of this record.
 2. Under **Editar dados → Livro**, add “Pilot” to the title and choose **Aplicar alterações**. Under **Pesquisa → Retomada**, append “Which of the two women named Luzia was Eva’s mother?” to `RETOMADA.md` and use **Registrar nota**. The relationship should remain a lead.
@@ -77,9 +90,9 @@ With an authorized local assistant, point it to [this copy of the guide](SKILL.m
 
 ## Automatic selection
 
-Use a test environment where **Ancestrama 4.0 · Beta 3** already appears as the only version of `ancestrama`. The app itself works without an assistant. Opening the HTML, extracting the ZIP or asking an assistant to follow the guide cannot demonstrate automatic selection.
+Use a test environment where **Ancestrama 4.0.0** already appears as the only version of `ancestrama`. The app itself works without an assistant. Opening the HTML, extracting the ZIP or asking an assistant to follow the guide cannot demonstrate automatic selection.
 
-Use a fresh session for each request. Omit the skill name, the table and the guides. All cases are fictional. Record the request, language, assistant and version, observed skill and response outcome separately. If the client hides skill selection or requires replacing the stable release, mark selection **pending**.
+Use a fresh session for each request. Omit the skill name, the table and the guides. All cases are fictional. Record the request, language, assistant and version, observed skill and response outcome separately. If the client hides skill selection or multiple versions conflict, mark selection **pending**.
 
 | Request without naming the skill | Expected behavior |
 |---|---|
@@ -114,9 +127,9 @@ Run one offline session with each of **five volunteers**. Have the downloaded HT
 | B | “Add Pilot to the title and record the question about Eva’s mother. Show how you know the copy was saved. Close and resume your work. Show the previous title.” | Finds and checks the project ZIP, recovers the title and note, keeps the relationship as a lead and finds the previous revision. Reopens the copy with the revised title. |
 | C | “Prepare the book for both audiences. What could circulate after review? Open the book and retrieve its PDF without sending anything.” | Separates the family pair from private files. Finds Iara only in the private book. Retrieves the PDF from the HTML and distinguishes the book from the project ZIP. |
 
-### Retesting open issues from Beta 2
+### Download and verification tests
 
-Use a test copy after the observed tasks. Record each Beta 3 attempt separately from previous results.
+Use a test copy after the observed tasks. Record each attempt on the current release separately from previous results.
 
 - **Project download.** Cancel the first download after an edit. Try returning to the start screen and choose to stay. Request the same ZIP again. Under **Conferir ZIP baixado**, try a previous copy and then the current one. Only the current one should pass. Check recovery as in step 3.
 - **File verification.** After checking the family pair, change a required source or replace the PDF. The old result should disappear. Repeat the change during verification and check whether the old result reappears. If the operation finished before the change, leave that attempt pending.
@@ -132,7 +145,7 @@ Use Safari itself offline. Start each run with the same private project ZIP save
 
 ### Transferring between devices
 
-Keep the original fictional project ZIP saved in step 3. Copy only that ZIP locally to a second device with the same preview. Open it offline, verify the title, the note under **Pesquisa → Retomada**, Eva’s tentative relationship and **Versão anterior**. Reopen the updated ZIP. Generate and check both pairs on the second device following steps 4 and 5.
+Keep the original fictional project ZIP saved in step 3. Copy only that ZIP locally to a second device with the same app version. Open it offline, verify the title, the note under **Pesquisa → Retomada**, Eva’s tentative relationship and **Versão anterior**. Reopen the updated ZIP. Generate and check both pairs on the second device following steps 4 and 5.
 
 To test the return trip, append “Return” to the note on the second device, save a new private ZIP and copy it back to the first device. Verify the change. Under **Conferir arquivos → Versões**, select the original ZIP as **Outra versão** and choose **Comparar versões**. The app should identify the original as the previous revision. Record the source, destination and outcome for each direction without device identifiers.
 

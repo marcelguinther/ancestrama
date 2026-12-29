@@ -273,7 +273,7 @@ globalThis.Oficina=(()=>{
    ['4. Revise a edição','Confira o público e revise todas as páginas. O livro HTML funciona offline e leva o PDF. A edição privada e o ZIP do projeto devem ficar com você.'],
    ['5. Confira o que baixou','Em Conferir arquivos, selecione o HTML e o PDF no mesmo navegador e público. Para uma edição anterior, escolha a conferência parcial. A aba Versões mostra quem pode ser afetado por uma mudança.'],
    ['6. Peça uma revisão, se quiser','Em Assistente, confira os campos do registro antes de baixar o contexto privado. A oficina não envia o arquivo. Para continuar em outra sessão, salve o projeto antes de preparar o contexto.'],
-   ['Limites da prévia','Use dados fictícios. A paridade de perfis personalizados, tipografia, arquivos grandes e dispositivos ainda está em teste. O aplicativo não consulta acervos nem envia dados a uma IA. Links de fontes externas abrem pela sua ação.']
+   ['Privacidade e compatibilidade','Comece pela demonstração e guarde uma cópia dos originais. Use um computador para editar. A abertura de arquivos locais em celulares depende do sistema e do navegador. O aplicativo não consulta acervos nem envia dados a uma IA. Links de fontes externas abrem pela sua ação.']
   ]){el(box,'h3',title);el(box,'p',body)}
   const details=el(box,'details');el(details,'summary','Autoria e licenças');el(details,'pre',RECURSOS.licencas);
  };
