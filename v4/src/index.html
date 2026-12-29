@@ -1,0 +1,45 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self' about:; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Ancestrama · Oficina do livro</title><style>@@CSS@@</style>
+<link rel="icon" type="image/png" href="data:image/png;base64,@@LOGO@@"></head>
+<body>
+<header><div class="marca"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M5 6v16c0 7 2 8 8 8h13M5 17h8c6 0 8-4 8-9"/><circle cx="5" cy="5" r="3"/><circle cx="21" cy="5" r="3"/><circle cx="26" cy="30" r="3"/></svg>Ancestrama <span>4.0 alfa 8</span></div>
+<div class="acoes"><button id="ajuda">Como usar</button><button id="inicio" hidden>Início</button><button class="principal" id="salvar" hidden>Salvar projeto privado</button></div></header>
+<main id="boas">
+ <div class="intro">
+  <span class="chapeu">OFICINA DO LIVRO</span>
+  <h1>Uma família,<br><em>muitas histórias.</em></h1>
+  <p>Reúna as pessoas, os lugares e os documentos da sua família em uma árvore interativa e um livro em PDF.</p>
+  <div class="convites"><button class="principal" id="demo">Experimentar com a família do Vale <span>→</span></button>
+  <button class="contorno" id="novo">Começar uma pesquisa</button><button class="contorno" id="abrir">Abrir projeto</button></div>
+  <small>Funciona offline. Nesta prévia, use apenas dados fictícios. A versão 3.5 continua disponível separadamente.</small>
+ </div>
+ <div class="mostruario" aria-hidden="true"><div class="encadernado"><div class="volume">
+ <img alt="" src="data:image/jpeg;base64,@@CAPA@@"><div><span>EDIÇÃO DA FAMÍLIA</span><b>Os caminhos da<br>família do Vale</b><p>Uma família fictícia entre<br>o Douro e o Guaíba</p>
+ <svg viewBox="0 0 160 30"><path d="M0 16h58l10-9 12 9 12-9 10 9h58M80 16v9"/><circle cx="80" cy="25" r="2"/></svg></div></div></div></div>
+</main>
+<main id="mesa" hidden>
+ <aside>
+  <span class="chapeu" id="origem"></span>
+  <h2 id="nomeLivro"></h2>
+  <p id="resumo"></p>
+  <div class="botoes"><button class="contorno" id="editar">Editar dados</button><button class="contorno" id="pesquisar">Pesquisa</button><button class="contorno" id="conferir">Conferir arquivos</button><button class="contorno" id="assistente">Assistente</button><button class="contorno" id="anterior" hidden>Versão anterior</button></div>
+  <button class="link" id="ampliar">Ampliar prévia ↗</button><div id="mudancas"></div><div id="pendencias" role="status"></div>
+  <fieldset><legend>Quem vai ler?</legend><label><input type="radio" name="publico" value="familia" checked> Família</label><label><input type="radio" name="publico" value="privado"> Somente eu</label></fieldset>
+  <p id="escopo"></p>
+  <div id="mensagens"></div>
+  <label class="revisao"><input type="checkbox" id="revisao"> <span id="revisaoTexto"></span></label>
+  <button class="principal" id="gerar" disabled>Gerar edição familiar</button>
+  <div id="resultado" hidden><h3 id="feito"></h3><div class="botoes"><a id="html">Livro HTML</a><a id="pdf">PDF</a><a id="par">Par em ZIP</a></div><p id="relatorio"></p></div>
+  <button class="link" id="avulso" disabled>Baixar HTML sem PDF</button>
+ </aside>
+ <section id="visor"><button id="voltar" hidden>← Voltar à edição</button>
+ <iframe id="previa" title="Prévia do leitor" sandbox="allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe>
+ <p id="vazio" hidden>Corrija os dados para visualizar o livro.</p></section>
+</main>
+<dialog id="janela" aria-labelledby="tituloJanela"><div class="titulo"><h2 id="tituloJanela"></h2><button id="fechar" aria-label="Fechar">×</button></div><div id="conteudo"></div></dialog>
+<input type="file" id="arquivos" multiple hidden><input type="file" id="pasta" webkitdirectory multiple hidden>
+<div role="status" id="noticia" hidden></div>
+<noscript>Ative o JavaScript no navegador para abrir a oficina.</noscript>
+@@SCRIPTS@@</body></html>

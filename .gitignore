@@ -43,3 +43,27 @@
 !/.github/ISSUE_TEMPLATE/relatar-problema.yml
 !/.github/ISSUE_TEMPLATE/config.yml
 !/testes/eventos.cjs
+
+# Desenvolvimento isolado. O HTML de distribuição é gerado localmente.
+!/v4/
+!/v4/src/
+!/v4/src/*.js
+!/v4/src/*.css
+!/v4/src/*.html
+!/v4/test/
+!/v4/test/*.cjs
+!/v4/test/*.py
+!/v4/*.md
+!/v4/*.cjs
+!/v4/vendor/
+!/v4/vendor/*.LICENSE
+!/v4/vendor/*.js
+!/v4/vendor/*.ttf
+!/v4/vendor/*.json
+!/v4/vendor/*.mjs
+!/v4/skill/
+!/v4/skill/*.md
+!/v4/skill/referencias/
+!/v4/skill/referencias/*.md
+!/.github/workflows/previa-v4.yml
+!/.gitattributes

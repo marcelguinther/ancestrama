@@ -1,0 +1,4 @@
+# Preserve os bytes dos recursos conferidos pelo manifesto SHA-256.
+v4/vendor/* -text -whitespace
+v4/src/* text eol=lf
+v4/skill/** text eol=lf

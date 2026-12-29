@@ -1,0 +1,68 @@
+// Empacotamento de bancada. Nenhum arquivo de usuário é descoberto por varredura.
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const ler = nome => fs.readFileSync(path.join(__dirname, nome));
+const fonte = nome => ler('src/' + nome + '.js').toString();
+const somas = JSON.parse(ler('vendor/sha256.json'));
+function vendor(nome) {
+  const bytes = ler('vendor/' + nome);
+  if (crypto.createHash('sha256').update(bytes).digest('hex') !== somas[nome]) throw Error('Dependência divergente ' + nome);
+  return bytes;
+}
+const fflateJS = vendor('fflate.js');
+const { zipSync, unzipSync } = require('./vendor/fflate.js');
+
+// O mesmo JS do navegador com escopo próprio, sem instalar globais no processo do agente.
+function adaptador() {
+  const modulos = ['Verificar', 'Nucleo', 'Perfil', 'Projeto', 'Busca', 'Nomes', 'Memoria', 'Campanhas', 'Reconciliar', 'Agente'];
+  return [
+    "'use strict';",
+    "const fflate = require('./fflate.cjs');",
+    'const ferramentas = { crypto: globalThis.crypto };',
+    '(function (globalThis) {',
+    ...modulos.map(m => fonte(m.toLowerCase())),
+    '})(ferramentas);',
+    'const { ' + modulos.join(', ') + ' } = ferramentas;',
+    'module.exports = Object.freeze({ ' + modulos.join(', ') + ' });',
+  ].join('\n');
+}
+
+function empacotar() {
+  const files = {};
+  const incluir = (destino, bytes) => { files['ancestrama/' + destino] = Buffer.from(bytes) };
+  for (const nome of ['LICENSE', 'AVISOS.md', 'agents/openai.yaml', 'assets/monograma.png', 'modelo/OFL.txt',
+    'modelo/terra.svg', 'exemplo/familia.json', 'referencias/fontes-brasil.md']) incluir(nome, ler('../' + nome));
+  incluir('DESIGN.md', ler('../DESIGN.md').toString().replace(' · 3.5', ' · 4.0 alfa'));
+  for (const nome of ['Arimo', 'fflate', 'svg', 'pdfkit', 'pdfjs','componentes']) incluir('licencas/' + nome + '.LICENSE', vendor(nome + '.LICENSE'));
+  for (const nome of ['SKILL.md', 'README.md', 'README.en.md']) incluir(nome, ler('skill/' + nome));
+  for (const guia of ['11-operacao', '12-investigacao', '13-reconciliacao', '14-projeto', '15-entrega', 'busca', 'dados', 'assistente']) {
+    const nome = 'referencias/' + guia + '.md';
+    incluir(nome, ler('skill/' + nome));
+  }
+  incluir('scripts/adaptador.cjs', adaptador());
+  incluir('scripts/fflate.cjs', fflateJS);
+  const html = ler('dist/Ancestrama.html');
+  if (!html.includes(fonte('agente')) || !html.includes('id="assistente"')) throw Error('Reconstrua o aplicativo com o painel Assistente.');
+  incluir('Ancestrama.html', html);
+  const zip = zipSync(files, { level: 6, mtime: new Date(2000, 0, 1) });
+  const copia = unzipSync(zip);
+  for (const [nome, bytes] of Object.entries(files)) {
+    if (!bytes.equals(copia[nome])) throw Error('O conteúdo do ZIP divergiu em ' + nome);
+    if (!nome.endsWith('.md')) continue;
+    for (const [, alvo] of bytes.toString().matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g)) {
+      if (/^https?:\/\//i.test(alvo)) continue;
+      const destino = path.posix.join(path.posix.dirname(nome), alvo);
+      if (!Object.hasOwn(files, destino)) throw Error('Referência ausente em ' + nome + ' para ' + alvo);
+    }
+  }
+  return zip;
+}
+module.exports = { adaptador, empacotar };
+if (require.main === module) {
+  const zip = empacotar();
+  const destino = 'dist/ancestrama-skill-4.0-alfa8.zip';
+  fs.writeFileSync(path.join(__dirname, destino), zip);
+  console.log(destino + ' · ' + zip.length + ' bytes');
+}

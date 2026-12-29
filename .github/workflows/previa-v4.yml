@@ -1,0 +1,39 @@
+name: Verificar prévia 4.0
+on:
+  push:
+    branches: [preview/v4]
+  pull_request:
+    paths:
+      - 'v4/**'
+      - '.github/workflows/previa-v4.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  previa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Construir a oficina e a skill
+        run: |
+          node v4/build.cjs
+          node v4/skill.cjs
+          sha256sum v4/dist/Ancestrama.html v4/dist/ancestrama-skill-4.0-alfa8.zip
+      - name: Conferir o núcleo, a privacidade e os exemplos do pacote
+        run: |
+          node --test v4/test/{atualizar,busca,campanhas,inclusoes,memoria,metadados,nomes,nucleo,paridade_extra,perfil,projeto,reconciliar,verificar}.cjs
+          node v4/test/agente.cjs --pacote
+          node v4/test/piloto.cjs
+      - name: Conferir a referência estável
+        run: python3 -B -m unittest discover -s testes -p 'teste*.py'

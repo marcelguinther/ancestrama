@@ -13,6 +13,8 @@
   <a href="#como-começar">Como começar</a>
 </p>
 
+> **Prévia 4.0 para testes com dados fictícios.** [Baixe o HTML offline e veja o guia](v4/README.md). A versão estável continua na [branch principal](https://github.com/marcelguinther/ancestrama/tree/main). As instruções abaixo são da 3.5.0.
+
 ## Da primeira pista ao livro da família
 
 **João e Joannes eram a mesma pessoa?** No casamento de 1907 da família fictícia do Vale, o nome na margem era *Joannes*. No rodapé, o noivo assinou *João*. A Ancestrama reúne as duas grafias na mesma ficha e cita a fonte exata, o livro B, folha 17.

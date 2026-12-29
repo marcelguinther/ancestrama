@@ -2,6 +2,8 @@
 
 Ancestrama is an AI skill for people tracing their family history. It helps you compare records, tell people with the same name apart, and turn your findings into an interactive family tree and a PDF book with sources.
 
+> **4.0 preview for testing with fictional data.** [Download the offline HTML](https://github.com/marcelguinther/ancestrama/releases/tag/v4.0.0-alpha.8) or [read the guide](v4/skill/README.en.md). The instructions below are for the stable 3.5.0 release.
+
 ## Install the skill
 
 [Download the latest release ZIP](https://github.com/marcelguinther/ancestrama/releases/latest/download/ancestrama.zip) and unzip it. Move the `ancestrama` folder into your AI assistant’s skills directory. Remove any suffix GitHub added to the folder name. [SKILL.md](SKILL.md) should sit directly inside `ancestrama`.
