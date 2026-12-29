@@ -44,6 +44,17 @@
     else obj[k] = v;
   }
 
+  // As funções dos campos guardam referências e só escrevem diferenças.
+  // A cada envio, restaure os objetos de trabalho sem trocar essas referências.
+  // Os controles, inclusive arquivos escolhidos e linhas novas, ficam intactos.
+  function restaurador(...objetos) {
+    const originais = objetos.map(obj => Object.getOwnPropertyDescriptors(obj));
+    return () => objetos.forEach((obj, i) => {
+      for (const chave of Object.keys(obj)) if (!Object.hasOwn(originais[i], chave)) delete obj[chave];
+      Object.defineProperties(obj, originais[i]);
+    });
+  }
+
   function idNovo(lista, prefixo) {
     let n = lista.length + 1;
     while (lista.some(x => x.id === prefixo + n)) n++;
@@ -116,7 +127,8 @@
     function adicionar(item) {
       const row = el(rows, 'fieldset');
       const ler = formulario(row, item);
-      const entrada = { ler };
+      const restaurar = restaurador(item);
+      const entrada = { ler() { restaurar(); return ler(); } };
       entradas.push(entrada);
       botao(row, 'Remover ' + singular, () => {
         entradas.splice(entradas.indexOf(entrada), 1);
@@ -166,7 +178,7 @@
   }
 
   function informante(box, item, pessoas) {
-    const sobre = item.sobre || {};
+    const sobre = { ...item.sobre };
     const pessoa = campo(box, 'Pessoa da afirmação', sobre.pessoa, 'select', [['', 'Escolha uma pessoa'], ...pessoas]);
     const clausula = campo(box, 'Afirmação', sobre.campo, 'select', [
       ['', 'Escolha uma afirmação'], ['nasc', 'Nascimento'], ['morte', 'Falecimento'],
@@ -284,6 +296,7 @@
       'select', [['reservada', 'Ficha reservada'], ['viva', 'Pessoa viva · protegida'],
         ['auto', 'Situação desconhecida · aplicar regras de proteção'], ['falecida', 'Falecimento confirmado']]);
     const privInicial = priv.value;
+    const auxiliares = [];
     const campos = [
       editarValor(box, item, 'evidencia_historica', 'Fundamento histórico para a situação da pessoa'),
       editarValor(box, item, 'resumo', 'Resumo da ficha', 'textarea'),
@@ -292,6 +305,7 @@
     ];
     for (const [key, label] of [['nasc', 'Nascimento'], ['morte', 'Falecimento']]) {
       const ev = { ...item[key] };
+      auxiliares.push(ev);
       const aplicar = evento(box, ev, label, locais, fontes);
       campos.push(() => {
         aplicar();
@@ -300,24 +314,39 @@
       });
     }
     for (const [k, label] of [['pai', 'Pai'], ['mae', 'Mãe']]) {
-      const row = el(box, 'div', '', 'linha'), rel = { ...item['ligacao_' + k] };
+      const row = el(box, 'div', '', 'linha'), chave = 'ligacao_' + k;
       const escolha = campo(row, label, item[k], 'select', [['', 'Sem vínculo'], ...pessoas.filter(([id]) => id !== item.id)]);
-      const inicial = escolha.value;
-      const grau = editarValor(row, rel, 'nivel', 'Nível do vínculo', 'select', niveis);
-      const motivo = editarValor(box, rel, 'porque', 'Justificativa do vínculo com ' + label.toLowerCase());
-      const refs = editarLista(box, rel, 'docs', 'Fontes do vínculo com ' + label.toLowerCase(), fontes);
+      const inicial = escolha.value, anterior = item[chave] || {};
+      const nivel = el(row, 'div'), detalhes = el(box, 'div');
+      let lerVinculo;
+      function selecionar() {
+        // A prova pertence ao par de IDs, mesmo quando os nomes são iguais.
+        nivel.replaceChildren();
+        detalhes.replaceChildren();
+        const troca = escolha.value !== inicial;
+        const rel = troca ? {} : { ...anterior };
+        const restaurar = restaurador(rel);
+        const grau = editarValor(nivel, rel, 'nivel', 'Nível do vínculo', 'select', niveis);
+        if (troca && inicial && escolha.value) el(detalhes, 'small', 'Escolha o nível e confira as fontes do novo vínculo.').setAttribute('role', 'status');
+        const motivo = editarValor(detalhes, rel, 'porque', 'Justificativa do vínculo com ' + label.toLowerCase());
+        const refs = editarLista(detalhes, rel, 'docs', 'Fontes do vínculo com ' + label.toLowerCase(), fontes);
+        lerVinculo = () => {
+          restaurar();
+          for (const aplicar of [grau, motivo, refs]) aplicar();
+          if (troca && inicial && !rel.nivel) throw Error('Confirme o nível de evidência do novo vínculo com ' + label.toLowerCase() + '.');
+          return rel;
+        };
+      }
+      selecionar();
+      escolha.onchange = selecionar;
       campos.push(() => {
-        if (item[k] !== escolha.value && item[k] && (rel.docs?.length || rel.porque || rel.nivel)) {
-          if (!confirm('O vínculo anterior será removido. Confira as fontes e a justificativa. Continuar?')) throw Error('Vínculo preservado.');
-        }
-        if (escolha.value !== inicial || escolha.value) gravar(item, k, escolha.value);
-        if (!escolha.value) {
-          if (escolha.value !== inicial) delete item['ligacao_' + k];
-          return;
-        }
-        for (const aplicar of [grau, motivo, refs]) aplicar();
-        if (Object.keys(rel).length) item['ligacao_' + k] = rel;
-        else if (item['ligacao_' + k] && Object.keys(item['ligacao_' + k]).length) delete item['ligacao_' + k];
+        const troca = escolha.value !== inicial;
+        const rel = escolha.value ? lerVinculo() : null;
+        if (troca && inicial && Object.keys(anterior).length &&
+            !confirm('O vínculo anterior será removido. Confira as fontes e a justificativa. Continuar?')) throw Error('Vínculo preservado.');
+        if (troca || escolha.value) gravar(item, k, escolha.value);
+        if (rel && Object.keys(rel).length) item[chave] = rel;
+        else if (troca || (rel && Object.keys(anterior).length)) delete item[chave];
       });
     }
 
@@ -356,7 +385,9 @@
     campos.push(repetidos(box, item, 'fatos', 'Outros fatos', 'fato', (b, x) => evento(b, x, 'Fato', locais, fontes)));
     midias.push(editarImagem(box, item, 'foto', 'Foto da ficha'));
 
+    const restaurar = restaurador(...auxiliares, paralelo, origem, origemMapa);
     return () => {
+      restaurar();
       item.nome = obrigatorio(nome);
       if (priv.value !== privInicial) {
         if (priv.value === 'reservada') item.privado = true;
@@ -473,9 +504,11 @@
     const fontes = (data.documentos || []).map(x => [x.id, x.titulo + ' · ' + x.id]);
     const locais = (data.lugares || []).map(x => [x.id, x.nome + ' · ' + x.id]);
     const midias = [];
-    let grava;
-    if (sec === 'capa') grava = editarCapa(box, data, pessoas, midias);
-    else {
+    let grava, restaurar;
+    if (sec === 'capa') {
+      grava = editarCapa(box, data, pessoas, midias);
+      restaurar = restaurador(data, data.capa);
+    } else {
       const colecao = data[sec] ??= [];
       let item = colecao[index];
       const row = el(box, 'div', '', 'linha');
@@ -491,6 +524,7 @@
         if (sec === 'pessoas') item.privado = true;
         colecao.push(item);
       }
+      restaurar = restaurador(item);
       if (sec === 'pessoas') {
         if (colecao.length === 1 && !data.raiz) data.raiz = item.id;
         grava = editarPessoa(box, item, pessoas, locais, fontes, midias);
@@ -503,6 +537,7 @@
       const controle = ev.currentTarget;
       controle.disabled = true;
       try {
+        restaurar();
         grava();
         const { erros } = Nucleo.conferir(data);
         if (erros.length) throw Error(erros.join('\n'));

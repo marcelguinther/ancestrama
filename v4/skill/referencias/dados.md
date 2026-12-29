@@ -63,4 +63,4 @@ Marque vivo como booleano. Sem indicação, a ferramenta reserva pessoas sem mor
 
 ## Conferência local
 
-Em **Editar dados**, use **Aplicar alterações** e examine os avisos. A lista de campos editáveis da alfa é parcial. Para avaliar um JSON já preparado, selecione-o em **Abrir projeto** com suas imagens. Troque o público, verifique o recorte e siga o [guia de entrega](15-entrega.md). O exemplo usa o mesmo formato da matriz privada. Não use o livro de circulação como matriz.
+Em **Editar dados**, use **Aplicar alterações** e examine os avisos. O editor permite alterar apenas parte dos campos da matriz. Para avaliar um JSON já preparado, selecione-o em **Abrir projeto** com suas imagens. Troque o público, verifique o recorte e siga o [guia de entrega](15-entrega.md). O exemplo usa o mesmo formato da matriz privada. Não use o livro de circulação como matriz.

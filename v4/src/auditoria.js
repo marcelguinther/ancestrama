@@ -4,7 +4,17 @@ globalThis.Auditoria=(()=>{
  const itens=s=>s.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  const normal=s=>s.normalize('NFKD').toLowerCase().replaceAll('ł','l').replace(/[^\p{L}\p{N}_]/gu,'');
  function arquivo(box,titulo,ext,multi=false){
-  const input=campo(box,titulo,'','file');input.multiple=multi;input.accept=ext;return input;
+  const input=campo(box,titulo,'','file');
+  input.multiple=multi;input.accept=ext;
+  const nomes=el(box,'small');
+  nomes.hidden=true;
+  nomes.id='selecao-'+box.querySelectorAll('input[type=file]').length;
+  input.setAttribute('aria-describedby',nomes.id);
+  input.onchange=()=>{
+   nomes.textContent=Array.from(input.files,f=>f.name).join(' · ');
+   nomes.hidden=!nomes.textContent;
+  };
+  return input;
  }
  async function conferirAnterior(dados,html,pdf,exigir=[],restrito=[]){
   if(!html&&!pdf)throw Error("Faltam arquivos para comparar.");
@@ -47,7 +57,7 @@ globalThis.Auditoria=(()=>{
    const paginas=await Extrair.paginas(pdf,a);
    falhas.push(...Reconciliar.texto(dados,paginas,exigir,restrito));
    const textos=await Extrair.paginas(esperado.pdf,b);
-   if(a.metadados!==b.metadados)falhas.push('Metadados ou sumário do PDF divergentes.');
+   if(a.metadados!==b.metadados)falhas.push('Metadados, sumário ou estrutura de leitura do PDF divergentes.');
    if(a.length!==b.length)falhas.push('Quantidade de páginas divergente.');
    for(const [i,hash] of a.entries())if(b[i]!==hash||textos[i]!==paginas[i])
     falhas.push('Página '+(i+1)+' difere na imagem, no texto ou nos links. Confira se o mesmo navegador e as mesmas fontes foram usados.');
@@ -63,48 +73,95 @@ globalThis.Auditoria=(()=>{
   el(box,'p','Capítulos a reler · '+(r.capitulos_a_reler.map(c=>c.numero+' '+c.titulo).join(', ')||'nenhum'));
   if(r.livro_mudou)el(box,'p','A lista ou o conteúdo dos capítulos mudou.');
  }
- function painel(modo='Livro'){
+ function painel(modo='Livro',troca=false){
   const box=abrir('Conferir arquivos'),linha=el(box,'div','','botoes');
-  for(const k of ['Livro','Versões','Anexos'])botao(linha,k,()=>painel(k),modo===k?'selecionado':'contorno');
+  linha.setAttribute('role','group');linha.setAttribute('aria-label','Tipo de análise');
+  const opcoes=['Livro','Versões','Anexos'].map(k=>{
+   const b=botao(linha,k,()=>painel(k,true),modo===k?'selecionado':'contorno');
+   b.setAttribute('aria-pressed',String(modo===k));
+   return b;
+  });
+  linha.onkeydown=e=>{
+   if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+   e.preventDefault();
+   const n=opcoes.length;
+   opcoes[(opcoes.indexOf(e.target)+(e.key==='ArrowRight'?1:-1)+n)%n].focus();
+  };
+  if(troca)linha.querySelector('.selecionado').focus();
   const out=el(box,'section','','detalhes');out.setAttribute('role','status');
+  // Resultados e erros pertencem ao painel, aos arquivos e aos termos
+  // presentes no início da conferência, inclusive depois de trocar de aba.
+  let revisao=0,ocupado=false;
+  function invalidar(){
+   revisao++;
+   out.replaceChildren();
+   box.querySelector('.erro')?.remove();
+  }
   async function rodar(fn){
-   box.querySelector('.erro')?.remove();out.textContent='Conferindo…';
-   try{await fn()}catch(e){out.textContent='Conferência incompleta.';throw e}
+   if(ocupado)return;
+   invalidar();
+   const rodada=revisao,edicao=state.edicao,projeto=state.projeto;
+   const atual=()=>rodada===revisao&&out.isConnected&&Oficina.dialog.open&&
+    state.projeto===projeto&&state.edicao===edicao;
+   const botoes=[...box.querySelectorAll(':scope > button')];
+   const resultado=document.createDocumentFragment();
+   ocupado=true;
+   for(const b of botoes)b.disabled=true;
+   out.textContent='Conferindo…';
+   try{
+    await fn(resultado);
+    if(atual())out.replaceChildren(resultado);
+   }catch(e){
+    if(atual()){
+     out.textContent='Conferência incompleta.';
+     Oficina.erro(e);
+    }
+   }finally{
+    ocupado=false;
+    for(const b of botoes)b.disabled=false;
+   }
   }
   if(modo==='Livro'){
    const ed=state.edicao;
    if(!ed){el(box,'p','Corrija as pendências da edição antes da conferência.');return}
    el(box,'p','Selecione os arquivos gerados nesta versão para a edição '+ed.edicao.toLowerCase()+'. Para o HTML avulso, deixe o PDF vazio.');
-   const modo=campo(box,'Tipo de conferência','atual','select',[['atual','Oficina atual · leitor e páginas'],['legado','Edição anterior ou só PDF · parcial']]);
+   const modo=campo(box,'Tipo de conferência','atual','select',[['atual','Oficina atual'],['legado','Conferência parcial']]);
+   el(box,'small','A oficina atual confere o leitor e as páginas. Use a conferência parcial para uma edição anterior ou um PDF sem HTML.');
    const h=arquivo(box,'Livro em HTML','.html'),p=arquivo(box,'PDF separado','.pdf');
    const ids=campo(box,'Fontes exigidas · um ID por linha','','textarea'),termos=campo(box,'Termos reservados · um por linha','','textarea');
-   botao(box,'Conferir edição',()=>rodar(async()=>{
-    if(!h.files.length&&(!p.files.length||modo.value!=='legado')||h.files[0]?.size>196*1024*1024||p.files[0]?.size>128*1024*1024)throw Error('Selecione HTML de até 196 MB e PDF de até 128 MB.');
-    const html=await h.files[0]?.text(),pdf=p.files.length?new Uint8Array(await p.files[0].arrayBuffer()):null;
-    const conferir=modo.value==='legado'?conferirAnterior:verificar;
-    out.textContent=await conferir(ed,html,pdf,itens(ids.value),itens(termos.value));
+   botao(box,'Conferir edição',()=>rodar(async resultado=>{
+    const [livro]=h.files,[separado]=p.files,legado=modo.value==='legado';
+    const exigir=itens(ids.value),restrito=itens(termos.value);
+    if(!livro&&(!separado||!legado)||livro?.size>196*1024*1024||separado?.size>128*1024*1024)throw Error('Selecione HTML de até 196 MB e PDF de até 128 MB.');
+    const html=await livro?.text(),pdf=separado?new Uint8Array(await separado.arrayBuffer()):null;
+    const conferir=legado?conferirAnterior:verificar;
+    resultado.textContent=await conferir(ed,html,pdf,exigir,restrito);
    }),'principal');
    el(box,'small','Use o navegador que gerou os arquivos. Outro mecanismo de composição pode mudar o desenho. A conferência de imagens não lê textos em fotografias.');
   }else if(modo==='Versões'){
    el(box,'p','Compare a base privada em uso com um JSON anterior ou outra cópia ZIP. Nenhum arquivo será substituído.');
    const entrada=arquivo(box,'Outra versão','.json,.zip');
-   botao(box,'Comparar versões',()=>rodar(async()=>{
-    const outra=await Projeto.abrir(entrada.files,state.projeto.perfil?.sha256);
-    relatorio(out,outra.dados);
+   botao(box,'Comparar versões',()=>rodar(async resultado=>{
+    const outra=await Projeto.abrir([...entrada.files],state.projeto.perfil?.sha256);
+    relatorio(resultado,outra.dados);
     if(outra.indice.projeto===state.projeto.indice.projeto){
      const a=state.projeto.indice,b=outra.indice;
-     el(out,'p',a.revisao===b.revisao?'Mesma revisão salva.':a.antecessor===b.revisao?'A cópia é a versão anterior.':b.antecessor===a.revisao?'A cópia é uma revisão posterior.':'As versões não são consecutivas. Preserve as duas e revise os conflitos antes de editar.');
+     el(resultado,'p',a.revisao===b.revisao?'Mesma revisão salva.':a.antecessor===b.revisao?'A cópia é a versão anterior.':b.antecessor===a.revisao?'A cópia é uma revisão posterior.':'As versões não são consecutivas. Preserve as duas e revise os conflitos antes de editar.');
     }
    }),'principal');
-   if(state.projeto.indice.antecessor)botao(box,'Comparar com a versão anterior',()=>rodar(async()=>relatorio(out,(await Projeto.anterior(state.projeto)).dados)));
+   if(state.projeto.indice.antecessor)botao(box,'Comparar com a versão anterior',()=>rodar(async resultado=>relatorio(resultado,(await Projeto.anterior(state.projeto)).dados)));
   }else{
    const anexos=arquivo(box,'Arquivos a comparar','',true);
-   botao(box,'Encontrar arquivos idênticos',()=>rodar(async()=>{
+   botao(box,'Encontrar arquivos idênticos',()=>rodar(async resultado=>{
     if(anexos.files.length<2)throw Error('Selecione pelo menos dois arquivos.');
-    const grupos=(await Reconciliar.anexos(anexos.files)).filter(g=>g.length>1);
-    out.textContent=grupos.length+' grupos de arquivos idênticos.';
-    for(const g of grupos)el(out,'p',g.join(' · '));
+    const grupos=(await Reconciliar.anexos([...anexos.files])).filter(g=>g.length>1);
+    resultado.textContent=grupos.length+' grupos de arquivos idênticos.';
+    for(const g of grupos)el(resultado,'p',g.join(' · '));
    }),'principal');
+  }
+  for(const campo of box.querySelectorAll('input,select,textarea')){
+   campo.addEventListener('input',invalidar);
+   if(campo.type==='file'||campo.tagName==='SELECT')campo.addEventListener('change',invalidar);
   }
   box.append(out);
  }

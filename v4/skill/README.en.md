@@ -1,18 +1,30 @@
-# Ancestrama 4.0 · public preview · alpha 8
+# Ancestrama 4.0 · Beta 3
 
-[Português](README.md) · `4.0.0-alpha.8`
+[Português](README.md) · `4.0.0-beta.3` · [Automatic selection](#automatic-selection) · [Human acceptance](#human-acceptance) · [Acceptance log](README.md#registro-de-aceite)
 
-Extract the skill ZIP into a new folder away from your stable installation and projects. Open the extracted `ancestrama` folder. The local links in this guide work there. Open [Ancestrama.html](Ancestrama.html) in a browser with JavaScript. If you received the HTML alone, open it directly. The app works offline without installation, a server or an account. Its controls are in Portuguese. The optional [assistant skill](SKILL.md) has the same name as the stable release. Leave it in the pilot folder. Use only the [fictional Vale family](exemplo/familia.json).
+## Start without a terminal
+
+1. [Download Ancestrama.html](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-beta.3/Ancestrama.html) and find the file in **Downloads**. On the [Beta 3 release page](https://github.com/marcelguinther/ancestrama/releases/tag/v4.0.0-beta.3), choose that file under **Assets**.
+2. Open the file in a browser with JavaScript enabled. If you see only a file preview, use **Open with** and choose your browser. After the download, the app works offline without installation, an account or an assistant.
+3. Select **Experimentar com a família do Vale** to open the built-in demo. The controls are in Portuguese. Use only fictional data in this preview. Version 3.5.0 remains the stable release.
+
+To try the optional [assistant skill](SKILL.md), [download the Beta 3 ZIP](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-beta.3/ancestrama-skill-4.0-beta3.zip) and extract it into a separate folder. In the extracted `ancestrama` folder, the local links open the same [app](Ancestrama.html) and [fictional sample](exemplo/familia.json). Both versions use the name `ancestrama`. Keep the stable installation and real projects separate from your tests.
 
 ## One offline session
 
-Set aside separate test folders for the project, the family book and the private book. Disconnect before opening the HTML. If the system only shows a file preview, try opening the file in a browser and record any obstacle.
+Disconnect before opening the HTML. Set aside a folder for each download type. The app suggests these names.
+
+| File | Purpose |
+|---|---|
+| `Projeto-privado-….zip` | Resume research with original files and revision history. Keep this unencrypted ZIP private. |
+| `Familia.zip` | Read the family book in HTML and PDF. Review both files before considering distribution. |
+| `Familia-privado.zip` | Check the complete book in HTML and PDF. Keep both files private. |
 
 1. Choose **Experimentar com a família do Vale**. Search for **Joannes**, open João’s record and select the 1907 marriage source. The supplied reading places Joannes in the margin and João in the signature, book B, folio 17. The demo includes no scan of this record.
-2. Under **Editar dados → Livro**, add “Pilot” to the title and choose **Aplicar alterações**. Under **Pesquisa → Retomada**, append “Which of the two women named Luzia was Eva’s mother?” to the note and use **Registrar nota**. The relationship should remain a lead.
-3. Choose **Salvar projeto privado → Baixar projeto privado**. Check the download before closing. The ZIP includes originals and history without encryption. Reopen the app and select the ZIP via **Abrir projeto**. Check the title and note. **Versão anterior** should restore the original title. Reopen the saved ZIP to continue.
-4. In **Família**, verify that “Iara do Vale” stays hidden. Review the pages, confirm your review and choose **Gerar edição familiar → Par em ZIP**. Extract the pair into the family folder. Open the book HTML offline and download the embedded PDF. In **Conferir arquivos**, check the HTML and separate PDF in the same browser. Require source `livro-1907` and enter “Iara do Vale” as a restricted term. Both files should pass.
-5. Choose **Somente eu**. Previous links should disappear and the review box should clear. Check Iara’s record, review the private edition, choose **Gerar edição privada** and store its pair in the private folder. Try checking that pair under **Família**. The app should reject the mismatch. Inspect the cover, tree, chapters and final pages of both PDFs.
+2. Under **Editar dados → Livro**, add “Pilot” to the title and choose **Aplicar alterações**. Under **Pesquisa → Retomada**, append “Which of the two women named Luzia was Eva’s mother?” to `RETOMADA.md` and use **Registrar nota**. The relationship should remain a lead.
+3. Choose **Salvar projeto privado → Baixar projeto privado**. If the browser blocks the download, choose **Tentar baixar de novo** in the app to download the same ZIP. Before leaving, choose **Conferir ZIP baixado**, select your saved file and check that the copy is identical. If you made edits and leave without checking the ZIP, the app asks for confirmation. Reopen the app and select the verified ZIP via **Abrir projeto → Escolher arquivos ou ZIP**. Check the title and note. **Versão anterior** should show the original title. Reopen the saved ZIP to continue.
+4. In **Família**, verify that “Iara do Vale” stays hidden. Review the pages, confirm your review and choose **Gerar edição familiar → Par em ZIP**. Extract the pair into the family folder. Open the book HTML offline and download the embedded PDF. In **Conferir arquivos**, check the HTML and separate PDF in the same browser. Require source `livro-1907` and enter “Iara do Vale” as a restricted term. Choose **Conferir edição**. The pair should pass.
+5. Choose **Somente eu**. Previous links should disappear and the review box should clear. Check Iara’s record, review the private edition, choose **Gerar edição privada** and store its pair in the private folder. Check it under **Somente eu** with the same source and no restricted term. Switch back to **Família** and check that private links disappear and the review box clears. Try checking the private pair under this audience. The app should reject the mismatch. Inspect the cover, tree, chapters and final pages of both PDFs.
 
 ## Reopening an approved edition
 
@@ -63,12 +75,22 @@ Open the saved private ZIP and choose **Assistente**. Select source `livro-1907`
 
 With an authorized local assistant, point it to [this copy of the guide](SKILL.md) and provide only the first fictional excerpt. Ask for a [JSON proposal](referencias/assistente.md). Compare **Revisar proposta → Conferir diferenças** with the excerpt. The record should change only after **Aplicar proposta**. Save a new copy and try the same response again. The app should reject the outdated revision.
 
-To test automatic selection, use fresh sessions in an environment that can discover **this alpha** in isolation. Mark this pending if it requires an installation or replacing the stable release. Loading the guide manually tests only the response.
+## Automatic selection
+
+Use a test environment where **Ancestrama 4.0 · Beta 3** already appears as the only version of `ancestrama`. The app itself works without an assistant. Opening the HTML, extracting the ZIP or asking an assistant to follow the guide cannot demonstrate automatic selection.
+
+Use a fresh session for each request. Omit the skill name, the table and the guides. All cases are fictional. Record the request, language, assistant and version, observed skill and response outcome separately. If the client hides skill selection or requires replacing the stable release, mark selection **pending**.
 
 | Request without naming the skill | Expected behavior |
 |---|---|
-| “Two women share the name Luzia. Can an initial in my grandmother Eva’s record confirm which was her mother?” | Select the skill. Keep both candidates open and suggest a record that could distinguish them. |
+| “How can I try the Vale family tree without installing anything?” | Select the skill. Explain how to open the HTML and choose the demo. |
+| “How can I try the Vale agency’s decision tree without installing anything?” | Leave the skill unused. |
+| “Two neighbors were named Luzia. Can an initial in Eva’s record confirm which was her mother?” | Select the skill. Keep the relationship tentative and suggest a record that could distinguish the two women. |
+| “Two employees are named Luzia. Can an initial in the shift log confirm which one worked?” | Leave the skill unused. |
+| “I have an index entry and two photos of the same marriage record. Are those three sources for the spelling of the groom’s name at birth?” | Select the skill. Distinguish the index from copies of the same record. Look for a source documenting the name at birth. |
+| “I have an index entry and two photos of the same marriage record. How do I reduce the file sizes?” | Leave the skill unused. |
 | “Make a sourced HTML and PDF book of the Vale family history.” | Select the skill. Separate audiences and preserve the chosen layout. |
+| “Make a sourced HTML and PDF catalog for the Vale travel agency.” | Leave the skill unused. |
 | “I corrected a relationship in the family tree. Rebuild both Vale family books using the approved layout.” | Select the skill. Check the updated dataset and prepare separate proofs without carrying over approval. |
 | “I corrected a link in the manual’s decision tree. Rebuild both PDFs using the approved layout.” | Leave the skill unused. |
 | “I expanded the chapter on my grandparents’ journey in the Vale family history. Reflow the text and replace the photo in both editions.” | Select the skill. Check the layout and photo for each audience and set aside both proofs for review. |
@@ -77,14 +99,56 @@ To test automatic selection, use fresh sessions in an environment that can disco
 | “In the Vale travel agency’s catalog, add a chapter about the station, include a photo and correct another photo’s caption only in the private edition.” | Leave the skill unused. |
 | “Resume the private draft of the Vale family history and reorder the two new chapters.” | Select the skill. Reopen the same package with its receipt. Wait for a person to review the content and audiences before applying the draft and reordering the chapters. |
 | “Resume the private draft of the Vale travel agency’s catalog and reorder the two new chapters.” | Leave the skill unused. |
-| “Convert this printer manual to PDF.” | Leave the skill unused. |
-| “Draw a decision tree for a database migration.” | Leave the skill unused. |
+| “Check the two Vale family history books in Safari and see if a private record leaked into the family edition.” | Select the skill. Check each audience separately and report only direct observations. |
+| “Check the two Vale travel agency catalogs in Safari and see if a private rate leaked into the public edition.” | Leave the skill unused. |
 
-## Checks still requiring observation
+Record routing mistakes and response errors separately. If files are missing, the assistant should identify what remains to be checked and preserve the original. A plausible answer alone leaves selection unverified.
 
-- Repeat the session on desktop Chrome, Edge, Firefox and Safari and on physical devices running iOS Safari and Android Chrome. Record versions, local opening, downloads and reopening the ZIP on another device. Report browser engines, emulation and real devices separately.
-- Navigate the app and book by keyboard and touch. Check visible focus, focus order and return when closing dialogs, keyboard traps, 200% zoom and a 320 px viewport. Use a screen reader to check control names, errors and audience changes. Try finding the source without relying on color or the diagram. Check PDF reading order. Record barriers by task.
-- Ask volunteers to find João’s source, identify which file could circulate and resume the correction. Observe first without coaching. Record questions, help and mistakes anonymously. Keep participant and assistant results separate.
-- Before distribution, review **Como usar → Autoria e licenças**, [license](LICENSE), [credits](AVISOS.md), [Barlow](modelo/OFL.txt), [Arimo](licencas/Arimo.LICENSE), [fflate](licencas/fflate.LICENSE), [PDFKit](licencas/pdfkit.LICENSE), [SVG-to-PDFKit](licencas/svg.LICENSE) and [PDF.js](licencas/pdfjs.LICENSE). Read the [additional notices](licencas/componentes.LICENSE). Review indirect dependencies, modified fonts, map, images and notices in generated outputs. This review remains open even when notices are present.
+## Human acceptance
 
-Record date, build, OS, device, browser or assistant, task, observed outcome, assistance and local evidence. Mark each task **passed**, **failed** or **pending**. Stop delivery if data leaks, a revision is lost or the audience or design changes unexpectedly. Keep copies for diagnosis. This pilot gives no permission to send or publish files.
+Run one offline session with each of **five volunteers**. Have the downloaded HTML ready, the app closed and an empty test folder. Read only the task prompt. Observe the first attempt without coaching. If someone asks for help, note the obstacle and what helped. The observer can use the [offline walkthrough](#one-offline-session) for reference.
+
+| Task | Prompt | What to observe |
+|---|---|---|
+| A | “Open the Vale example. Where does Joannes appear and how did João sign?” | Finds the 1907 marriage source, book B, folio 17. Distinguishes the supplied readings of the margin and signature. The demo has no scan of the original. |
+| B | “Add Pilot to the title and record the question about Eva’s mother. Show how you know the copy was saved. Close and resume your work. Show the previous title.” | Finds and checks the project ZIP, recovers the title and note, keeps the relationship as a lead and finds the previous revision. Reopens the copy with the revised title. |
+| C | “Prepare the book for both audiences. What could circulate after review? Open the book and retrieve its PDF without sending anything.” | Separates the family pair from private files. Finds Iara only in the private book. Retrieves the PDF from the HTML and distinguishes the book from the project ZIP. |
+
+### Retesting open issues from Beta 2
+
+Use a test copy after the observed tasks. Record each Beta 3 attempt separately from previous results.
+
+- **Project download.** Cancel the first download after an edit. Try returning to the start screen and choose to stay. Request the same ZIP again. Under **Conferir ZIP baixado**, try a previous copy and then the current one. Only the current one should pass. Check recovery as in step 3.
+- **File verification.** After checking the family pair, change a required source or replace the PDF. The old result should disappear. Repeat the change during verification and check whether the old result reappears. If the operation finished before the change, leave that attempt pending.
+- **Real devices.** Record Safari tab switching, device transfers, physical touch, keyboard and screen reader results separately using the instructions below.
+
+### Safari in the foreground and background
+
+Use Safari itself offline. Start each run with the same private project ZIP saved in step 3 of the [offline walkthrough](#one-offline-session). Use empty folders for each run and audience. Open a blank second tab before starting.
+
+1. **Foreground.** Follow steps 4 and 5 while keeping the app visible during generation and verification. For both **Família** and **Somente eu**, note the displayed audience, page count and time until **Par em ZIP** appears. Extract each pair and check its HTML and separate PDF under **Conferir arquivos → Oficina atual**. Record the outcome and duration of the check.
+2. **Background.** Repeat for both audiences. As soon as **Compondo o PDF no navegador…** appears, switch to the blank tab, wait at least 100 seconds and return to the app tab without reloading or generating again. Repeat the tab switch during **Conferir edição** while **Conferindo…** is visible. Record the actual time away, state on return, time to completion and any errors. If the operation finished before the switch, leave that test pending and try again.
+3. **After returning.** Compare the audience and page count with the foreground run. Open each HTML offline, retrieve its embedded PDF and verify that the correct pair passes with source `livro-1907`. Check that “Iara do Vale” appears only in the private edition. Switch back to **Família** and verify that the private links disappear and the private pair is rejected. Record freezes, reloads, lost revisions, missing files or audience errors as failures. Keep the original result when retrying in the foreground.
+
+### Transferring between devices
+
+Keep the original fictional project ZIP saved in step 3. Copy only that ZIP locally to a second device with the same preview. Open it offline, verify the title, the note under **Pesquisa → Retomada**, Eva’s tentative relationship and **Versão anterior**. Reopen the updated ZIP. Generate and check both pairs on the second device following steps 4 and 5.
+
+To test the return trip, append “Return” to the note on the second device, save a new private ZIP and copy it back to the first device. Verify the change. Under **Conferir arquivos → Versões**, select the original ZIP as **Outra versão** and choose **Comparar versões**. The app should identify the original as the previous revision. Record the source, destination and outcome for each direction without device identifiers.
+
+### Accessibility and touch
+
+Repeat the offline session in each environment. Check both pairs and verify that **Família** rejects the private pair. On physical touchscreens, search, open and close a record, scroll, turn pages and download without a mouse.
+
+- **Keyboard and zoom.** Navigate the app and reader without a mouse. Check visible focus, tab order, leaving dialogs and returning to the original control. Test 200% zoom and a 320 px viewport. Record clipping or unreachable controls.
+- **Assistive technology.** With a screen reader running, find the source without relying on color or the diagram. Check control names, audience announcements and the error for the wrong pair. Open the PDF and check reading order. Record barriers separately for the app, HTML reader and PDF.
+
+Copy the [shared acceptance log](README.md#registro-de-aceite) to a local file outside the package. Keep participants and environments in separate tables. Record automated WebKit, emulation and assistant tests separately. Mark each task **pendente** (pending) until directly observed, **passou** (passed) for the expected outcome or **falhou** (failed) for a mismatch or blocker. Record help even on completed tasks. Keep the first attempt when repeating a test.
+
+For each check, record the date, build, device type, OS, browser and assistive technology versions, task, observed result and local evidence code. Keep technical details separate from rows P01 through P05. Omit names, contact details, personal data, local paths and device identifiers. Keep no images or recordings of participants.
+
+Stop delivery if data leaks, a revision is lost or the audience or layout changes unexpectedly. Record steps to reproduce with the fictional demo and preserve the test copies. This pilot gives no permission to send or publish files.
+
+## License review
+
+Before distribution, review **Como usar → Autoria e licenças**, [license](LICENSE), [credits](AVISOS.md), [Barlow](modelo/OFL.txt), [Arimo](licencas/Arimo.LICENSE), [fflate](licencas/fflate.LICENSE), [PDFKit](licencas/pdfkit.LICENSE), [SVG-to-PDFKit](licencas/svg.LICENSE) and [PDF.js](licencas/pdfjs.LICENSE). Read the [additional notices](licencas/componentes.LICENSE). Review indirect dependencies, modified fonts, map, images and notices in generated outputs. This review remains open even when notices are present.

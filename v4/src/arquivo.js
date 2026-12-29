@@ -149,6 +149,7 @@ globalThis.Arquivo=(()=>{
      el(prova,'span','REVISÃO PENDENTE','chapeu');
      el(prova,'p',p.mudou?'Árvore recomposta na página '+p.pagina+'. Revise esta prova e o pôster.':'A ascendência impressa não mudou. Confira as alterações no leitor e no texto.');
      el(prova,'small','Fichas · '+p.d.pessoas.length+' / Parágrafos · '+p.correcoes+' / Fotos · '+p.fotos+' / Páginas extras · '+p.extras);
+     if(p.estruturaPendente)el(prova,'p','Estrutura de leitura incompatível. Há páginas sem marcação no PDF. Consulte também o HTML e revise a acessibilidade.','erro');
      if(p.revisar.length){
       const mapa=campo(prova,'Páginas para conferir',String(n),'select',p.revisar.map(([i,titulo])=>[String(i),i+' · '+titulo]));
       mapa.onchange=acao(()=>pagina(+mapa.value));

@@ -1,18 +1,41 @@
-# Ancestrama 4.0 · prévia pública · `4.0.0-alpha.8`
+# Ancestrama 4.0 · Beta 3
 
-[Baixar Ancestrama.html](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-alpha.8/Ancestrama.html) · [Notas, pacote e somas de verificação](https://github.com/marcelguinther/ancestrama/releases/tag/v4.0.0-alpha.8)
+[Guia em português](skill/README.md) · [English guide](skill/README.en.md) · [Prévia no GitHub](https://github.com/marcelguinther/ancestrama/releases/tag/v4.0.0-beta.3) · `4.0.0-beta.3`
 
-Salve o HTML e abra-o no navegador com JavaScript. A oficina funciona offline, sem instalação, terminal, conta ou servidor. Use apenas dados fictícios nesta prévia. A [versão estável 3.5.0](https://github.com/marcelguinther/ancestrama/releases/tag/v3.5.0) continua disponível.
+## Experimente sem terminal
 
-O [ZIP da skill](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-alpha.8/ancestrama-skill-4.0-alfa8.zip) é opcional. Extraia-o em uma pasta de teste, fora da instalação da 3.5.0. O arquivo `ancestrama/Ancestrama.html` é idêntico ao avulso. Os links dos guias em [português](skill/README.md) e [inglês](skill/README.en.md) apontam para a estrutura do pacote extraído. Os arquivos de código-fonte do GitHub exigem a etapa de construção descrita abaixo.
+1. **[Baixe Ancestrama.html](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-beta.3/Ancestrama.html)**. Este é o único arquivo necessário para testar a oficina. Use apenas dados fictícios nesta prévia.
+2. Em **Downloads**, abra o arquivo em um navegador com JavaScript. Se o aparelho exibir só uma prévia, use **Abrir com** e escolha o navegador. A oficina funciona offline, sem instalação, conta, servidor ou assistente.
+3. Selecione **Experimentar com a família do Vale**. Na prévia do livro, busque **Joannes** e abra a fonte do casamento de 1907. O exemplo já está no HTML.
+
+Para retomar a pesquisa depois, use **Salvar projeto privado → Baixar projeto privado**. Se o navegador bloquear o download, use **Tentar baixar de novo**. Em **Conferir ZIP baixado**, selecione a cópia salva antes de sair. Para obter o livro em HTML e PDF, escolha o público, revise a prévia, gere a edição e selecione **Par em ZIP**. [Veja como distinguir os arquivos e retomar a pesquisa](skill/README.md#uma-rodada-sem-rede).
+
+**Skill opcional para assistentes.** [Baixe ancestrama-skill-4.0-beta3.zip](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-beta.3/ancestrama-skill-4.0-beta3.zip). Extraia o pacote em uma pasta de teste separada dos projetos e da instalação [estável 3.5.0](https://github.com/marcelguinther/ancestrama/tree/main). As duas skills usam o nome `ancestrama`. Os links locais dos guias pressupõem a pasta `ancestrama` extraída, que inclui o mesmo HTML.
+
+## Pendências da Beta 2 a revisar na Beta 3
+
+Os roteiros abaixo descrevem o que observar. Registre cada tentativa na versão em uso, sem transferir resultados entre versões.
+
+| Verificação | Evidência procurada |
+|---|---|
+| [Download e conferência](skill/README.md#reteste-das-pendências-da-beta-2) | Recuperar o ZIP após cancelamento, recusar uma cópia anterior e descartar um resultado de conferência quando os arquivos mudarem. |
+| [Seleção automática](skill/README.md#seleção-automática) | Observar a versão escolhida em sessões independentes com pedidos de genealogia e pedidos próximos de outro domínio. |
+| [Aparelhos e acessibilidade](skill/README.md#acessibilidade-e-toque) | Conferir oficina, leitor HTML e PDF com toque, teclado, ampliação e leitor de tela, além da [ida e volta do projeto](skill/README.md#transferência-entre-aparelhos). |
+| [Licenças e créditos](skill/README.md#revisão-de-licenças) | Conferir as dependências, as fontes transformadas, as imagens e os avisos nos arquivos distribuídos. |
+
+### Aceite humano pendente
+
+Use os [pedidos do piloto com cinco pessoas](skill/README.md#aceite-humano) ou a [versão em inglês](skill/README.en.md#human-acceptance). Copie o [registro de aceite](skill/README.md#registro-de-aceite) para fora da distribuição. Cada tarefa começa pendente. Anote separadamente as observações em computadores, aparelhos de toque, transferência entre aparelhos e tecnologia assistiva.
+
+No [teste do Safari](skill/README.md#safari-em-primeiro-e-segundo-plano), gere e confira os dois públicos com a aba visível. Repita mudando de aba durante a operação e voltando à oficina. Registre o que ocorreu após o retorno, inclusive eventuais bloqueios. Mantenha as execuções automatizadas do WebKit em registro próprio.
 
 ## Roteiro de avaliação
 
-1. Escolha **Experimentar com a família do Vale** e pesquise **Joannes** na prévia. Abra a fonte do casamento de João e Beatriz na linha de 1907.
-2. Em **Família**, confira a ficha reservada. Revise o material, marque a caixa de revisão e gere o livro. Abra o HTML baixado sem rede e confirme o download do PDF pelo leitor. Compare com o PDF separado.
+1. Na fonte de 1907, confira a leitura da margem e da assinatura, livro B, folha 17. A amostra inclui a leitura, sem imagem do ato.
+2. Em **Família**, confira se o nome “Iara do Vale” ficou oculto. Revise o material, marque a caixa de revisão e gere o livro. Abra o HTML baixado sem rede e confirme o download do PDF pelo leitor. Compare com o PDF separado.
 3. Em **Somente eu**, confira a mudança na ficha de Iara. Não compartilhe essa edição. Voltar para a edição familiar deve desativar os links privados e exigir nova revisão.
 4. Em **Editar dados**, altere o título, aplique e confira a prévia. Registre uma página na área **Pesquisa**. Ali também é possível consultar nomes, transcrições e índices e organizar campanhas.
-5. Use **Salvar projeto privado** e confira se recebeu o ZIP. Reabra o aplicativo e selecione **Abrir projeto**. Confira título, diário, retomada e **Versão anterior**. O ZIP é privado, sem criptografia, e pode guardar todos os originais da pasta selecionada. O download não é garantia de que o navegador concluiu a gravação.
+5. Salve e confira o ZIP privado. Reabra o aplicativo e selecione **Abrir projeto**. Confira título, diário, retomada e **Versão anterior**. O ZIP é privado, sem criptografia, e pode guardar todos os originais da pasta selecionada.
 6. Crie uma pesquisa com duas pessoas e um vínculo. Tente confirmar sem fonte ou justificativa. O editor deve recusar. Inclua a evidência e tente de novo.
 
 ## Situação da migração
@@ -61,15 +84,21 @@ Use **Recompor os dois livros**. Confira separadamente os capítulos, o sumário
 
 O planejador compara os campos por ID com o original e com os recortes de cada público. Se uma mudança atinge a ascendência visível, o desenho vetorial substitui a página correspondente nos dois tamanhos. Mudanças em fichas fora da radial podem atualizar apenas o leitor. O PDF do leitor sempre acompanha a prova. Confira as grafias, o texto e as referências antes de circular qualquer edição.
 
-O conversor desta alfa exige o perfil radial compatível, pôster na abertura do caderno, PDFs clássicos de revisão única sem criptografia, sem rotação ou links na página da árvore a substituir e sem retratos nos nós. A tipografia da árvore usa Arimo. A página nova tem texto selecionável e não tem marcação estrutural de acessibilidade. Mudar IDs, retirar fichas, alterar os recortes de sigilo, substituir mídias fora dos capítulos ou modificar quadros e fontes exige outra revisão editorial. O limite do desenho é de 3.000 posições e 60 gerações acima da raiz. Quando a largura, a fonte ou a posição das legendas não comportam o conteúdo, a prova pode ser bloqueada.
+O conversor desta prévia exige o perfil radial compatível, pôster na abertura do caderno, PDFs clássicos de revisão única sem criptografia, sem rotação ou links na página da árvore a substituir e sem retratos nos nós. A tipografia da árvore usa Arimo. O texto da nova página continua selecionável. A prova procura preservar a marcação original, inserir seções para páginas sem estrutura e descrever a árvore com o recorte de cada público. Se a hierarquia for incompatível, a oficina avisa que há páginas sem marcação. O texto alternativo de árvores extensas remete ao HTML. A leitura de um capítulo recomposto precisa de conferência humana, inclusive nas páginas com fotos e links. Mudar IDs, retirar fichas, alterar os recortes de sigilo, substituir mídias fora dos capítulos ou modificar quadros e fontes exige outra revisão editorial. O limite do desenho é de 3.000 posições e 60 gerações acima da raiz. Quando a largura, a fonte ou a posição das legendas não comportam o conteúdo, a prova pode ser bloqueada.
 
 O comprovante detecta alterações a partir do preparo. A confiança inicial depende da revisão do material de origem e da proteção do comprovante. Nunca abra um HTML de procedência desconhecida. Verifique os downloads antes de guardá-los. A detecção de nomes pode incluir homônimos e não cobre o conteúdo visual das fotos.
 
 Use cópias fictícias separadas. O limite do projeto é de 4.096 entradas, 64 MiB por arquivo, 128 MiB expandidos e 144 MiB no ZIP. O navegador controla os downloads e as permissões da pasta. A fonte do PDF cobre um subconjunto dos alfabetos. Uma falha de composição deve permanecer visível. O HTML avulso está disponível no modelo padrão. Ainda são necessárias avaliação de acessibilidade, validação de perfis próprios e provas com outras plataformas e aparelhos físicos.
 
+## Acessibilidade e compatibilidade
+
+No modelo padrão, o PDF inclui idioma, títulos, parágrafos, links e alternativas para figuras. O leitor abre a árvore enquadrada. Em telas estreitas, use **Ampliar** para ler os nomes e **Enquadrar** para recuperar a visão geral. A busca anuncia a contagem de resultados. A marcação e os testes automáticos não certificam conformidade PDF/UA.
+
+A verificação de navegadores em `.github/workflows/previa-v4.yml` executa o roteiro de `test/oficina.cjs` com Chromium, Firefox e WebKit no Linux, Chrome, Edge e Firefox no Windows e Chrome e WebKit no macOS. A preparação do executor é exclusiva da equipe. Para repetir em um navegador de teste já disponível, execute `node v4/test/oficina.cjs PASTA_NOVA firefox` após a construção, com o Firefox do Playwright. Também são aceitos `chromium`, `chrome`, `msedge` e `webkit`.
+
 ## Construção e testes
 
-Na raiz de desenvolvimento, o comando `node v4/build.cjs` gera o HTML. `node v4/skill.cjs` cria o pacote opcional em `v4/dist`. Os guias em `v4/skill` são fontes para o pacote. Instalar a skill de mesmo nome pode substituir a estável. Mantenha o ZIP separado.
+Na raiz de desenvolvimento, o comando `node v4/build.cjs` gera `v4/dist/Ancestrama.html`. `node v4/skill.cjs` cria o pacote opcional `v4/dist/ancestrama-skill-4.0-beta3.zip`. Os guias em `v4/skill` são fontes para o pacote.
 
 A bancada usa Node 24, o ambiente Python de testes da Ancestrama 3.5, Poppler, Chrome, WebKit automatizado e Playwright Core. Aponte `WEBKIT_BIN` para o executável do motor da bancada, `NODE_PATH` para a pasta de módulos e, se necessário, `FIREFOX_BIN` para Firefox. A validação estrutural usa o validador local de skill-creator. Essas ferramentas servem à equipe. A oficina só requer um navegador moderno com JavaScript.
 
@@ -78,7 +107,7 @@ node v4/validar.cjs /tmp/validacao-ancestrama-inedita
 node v4/test/paridade.cjs --relatorio --estrito
 ```
 
-O primeiro comando requer pasta inédita. Ele recompõe a distribuição, confere a estrutura, roda as suítes, gera os dois públicos, verifica o retorno entre navegadores e a leitura de volta na 3.5. As folhas de contato usam 150 dpi. As suítes também testam atualização de vínculos em recortes distintos, emissão vetorial, preservação de links, marcadores, anexos e texto das páginas mantidas, o arquivo editorial, a composição localizada, a troca de público, a recuperação após interrupção e o consumo de memória com 5.000 fichas. A comparação por caso está em [paridade.md](paridade.md). A aprovação dessa matriz não substitui os testes de aparelho ou a revisão das páginas. Firefox roda quando o executável estiver disponível. WebKit é testado com bloqueio de HTTP(S), pois o modo offline da automação também bloqueia a navegação local.
+Para incluir a análise de cinco telas e os testes de teclado, disponibilize axe-core 4.11.1 no ambiente da bancada e defina `ANCESTRAMA_AXE=1`. O primeiro comando requer pasta inédita. Ele recompõe a distribuição, confere a estrutura, roda as suítes, gera os dois públicos, verifica o retorno entre navegadores e a leitura de volta na 3.5. As folhas de contato usam 150 dpi. As suítes também testam atualização de vínculos em recortes distintos, emissão vetorial, preservação de links, marcadores, anexos e texto das páginas mantidas, o arquivo editorial, a composição localizada, a troca de público, a recuperação após interrupção e o consumo de memória com 5.000 fichas. A comparação por caso está em [paridade.md](paridade.md). A aprovação dessa matriz não substitui os testes de aparelho ou a revisão das páginas. Firefox roda quando o executável estiver disponível. WebKit é testado com bloqueio de HTTP(S), pois o modo offline da automação também bloqueia a navegação local.
 
 O adaptador opcional `node v4/cli.cjs` atende aos comandos de bancada `montar`, `entregar`, `diario`, `projeto` e `orquestrar`. Use projetos de teste separados para as operações que gravam. A geração de pares pela bancada usa Playwright Core. Para perfis revisados, abra o projeto completo na oficina. O adaptador de dados da skill está no pacote. Não há migração automática de perfis antigos nem troca automática da instalação.
 
@@ -95,4 +124,12 @@ O construtor confere as somas de vendor/sha256.json e não baixa nada. Inclui os
 | Arimo 6.0.1 | pacote npm @fontsource/arimo, subconjuntos latin, latin-ext, cyrillic, greek, extra unidos nos pesos 400 e 700 | vendor/Arimo400.ttf e vendor/Arimo700.ttf |
 | Barlow Condensed Bold | modelo/titulo.woff2 e modelo/OFL.txt | vendor/Barlow.ttf |
 
+A Arimo 700 usa o nome PostScript `Arimo-Bold` e sinaliza o peso negrito nas tabelas `head` e `OS/2`. Os nomes de estilo e de identificação na tabela `name` acompanham esse peso. Os desenhos e as métricas do arquivo continuam iguais.
+
 Os [avisos complementares](vendor/componentes.LICENSE) identificam as fontes transformadas e as dependências do PDFKit com base no [arquivo de versões da distribuição](https://github.com/foliojs/pdfkit/blob/8f6a364c3d2232836418807ee5b48cfb9d41ca9d/yarn.lock). Os avisos também acompanham o ZIP e o HTML avulso.
+
+## Conferência com a aba oculta
+
+O PDF.js compara a representação de tela com as mesmas camadas e anotações. Depois de conferir a soma da dependência original, a construção seleciona o agendamento por microtarefas no módulo incorporado. Assim o desenho fora da tela independe da emissão do próximo quadro. Se o navegador suspender a execução, os prazos de 90 segundos da geração e da leitura descontam a permanência em segundo plano.
+
+Após construir a oficina, use `node v4/test/safari.cjs CAMINHO_NOVO.html` na bancada. Abra essa cópia no Safari, aguarde a indicação, mude para outra aba por pelo menos 100 segundos e volte. Confira o registro de visibilidade e os resultados dos dois públicos, da troca deliberada de par e da reabertura do ZIP em memória. A cópia não envia resultados. O [roteiro de uso](skill/README.md#safari-em-primeiro-e-segundo-plano) cobre também o download real.

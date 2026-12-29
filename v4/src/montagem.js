@@ -27,6 +27,32 @@ globalThis.Montagem=(()=>{
   const {todos}=Radial.distribuir(d,e);
   return JSON.stringify(todos.map(({p,nivel})=>[p.id,p.pai,p.mae,p.nome,p.nasc,p.morte,p.origem,p.vivo,nivel]));
  }
+ // Somente o recorte desta edição alimenta a descrição, nunca a matriz.
+ function alternativa(d,e){
+  const nome=p=>e.pares?.[p.id]?.[2]||p.nome;
+  const graus={provado:'documentado',certo:'confirmado',provavel:'provável',pista:'pista',familia:'relato familiar'};
+  let texto='Árvore radial.';
+  for(const {p,pai,nivel} of Radial.distribuir(d,e).todos){
+   const lado=pai?.p.pai===p.id?'Pai':'Mãe';
+   const trecho=pai?' '+lado+' de '+nome(pai.p)+', '+nome(p)+' ('+(graus[nivel]||'a conferir')+').':
+    ' Pessoa inicial, '+nome(p)+'.';
+   if(texto.length+trecho.length>6000)return texto+' Consulte as demais fichas no livro HTML.';
+   texto+=trecho;
+  }
+  return texto;
+ }
+ function estruturar(bytes,arvore,descricao,titulos){
+  const descricoes=new Map();
+  for(const {pg,indice} of Enxerto.abrir(bytes).paginas){
+   if(pg.has('/StructParents'))continue;
+   const n=indice+1;
+   descricoes.set(n,n===arvore?{titulo:'Árvore radial',alternativa:descricao}:
+    {titulo:titulos.get(n)||'Página '+n});
+  }
+  if(!descricoes.size)return {bytes,pendente:false};
+  const novo=Enxerto.estruturar(bytes,descricoes);
+  return {bytes:novo,pendente:novo===bytes};
+ }
  async function geometria(bytes,n){
   const task=await Extrair.abrir(bytes);
   try{
@@ -126,6 +152,28 @@ globalThis.Montagem=(()=>{
    arvore=Acabamento.contagem(arvore,ed.originais,d.livro.length,2,true);
    poster[1]=poster[1].replace(new RegExp('\\b'+ed.originais+'(?=\\s+CAPÍTULOS)','i'),String(d.livro.length));
   }
+  // A ordem e os destinos só estão definidos depois de todas as trocas.
+  // Reedições sem mudança e o público não afetado mantêm os bytes originais.
+  let estruturaPendente=false;
+  if(pdf!==p.pdf||arvore!==p.poster){
+   const descricao=alternativa(d,e);
+   if(pdf!==p.pdf){
+    const titulos=new Map((mapa.revisoes||[]).map(r=>[r.pagina,r.label]));
+    for(let i=0;i<p.d.livro.length;i++){
+     const n=paginas[i+4];
+     if(!titulos.has(n))titulos.set(n,'Capítulo '+(i+1));
+     for(const extra of paginasExtras[i]||[])titulos.set(extra,'Continuação do capítulo '+(i+1));
+    }
+    const marcado=estruturar(pdf,pagina,descricao,titulos);
+    pdf=marcado.bytes;
+    estruturaPendente=marcado.pendente;
+   }
+   if(arvore!==p.poster){
+    const marcado=estruturar(arvore,1,descricao,new Map());
+    arvore=marcado.bytes;
+    estruturaPendente ||= marcado.pendente;
+   }
+  }
   const textos=pdf===p.pdf?livro:await conferirMiolo(livro,pdf,mapa,plano,d,mudou?original:0,acabamento.numeradas);
   const folhas=arvore===p.poster?poster:await verificar(poster,arvore,new Set([1]));
   exigir(norm(folhas[0])===norm(textos[pagina-1]),'A árvore do livro não coincide com o pôster.');
@@ -148,7 +196,7 @@ globalThis.Montagem=(()=>{
   const revisar=[...conferir].sort(([a],[b])=>a-b);
   const foco=mudou?pagina:revisar[0]?.[0]||pagina;
   const par={...p,inicio:teclado(p.inicio),meio:teclado(p.meio),fim:teclado(p.fim),
-   poster:arvore,pdf,dados,d,prova:true,atualizada:true,pagina,mudou,correcoes:plano.capitulos.length,
+   poster:arvore,pdf,dados,d,estruturaPendente,prova:true,atualizada:true,pagina,mudou,correcoes:plano.capitulos.length,
    fotos:fotos.length+ed.acoes.filter(q=>q.tipo!=='capitulo'||q.imagem).length,extras:textos.length-livro.length,revisar,foco};
   if(!ed.acoes.length&&!plano.mudancas.length&&!plano.capitulos.length&&!fotos.length){
    // Uma proposta exclusiva do outro público não deve mudar nem o leitor aprovado.
@@ -164,7 +212,7 @@ globalThis.Montagem=(()=>{
    // Uma pessoa sem datas pode estar protegida mesmo sem vivo=true. Compare
    // também grafias acrescentadas sem invalidar a exposição inicial aprovada.
    const anteriores=new Map(a.matriz.pessoas.map(f=>[f.id,f]));
-   const formas=x=>[x?.nome,...(x?.outros_nomes||[]),x?.nome_paralelo?.nome,...(x?.grafias||[]).map(g=>g.nome)];
+   const formas=x=>[x?.nome,...(x?.formas||[]),...(x?.variantes_busca||[]),...(x?.outros_nomes||[]),x?.nome_paralelo?.nome,...(x?.grafias||[]).map(g=>g.nome)];
    const restritas=[];
    for(const x of nova.pessoas)if(Nucleo.reservado(x)){
     const antes=new Set(formas(anteriores.get(x.id)));

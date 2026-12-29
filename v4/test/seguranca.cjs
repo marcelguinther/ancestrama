@@ -149,12 +149,34 @@ test('Chrome offline, troca de público, ZIP, PDF incorporado e conferência de 
   await p.locator('#mesa').waitFor();
   await p.frameLocator('#previa').locator('#busca').waitFor();
   await gerar(p, true);
-  const familiar = await gerar(p, false);
+  const familiar = Buffer.from(await gerar(p, false));
 
+  await t.test('reconferir em outro segundo com a data coerente em Info e XMP', async () => {
+    await new Promise(resolve => setTimeout(resolve, 1100));
+    const mensagem = await p.evaluate(async b64 => {
+      const pdf = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      const dados = Oficina.state.edicao;
+      return Auditoria.verificar(dados, Livro.leitor(dados, pdf), pdf);
+    }, familiar.toString('base64'));
+    assert.match(mensagem, /imagem das páginas conferidos/);
+  });
+  const dataXMP = familiar.toString('latin1').match(/<xmp:CreateDate>([^<]+)<\/xmp:CreateDate>/)[1];
+  const rotulo = '/Contents ([livro-1907])';
+  const inicio = familiar.indexOf(rotulo), fim = familiar.indexOf('>>', inicio);
+  assert.ok(inicio >= 0 && fim > inicio);
+  const anotacao = familiar.toString('latin1', inicio, fim);
+  assert.match(anotacao, /\/Subtype \/Link/);
+  // Compactar apenas espaços entre tokens para inserir /T sem mudar a tabela
+  // de posições, a aparência, o destino ou o rótulo /Contents do link.
+  const comTitulo = anotacao.replace(/\s+(?=[(\[\/])/g, '').trimEnd() + '/T (OCULTO)';
   // Modificar os dois exemplares de modo idêntico. Comparar apenas bytes entre eles não basta.
   for (const [caso, antes, depois] of [
     ['link', link, link.replace('127', '128')],
+    ['nome reservado no rótulo acessível do link', rotulo, '/Contents (Iara do Vale)'],
+    ['título oculto da anotação de link', anotacao, comTitulo.padEnd(anotacao.length)],
     ['metadados', '(PDFKit)', '(OCULTO)'],
+    ['hora XMP divergente', dataXMP, dataXMP.replace(/^./, '1')],
+    ['texto oculto na data XMP', dataXMP, 'OCULTO' + dataXMP.slice(6)],
     ['dados depois do fim', null, '\n%OCULTO'],
   ]) await t.test(caso, async () => {
     let bytes = Buffer.from(familiar);
@@ -167,11 +189,13 @@ test('Chrome offline, troca de público, ZIP, PDF incorporado e conferência de 
     const erro = await p.evaluate(async b64 => {
       const pdf = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
       const dados = Oficina.state.edicao;
-      try { await Auditoria.verificar(dados, Livro.leitor(dados, pdf), pdf, [], ['OCULTO']); }
+      try { await Auditoria.verificar(dados, Livro.leitor(dados, pdf), pdf, [], ['OCULTO', 'Iara do Vale']); }
       catch (e) { return e.message; }
       return '';
     }, bytes.toString('base64'));
-    assert.match(erro, /difere|diverge|reservado|metadados|inesperad|inválido|fim|EOF|adiciona/i);
+    if (antes === rotulo || antes === anotacao) assert.match(erro, /difere|diverge|metadados/i);
+    else assert.match(erro, /difere|diverge|reservado|metadados|inesperad|inválido|fim|EOF|adiciona/i);
+    assert.doesNotMatch(erro, /Iara do Vale|OCULTO/);
   });
   assert.deepEqual(erros, []);
 });

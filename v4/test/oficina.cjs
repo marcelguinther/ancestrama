@@ -1,23 +1,33 @@
 // node v4/test/oficina.cjs DESTINO_INEDITO
 'use strict';
-const {chromium,webkit}=require('playwright-core'),fs=require('node:fs'),path=require('node:path'),
+const {chromium,webkit,firefox}=require('playwright-core'),fs=require('node:fs'),path=require('node:path'),
  {pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
 const dir=path.resolve(process.argv[2]);fs.mkdirSync(dir);
 const file=n=>path.join(dir,n);
-const app=pathToFileURL(path.resolve(__dirname,'../dist/Ancestrama.html')).href;
+const entrada=file('Árvore de teste · Ancestrama.html');
+fs.copyFileSync(path.resolve(__dirname,'../dist/Ancestrama.html'),entrada,fs.constants.COPYFILE_EXCL);
+const app=pathToFileURL(entrada).href;
 const referencia=path.resolve(__dirname,'../../exemplo/familia.json');
 const zip=require('../vendor/fflate.js');
 (async()=>{
- const safari=process.argv[3]==='webkit';
- const browser=await (safari?webkit.launch(process.env.WEBKIT_BIN?{executablePath:process.env.WEBKIT_BIN}:{}):chromium.launch({channel:'chrome'}));let p;
+ const motor=process.argv[3]||'chrome';
+ const iniciar={
+  chrome:()=>chromium.launch({channel:'chrome'}),
+  msedge:()=>chromium.launch({channel:'msedge'}),
+  chromium:()=>chromium.launch(),
+  firefox:()=>firefox.launch(),
+  webkit:()=>webkit.launch(process.env.WEBKIT_BIN?{executablePath:process.env.WEBKIT_BIN}:{}),
+ };
+ assert(Object.hasOwn(iniciar,motor),'Motor de navegador desconhecido');
+ const browser=await iniciar[motor]();let p;
  const erros=[],rede=[];
  async function abrir(width,offline=true){
   if(p)await p.close();
-  p=await browser.newPage({viewport:{width,height:840},offline:offline&&!safari,acceptDownloads:true});
+  p=await browser.newPage({viewport:{width,height:840},offline:offline&&motor!=='webkit',acceptDownloads:true});
   p.on('pageerror',e=>{erros.push(e.message);console.log(e.stack.slice(0,240))});
   p.on('console',m=>{if(m.type()==='error'){erros.push(m.text());console.log(m.text().slice(0,220))}});
   await p.route(/^https?:/i,r=>{rede.push(r.request().url());return r.abort()});
-  p.setDefaultTimeout(6000);
+  p.setDefaultTimeout(15000);
   await p.goto(app);
  }
  async function baixar(id,nome){
@@ -33,7 +43,7 @@ const zip=require('../vendor/fflate.js');
   assert(!await p.isVisible('#resultado'));
   assert(await p.isDisabled('#gerar'));
   await p.check('#revisao');await p.click('#gerar');
-  await p.locator('#resultado').waitFor({state:'visible',timeout:12000});
+  await p.locator('#resultado').waitFor({state:'visible',timeout:45000});
   assert.match(await p.innerText('#feito'),/8 páginas/);
   for(const ext of ['pdf','html','zip'])await baixar(ext==='zip'?'#par':'#'+ext,nome+'.'+ext);
   const pair=zip.unzipSync(fs.readFileSync(file(nome+'.zip')));
@@ -45,11 +55,15 @@ const zip=require('../vendor/fflate.js');
   console.log(nome,'· par gerado, público e conteúdo do ZIP conferidos');
  }
  try{
-  await abrir(1366);console.log(safari?'WebKit':'Chrome',browser.version());await conferir();
+  await abrir(1366);console.log(process.platform,motor,browser.version());await conferir();
   await p.screenshot({path:file('inicio.png')});
   await p.click('#demo');
+  assert.equal(await p.locator('h1:visible').count(),1);
   const leitor=p.frameLocator('#previa');
-  await leitor.locator('#busca').fill('Joannes');await leitor.locator('#busca').press('Enter');
+  await leitor.locator('#busca').fill('Joannes');
+  assert.match(await leitor.locator('#estadoBusca').textContent(),/resultado/);
+  assert.equal(await leitor.locator('#busca').getAttribute('aria-expanded'),null);
+  await leitor.locator('#busca').press('Enter');
   await leitor.locator('#painel [data-ref="livro-1907"]').last().click();
   assert.match(await leitor.locator('dialog').innerText(),/livro B, folha 17/);
   await leitor.locator('dialog').press('Escape');
@@ -81,6 +95,22 @@ const zip=require('../vendor/fflate.js');
   await abrir(320);await conferir();
   await p.click('#novo');await campo('Nome da pessoa inicial','Ana Fictícia');await botao('Criar projeto');
   await p.locator('#mesa').waitFor();await conferir();
+  // Uma tentativa rejeitada não pode desproteger a ficha no envio seguinte.
+  await p.click('#editar');
+  const campoExato=n=>p.getByLabel(n,{exact:true});
+  await campoExato('Privacidade').selectOption('falecida');
+  await campoExato('Nascimento · ano').fill('1800');
+  await campoExato('Evidência').first().selectOption('provado');
+  await botao('Aplicar alterações');
+  await p.locator('#janela .erro').waitFor();
+  await campoExato('Privacidade').selectOption('reservada');
+  await campoExato('Nascimento · ano').fill('');
+  await campoExato('Evidência').first().selectOption('pista');
+  await botao('Aplicar alterações');
+  await p.locator('#janela').waitFor({state:'hidden'});
+  const ficha=await p.evaluate(()=>Oficina.state.dados.pessoas[0]);
+  assert.equal(ficha.privado,true);assert.equal(ficha.vivo,undefined);
+  assert.deepEqual(ficha.nasc,{nivel:'pista'});
   await p.click('#editar');await botao('+ Pessoa');await campo('Nome','Bia Fictícia');await botao('Aplicar alterações');
   await p.click('#editar');await p.getByLabel('Mãe',{exact:true}).selectOption('p2');
   await p.getByLabel('Nível do vínculo').last().selectOption('certo');await botao('Aplicar alterações');

@@ -12,7 +12,7 @@ for (const nome of ['projeto', 'nucleo', 'livro', 'busca', 'memoria', 'campanhas
 const raiz = resolve(__dirname, '../..');
 const ler = nome => readFileSync(resolve(raiz, nome));
 const aplicativo = 'v4/dist/Ancestrama.html';
-const pacote = 'v4/dist/ancestrama-skill-4.0-alfa8.zip';
+const pacote = 'v4/dist/ancestrama-skill-4.0-beta3.zip';
 const existe = nome => existsSync(resolve(raiz, nome));
 const base = () => structuredClone(require('../../exemplo/familia.json'));
 const pessoa = (d, id) => d.pessoas.find(p => p.id === id);
@@ -881,9 +881,9 @@ function originais() {
   if (origemPacote) return origemPacote;
   const lista = new Map();
   const incluir = (nome, bytes) => lista.set('ancestrama/' + nome, bytes);
-  for (const nome of ['LICENSE', 'AVISOS.md', 'agents/openai.yaml', 'assets/monograma.png',
+  for (const nome of ['LICENSE', 'AVISOS.md', 'assets/monograma.png',
     'modelo/OFL.txt', 'modelo/terra.svg', 'exemplo/familia.json', 'referencias/fontes-brasil.md']) incluir(nome, ler(nome));
-  for (const nome of ['SKILL.md', 'README.md', 'README.en.md']) incluir(nome, ler('v4/skill/' + nome));
+  for (const nome of ['agents/openai.yaml', 'SKILL.md', 'README.md', 'README.en.md']) incluir(nome, ler('v4/skill/' + nome));
   for (const guia of ['11-operacao', '12-investigacao', '13-reconciliacao', '14-projeto', '15-entrega', 'busca', 'dados', 'assistente']) {
     const nome = 'referencias/' + guia + '.md';
     incluir(nome, ler('v4/skill/' + nome));
@@ -891,7 +891,7 @@ function originais() {
   for (const lic of ['Arimo', 'fflate', 'svg', 'pdfkit', 'pdfjs','componentes']) {
     incluir('licencas/' + lic + '.LICENSE', ler('v4/vendor/' + lic + '.LICENSE'));
   }
-  incluir('DESIGN.md', Buffer.from(ler('DESIGN.md').toString().replace(' · 3.5', ' · 4.0 alfa')));
+  incluir('DESIGN.md', Buffer.from(ler('DESIGN.md').toString().replace(' · 3.5', ' · 4.0 Beta 3')));
   incluir('scripts/fflate.cjs', ler('v4/vendor/fflate.js'));
   incluir('scripts/adaptador.cjs', Buffer.from(require('../skill.cjs').adaptador()));
   incluir('Ancestrama.html', ler(aplicativo));

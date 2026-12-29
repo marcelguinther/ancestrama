@@ -8,6 +8,8 @@ const { tmpdir } = require('node:os');
 const { join } = require('node:path');
 const PDFDocument = require('../vendor/pdfkit.js');
 const Enxerto = require('../src/enxerto.js');
+globalThis.fflate = require('../vendor/fflate.js');
+require('../src/acabamento.js');
 
 const preparar = String.raw`
 from pathlib import Path
@@ -355,4 +357,143 @@ assert imagem.get_object()["/Filter"] == "/DCTDecode"
 assert imagem.get_object().get_data() == (pasta / "ficticia.jpg").read_bytes()
 assert [(m.title, p.get_destination_page_number(m)) for m in p.outline] == [("Álbum fictício", 1)]
 `, pasta);
+});
+
+test('etiqueta folhas intercaladas sem reescrever os conteúdos nem os objetos de navegação', async t => {
+  const original = await pdfkit(pdf => {
+    const doc = pdf.struct('Document'), miolo = pdf.struct('NonStruct');
+    pdf.addStructure(doc);
+    doc.add(miolo);
+    for (let i = 1; i <= 4; i++) {
+      pdf.addPage();
+      pdf.addNamedDestination('folha-' + i, 'Fit');
+      pdf.outline.addItem('Folha ' + i);
+      if (i % 2) miolo.add(pdf.struct('Art', () => pdf.text('Texto original ' + i, 20, 25)));
+      else pdf.text('Texto novo ' + i, 20, 25);
+      if (i === 2) {
+        pdf.goTo(20, 40, 90, 12, 'folha-3');
+        pdf.link(20, 60, 90, 12, 'https://fontes.example/termo');
+      }
+    }
+  }, {tagged: true, pdfVersion: '1.7'});
+  const desc = new Map([[4, {titulo: 'Árvore', alternativa: 'Árvore radial. Pessoa inicial: Lúcia fictícia.'}],
+    [2, {titulo: 'Capítulo revisto'}]]);
+  const etiquetado = Enxerto.estruturar(original, desc);
+  assert.notEqual(etiquetado, original);
+  assert.equal(Enxerto.estruturar(etiquetado, desc), etiquetado);
+  const antes = Enxerto.abrir(original), depois = Enxerto.abrir(etiquetado);
+  assert.deepEqual(depois.paginas.map(p => p.r), antes.paginas.map(p => p.r));
+  for (const i of [0, 2]) assert.deepEqual(Buffer.from(depois.objeto(depois.paginas[i].r).bruto), antes.objeto(antes.paginas[i].r).bruto);
+  for (const i of [1, 3]) {
+    const fluxo = antes.paginas[i].pg.get('/Contents');
+    assert.deepEqual(depois.paginas[i].pg.get('/Contents')[1], fluxo);
+    assert.deepEqual(Buffer.from(depois.objeto(fluxo).bruto), antes.objeto(fluxo).bruto);
+  }
+
+  const pasta = await mkdtemp(join(tmpdir(), 'ancestrama-testar-tags-'));
+  t.after(() => rm(pasta, {recursive: true, force: true}));
+  await writeFile(join(pasta, 'antes.pdf'), original);
+  await writeFile(join(pasta, 'depois.pdf'), etiquetado);
+  python(String.raw`
+from pathlib import Path
+import sys
+from pypdf import PdfReader
+
+pasta = Path(sys.argv[1])
+antes = PdfReader(pasta / 'antes.pdf', strict=True)
+depois = PdfReader(pasta / 'depois.pdf', strict=True)
+assert [p.extract_text() for p in depois.pages] == [p.extract_text() for p in antes.pages]
+assert [(i.title, depois.get_destination_page_number(i)) for i in depois.outline] == [
+    (i.title, antes.get_destination_page_number(i)) for i in antes.outline
+]
+raiz = depois.trailer['/Root']['/StructTreeRoot']
+doc, = [i.get_object() for i in raiz['/K']]
+assert doc['/S'] == '/Document'
+grupo, poster = [i.get_object() for i in doc['/K']]
+assert grupo['/S'] == '/NonStruct'
+assert [i.get_object()['/S'] for i in grupo['/K']] == ['/Art', '/Sect', '/Art']
+artigo, capitulo, ultimo = [i.get_object() for i in grupo['/K']]
+assert capitulo['/T'] == 'Capítulo revisto'
+assert [i.raw_get('/Pg') for i in (artigo, capitulo, ultimo, poster)] == [p.indirect_reference for p in depois.pages]
+figura = poster['/K'][0].get_object()
+assert figura['/S'] == '/Figure' and figura['/Alt'] == 'Árvore radial. Pessoa inicial: Lúcia fictícia.'
+nums = raiz['/ParentTree']['/Nums']
+pais = dict(zip(nums[::2], nums[1::2]))
+for i, tag, tipo in [(1, capitulo, b'P'), (3, poster, b'Figure')]:
+    pagina = depois.pages[i]
+    assert pagina['/Tabs'] == '/S'
+    fluxo = pagina.get_contents().get_data()
+    assert fluxo.lstrip().startswith(b'/' + tipo + b' << /MCID 0 >> BDC')
+    assert fluxo.count(b'/MCID') == 1 and fluxo.rstrip().endswith(b'EMC')
+    assert pais[pagina['/StructParents']][0] == tag['/K'][0]
+    assert tag['/K'][0].get_object()['/K'] == 0
+for ref, r0, r1 in zip(capitulo['/K'][1:], antes.pages[1]['/Annots'], depois.pages[1]['/Annots']):
+    no = ref.get_object()
+    anexo = r1.get_object()
+    assert no['/S'] == '/Link' and no['/K'][0]['/Type'] == '/OBJR'
+    assert no['/K'][0].raw_get('/Obj') == r1
+    assert pais[anexo['/StructParent']] == ref
+    assert r0.idnum == r1.idnum and r0.get_object()['/Rect'] == anexo['/Rect']
+    assert r0.get_object()['/A'] == anexo['/A']
+assert depois.pages[1]['/Annots'][0].get_object()['/Contents'] == 'Ir à página 3'
+assert depois.pages[1]['/Annots'][1].get_object()['/Contents'] == 'Abrir link em fontes.example'
+`, pasta);
+});
+
+test('estrutura um PDF sem tags e preserva o array de fluxos já existente', async () => {
+  const original = await pdfkit(pdf => {
+    pdf.addPage();
+    pdf.text('Trecho fictício A', 20, 25);
+    pdf.addPage();
+    pdf.text('Trecho fictício B', 20, 25);
+  });
+  const base = Enxerto.abrir(original);
+  const [primeira, segunda] = base.paginas;
+  const pg = new Map(primeira.pg);
+  const fluxos = [primeira.pg.get('/Contents'), segunda.pg.get('/Contents')];
+  pg.set('/Contents', fluxos);
+  const anterior = base.objeto(fluxos[1]);
+  const ascii85 = spawnSync(process.env.PYTHON || 'python3', ['-B', '-c',
+    'import base64, sys; sys.stdout.buffer.write(base64.a85encode(sys.stdin.buffer.read()) + b"~>")'], {input: anterior.dados});
+  assert.equal(ascii85.status, 0, String(ascii85.stderr));
+  const valor = new Map(anterior.valor);
+  valor.set('/Filter', ['/ASCII85Decode', '/FlateDecode']);
+  valor.set('/Length', String(ascii85.stdout.length));
+  const alterados = new Map([[primeira.r.id, {valor: pg}], [fluxos[1].id, {valor, dados: ascii85.stdout}]]);
+  const preparado = Enxerto.gravar(base, base.versao, alterados, new Set());
+  const rotulos = new Map([[1, {titulo: 'Primeiro'}], [2, {titulo: 'Segundo'}]]);
+  const resultado = Enxerto.estruturar(preparado, rotulos);
+  assert.notEqual(resultado, preparado);
+  const {catalogo, resolver, paginas, objeto} = Enxerto.abrir(resultado);
+  assert.equal(catalogo.get('/Lang'), '(pt-BR)');
+  assert.equal(resolver(catalogo.get('/MarkInfo')).get('/Marked'), 'true');
+  const raiz = resolver(catalogo.get('/StructTreeRoot'));
+  const doc = resolver(raiz.get('/K')[0]);
+  assert.equal(doc.get('/S'), '/Document');
+  assert.deepEqual(doc.get('/K').map(r => resolver(r).get('/S')), ['/Sect', '/Sect']);
+  assert.deepEqual(paginas[0].pg.get('/Contents').slice(1, -1), fluxos);
+  assert.deepEqual(Buffer.from(objeto(fluxos[1]).dados), ascii85.stdout);
+  assert.equal(Enxerto.estruturar(preparado, new Map([[1, {titulo: 'Primeiro'}]])), preparado);
+});
+
+test('preserva os bytes se a inserção dividir um parágrafo original ou encontrar MCID órfão', async () => {
+  const orig = await pdfkit(pdf => {
+    const doc = pdf.struct('Document'), p = pdf.struct('P');
+    pdf.addStructure(doc);
+    doc.add(p);
+    pdf.addPage();
+    p.add(() => pdf.text('Início do parágrafo fictício'));
+    pdf.addPage();
+    pdf.text('Página intercalada');
+    pdf.addPage();
+    p.add(() => pdf.text('Fim do parágrafo fictício'));
+  }, {tagged: true});
+  assert.equal(Enxerto.estruturar(orig, new Map([[2, {titulo: 'Anexo intercalado'}]])), orig);
+  const orfao = await pdfkit(pdf => {
+    pdf.addPage();
+    pdf.markContent('P', {mcid: 0});
+    pdf.text('Trecho com marca sem estrutura');
+    pdf.endMarkedContent();
+  });
+  assert.equal(Enxerto.estruturar(orfao, new Map([[1, {titulo: 'Página fictícia'}]])), orfao);
 });

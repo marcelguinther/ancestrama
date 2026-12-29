@@ -116,6 +116,41 @@ const png = Buffer.from(
     assert.equal(aposTroca.documentos[0].link, undefined);
     assert.equal(aposTroca.documentos[0].imagem, undefined);
 
+    // Uma falha na leitura da foto acontece depois da validação dos campos.
+    // Ao corrigir, não reaproveitar a autorização, o link nem os itens aninhados.
+    const antesDoErro = await page.evaluate(() => structuredClone(Oficina.state.dados));
+    await etapa('Fontes', async () => {
+      const link = input('URL do acervo'), revisao = input('Link e texto revisados para circulação familiar');
+      const anterior = await link.inputValue();
+      await link.fill('https://example.invalid/nao-aprovado');
+      await revisao.selectOption('sim');
+      await abrirResumo(/^Informantes$/);
+      await input('Conhecimento').selectOption({ index: 0 });
+      await abrirResumo(/^Imagem do documento$/);
+      const arquivo = input('Arquivo de imagem');
+      await arquivo.setInputFiles({ name: 'ilegivel.png', mimeType: 'image/png', buffer: Buffer.from('inválido') });
+      await onclick('Aplicar alterações');
+      await page.locator('#janela .erro').waitFor();
+      assert.deepEqual(await page.evaluate(() => Oficina.state.dados), antesDoErro);
+      await arquivo.setInputFiles([]);
+      await input('Conhecimento').selectOption('indireto');
+      await link.fill(anterior);
+      assert.equal(await revisao.inputValue(), 'nao');
+    });
+    assert.deepEqual(await page.evaluate(() => Oficina.state.dados), antesDoErro);
+    await etapa('Livro', async () => {
+      await input('Título do livro').fill('Capa de ensaio');
+      await input('Assinatura da pesquisa').fill('ASSINATURA FICTÍCIA');
+      await input('Mostrar assinatura à família').selectOption('sim');
+      await abrirResumo(/^Imagem da capa$/);
+      const arquivo = input('Arquivo de imagem');
+      await arquivo.setInputFiles({ name: 'ilegivel.png', mimeType: 'image/png', buffer: Buffer.from('inválido') });
+      await onclick('Aplicar alterações');
+      await page.locator('#janela .erro').waitFor();
+      await arquivo.setInputFiles([]);
+      await input('Mostrar assinatura à família').selectOption('nao');
+    });
+    assert.equal(await page.evaluate(() => Oficina.state.edicao.assinatura), undefined);
     await page.click('#salvar');
     const [download] = await Promise.all([page.waitForEvent('download'), onclick('Baixar projeto privado')]);
     const arquivo = await download.path();
@@ -123,6 +158,34 @@ const png = Buffer.from(
     assert.deepEqual(Buffer.from(pacote[imagem.src]), png);
     assert.ok(!Object.keys(pacote).some(k => k.includes('documento-secreto.png')));
     assert.deepEqual(Buffer.from(pacote['notas.md']), Buffer.from('# Nota fictícia que deve ser preservada\r\n'));
+    // A troca de ascendente não pode transferir uma prova de um homônimo.
+    await page.goto(app);
+    const homonimos = { raiz: 'f', pessoas: [
+      { id: 'f', nome: 'Filho de ensaio', pai: 'a', vivo: false,
+        ligacao_pai: { nivel: 'provado', docs: ['d'], porque: 'Registro de 1835.' } },
+      { id: 'a', nome: 'Rui de Ensaio', nasc: { ano: 1835 }, vivo: false },
+      { id: 'b', nome: 'Rui de Ensaio', nasc: { ano: 1848 }, vivo: false },
+    ], documentos: [{ id: 'd', titulo: 'Termo', pessoas: ['a', 'f'] }] };
+    await page.click('#abrir');
+    await page.locator('#arquivos').setInputFiles({ name: 'teste.json', mimeType: 'application/json', buffer: json(homonimos) });
+    await page.click('#editar');
+    const grau = input('Nível do vínculo').first();
+    await input('Pai').selectOption('b');
+    assert.equal(await grau.inputValue(), '');
+    assert.equal(await input('Justificativa do vínculo com pai').inputValue(), '');
+    await onclick('Aplicar alterações');
+    assert.match(await page.innerText('#janela .erro'), /nível de evidência/);
+    assert.deepEqual(await page.evaluate(() => Oficina.state.dados.pessoas[0]), homonimos.pessoas[0]);
+    await input('Pai').selectOption('a');
+    assert.equal(await grau.inputValue(), 'provado');
+    await input('Pai').selectOption('b');
+    await grau.selectOption('pista');
+    page.once('dialog', d => d.accept());
+    await onclick('Aplicar alterações');
+    await page.locator('#janela').waitFor({ state: 'hidden' });
+    const filho = await page.evaluate(() => Oficina.state.dados.pessoas[0]);
+    assert.equal(filho.pai, 'b');
+    assert.deepEqual(filho.ligacao_pai, { nivel: 'pista' });
     assert.deepEqual(pedidos, []);
     console.log('Editor offline · primeira base, lugar, fatos, grafias, informante, diagrama e anexo privado conferidos');
   } finally { await browser.close(); }

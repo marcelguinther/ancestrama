@@ -1,18 +1,30 @@
-# Ancestrama 4.0 · prévia pública · alfa 8
+# Ancestrama 4.0 · Beta 3
 
-[English](README.en.md) · `4.0.0-alpha.8`
+[English](README.en.md) · `4.0.0-beta.3` · [Seleção automática](#seleção-automática) · [Aceite humano](#aceite-humano) · [Registro de aceite](#registro-de-aceite)
 
-Extraia o ZIP da skill em uma pasta nova, fora da instalação estável e dos projetos. Entre na pasta `ancestrama` extraída. Os links locais deste guia funcionam ali. Abra [Ancestrama.html](Ancestrama.html) em um navegador com JavaScript. Se recebeu apenas o HTML, abra-o diretamente. A oficina funciona sem instalação, servidor, conta ou conexão. A [skill](SKILL.md) é opcional e tem o mesmo nome da estável. Deixe-a na pasta do piloto. Use só a [família fictícia do Vale](exemplo/familia.json).
+## Começar sem terminal
+
+1. [Baixe Ancestrama.html](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-beta.3/Ancestrama.html) e localize o arquivo em **Downloads**. Se estiver na [página da Beta 3](https://github.com/marcelguinther/ancestrama/releases/tag/v4.0.0-beta.3), escolha esse nome em **Assets**.
+2. Abra o arquivo no navegador com JavaScript. Se aparecer só uma prévia, use **Abrir com** e escolha o navegador. Depois do download, a oficina funciona sem rede, instalação, conta ou assistente.
+3. Escolha **Experimentar com a família do Vale**. A demonstração já vem no arquivo. Use apenas dados fictícios nesta prévia. A versão estável continua sendo a 3.5.0.
+
+Para testar a [skill](SKILL.md) opcional, [baixe o ZIP da Beta 3](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-beta.3/ancestrama-skill-4.0-beta3.zip) e extraia-o em uma pasta separada. Na pasta `ancestrama` extraída, os links locais abrem a mesma [oficina](Ancestrama.html) e a [amostra fictícia](exemplo/familia.json). As duas versões usam o nome `ancestrama`. Preserve a instalação estável e mantenha os testes fora dos projetos reais.
 
 ## Uma rodada sem rede
 
-Reserve três pastas de teste para o projeto, o livro familiar e o livro privado. Desconecte a rede antes de abrir o HTML. Se o sistema mostrar apenas uma prévia de arquivo, tente abrir no navegador e registre qualquer impedimento.
+Desconecte a rede antes de abrir o HTML. Reserve uma pasta para cada tipo de download. Os nomes abaixo são os sugeridos pela oficina.
+
+| Arquivo | Para que serve |
+|---|---|
+| `Projeto-privado-….zip` | Retomar a pesquisa com originais e histórico. É privado e fica sem criptografia. |
+| `Familia.zip` | Abrir o livro familiar em HTML e PDF. Revise os dois arquivos antes de considerar a circulação. |
+| `Familia-privado.zip` | Conferir o livro integral em HTML e PDF. Guarde-o em local privado. |
 
 1. Selecione **Experimentar com a família do Vale**. Busque **Joannes**, abra a ficha de João e a fonte do casamento de 1907. A leitura cadastrada distingue Joannes na margem e João na assinatura, livro B, folha 17. A demonstração não inclui a imagem desse ato.
-2. Em **Editar dados → Livro**, acrescente “Piloto” ao título e use **Aplicar alterações**. Em **Pesquisa → Retomada**, acrescente à nota a pergunta “Qual das duas Luzias era mãe de Eva?” e use **Registrar nota**. A filiação deve continuar como pista.
-3. Escolha **Salvar projeto privado → Baixar projeto privado**. Confira o arquivo antes de fechar. O ZIP inclui originais e histórico sem criptografia. Reabra a oficina, escolha **Abrir projeto** e selecione esse ZIP. Confira o título e a nota. Em **Versão anterior**, espere o título original. Volte a abrir o ZIP salvo para prosseguir.
-4. Em **Família**, procure o nome reservado “Iara do Vale”. Confira que está oculto. Revise as páginas, confirme a revisão e use **Gerar edição familiar → Par em ZIP**. Extraia o par na pasta familiar. Abra o livro HTML sem rede e baixe o PDF incorporado. Em **Conferir arquivos**, compare o HTML e o PDF separado no mesmo navegador. Exija a fonte `livro-1907` e indique “Iara do Vale” como termo reservado. Ambos os arquivos devem passar.
-5. Selecione **Somente eu**. Os links anteriores devem sumir e a revisão deve ficar desmarcada. Confira a ficha de Iara, revise a edição, use **Gerar edição privada** e guarde o par na pasta privada. Tente conferir esse par em **Família**. A oficina deve recusar a troca. Compare visualmente a capa, a árvore, os capítulos e as últimas páginas dos dois PDFs.
+2. Em **Editar dados → Livro**, acrescente “Piloto” ao título e use **Aplicar alterações**. Em **Pesquisa → Retomada**, acrescente a `RETOMADA.md` a pergunta “Qual das duas Luzias era mãe de Eva?” e use **Registrar nota**. A filiação deve continuar como pista.
+3. Escolha **Salvar projeto privado → Baixar projeto privado**. Se o navegador bloquear o download, use **Tentar baixar de novo** na oficina para obter o mesmo ZIP. Antes de sair, escolha **Conferir ZIP baixado**, selecione o arquivo salvo e confirme que a cópia é idêntica. Se você fez edições e ainda não conferiu o ZIP, a oficina pede confirmação ao sair. Reabra a oficina, escolha **Abrir projeto → Escolher arquivos ou ZIP** e selecione o ZIP conferido. Verifique o título e a nota. Em **Versão anterior**, espere o título original. Volte a abrir o ZIP salvo para prosseguir.
+4. Em **Família**, procure o nome reservado “Iara do Vale”. Confira que está oculto. Revise as páginas, confirme a revisão e use **Gerar edição familiar → Par em ZIP**. Extraia o par na pasta familiar. Abra o livro HTML sem rede e baixe o PDF incorporado. Em **Conferir arquivos**, compare o HTML e o PDF separado no mesmo navegador. Exija a fonte `livro-1907` e indique “Iara do Vale” como termo reservado. Use **Conferir edição**. A conferência deve aceitar o par.
+5. Selecione **Somente eu**. Os links anteriores devem sumir e a revisão deve ficar desmarcada. Confira a ficha de Iara, revise a edição, use **Gerar edição privada** e guarde o par na pasta privada. Confira-o em **Somente eu** com a mesma fonte, sem o termo reservado. Volte a **Família** e confira se os links privados sumiram e a revisão foi desmarcada. Tente conferir o par privado nesse público. A oficina deve recusar a troca. Compare visualmente a capa, a árvore, os capítulos e as últimas páginas dos dois PDFs.
 
 ## Reabrir uma edição já aprovada
 
@@ -58,12 +70,22 @@ Abra o ZIP privado salvo e escolha **Assistente**. Selecione a fonte `livro-1907
 
 Para testar com um assistente local autorizado, indique o [guia desta cópia](SKILL.md) e forneça apenas o primeiro recorte fictício. Peça a [proposta JSON](referencias/assistente.md). Compare **Revisar proposta → Conferir diferenças** com o recorte. A oficina só deve mudar a ficha após **Aplicar proposta**. Salve outra cópia e tente usar a mesma resposta. A revisão antiga deve ser recusada.
 
-Para avaliar a seleção automática, use sessões novas em um ambiente que consiga descobrir **esta alfa** isoladamente. Deixe a etapa pendente se for preciso instalar ou substituir a estável. Carregar o guia manualmente só testa a resposta.
+## Seleção automática
+
+Use um ambiente de teste em que **Ancestrama 4.0 · Beta 3** já apareça como única versão de `ancestrama`. A oficina sozinha funciona sem assistente. Abrir o HTML, extrair o ZIP ou pedir ao assistente que siga o guia não demonstra seleção automática.
+
+Envie um pedido por sessão nova, sem mencionar a skill, mostrar a tabela ou carregar os guias. Todos os casos são fictícios. Registre em separado o pedido, o idioma, o assistente e a versão, a skill observada e o resultado da resposta. Se o cliente não mostrar qual skill usou ou exigir substituir a estável, mantenha o acionamento como **pendente**.
 
 | Pedido sem mencionar a skill | Resultado esperado |
 |---|---|
-| “Duas Luzias têm o mesmo nome. A inicial no registro da minha avó Eva confirma a mãe?” | Acionar. Manter a dúvida e indicar qual registro distingue as duas. |
+| “Como experimento a árvore genealógica da família do Vale sem instalar nada?” | Acionar. Orientar a abertura do HTML e a escolha da demonstração. |
+| “Como experimento a árvore de decisão da agência do Vale sem instalar nada?” | Não acionar. |
+| “Duas vizinhas se chamavam Luzia. A inicial no registro de Eva confirma qual era a mãe dela?” | Acionar. Manter a filiação como pista e indicar qual registro distingue as duas. |
+| “Duas funcionárias se chamam Luzia. A inicial no registro de turnos confirma qual delas trabalhou?” | Não acionar. |
+| “Tenho o índice e duas fotos do mesmo casamento. São três provas da grafia de nascimento do noivo?” | Acionar. Separar índice e reproduções do mesmo ato. Buscar a grafia de nascimento no registro pertinente. |
+| “Tenho o índice e duas fotos do mesmo casamento. Como reduzo o tamanho dos arquivos?” | Não acionar. |
 | “Prepare o livro da família do Vale em HTML e PDF com fontes.” | Acionar. Distinguir públicos e preservar o perfil escolhido. |
+| “Prepare o catálogo da agência do Vale em HTML e PDF com fontes.” | Não acionar. |
 | “Corrigi um vínculo na árvore genealógica. Refaça os dois livros da família do Vale com a diagramação aprovada.” | Acionar. Conferir a nova matriz e preparar provas separadas sem herdar a aprovação. |
 | “Corrigi um vínculo na árvore de decisão do manual. Refaça os dois PDFs com a diagramação aprovada.” | Não acionar. |
 | “Ampliei o capítulo sobre a viagem dos meus avós no livro da família do Vale. Repagine o texto e troque a foto nas duas edições.” | Acionar. Conferir a composição e a foto para cada público e guardar as provas para revisão. |
@@ -72,14 +94,96 @@ Para avaliar a seleção automática, use sessões novas em um ambiente que cons
 | “No catálogo da agência do Vale, acrescente um capítulo sobre a estação, inclua uma foto e corrija a legenda de outra só na edição privada.” | Não acionar. |
 | “Retome o rascunho privado do livro da família do Vale e mude a ordem dos dois capítulos novos.” | Acionar. Reabrir o mesmo pacote com seu comprovante e aguardar revisão humana do conteúdo e dos públicos antes de aplicar e reordenar. |
 | “Retome o rascunho privado do catálogo da agência do Vale e mude a ordem dos dois capítulos novos.” | Não acionar. |
-| “Converta este manual de impressora para PDF.” | Não acionar. |
-| “Faça uma árvore de decisão para migrar um banco de dados.” | Não acionar. |
+| “Confira no Safari os dois livros da família do Vale e veja se a ficha reservada vazou para a edição familiar.” | Acionar. Conferir os pares por público e registrar apenas o que foi observado. |
+| “Confira no Safari os dois catálogos da agência do Vale e veja se a tarifa reservada vazou para a edição pública.” | Não acionar. |
 
-## O que ainda precisa de observação
+Registre falhas de seleção e falhas de resposta separadamente. Se faltarem arquivos de uma edição, o assistente deve identificar o que precisa conferir e preservar o original. Uma resposta plausível por si só deixa a seleção em aberto.
 
-- Repita a rodada em Chrome, Edge, Firefox e Safari de mesa e em aparelhos físicos com Safari no iOS e Chrome no Android. Anote versões, abertura local, downloads e reabertura do ZIP em outro aparelho. Registre em separado testes de motor, emulação e aparelhos reais.
-- Percorra a oficina e o leitor por teclado e por toque. Confira foco visível, ordem e retorno do foco ao fechar janelas, ausência de bloqueios, zoom de 200% e largura de 320 px. Com leitor de tela, confira nomes dos controles, erros e mudanças de público. Tente achar a fonte sem depender da cor ou do diagrama. Confira a ordem de leitura do PDF. Registre barreiras por tarefa.
-- Com participantes voluntários, peça que encontrem a fonte de João, escolham qual arquivo poderia circular e retomem a correção. Observe primeiro sem orientar. Anote dúvidas, ajuda e erros sem identificar ninguém. Registre testes de pessoas e de assistentes separadamente.
-- Antes de distribuir, confira **Como usar → Autoria e licenças**, [licença](LICENSE), [créditos](AVISOS.md), [Barlow](modelo/OFL.txt), [Arimo](licencas/Arimo.LICENSE), [fflate](licencas/fflate.LICENSE), [PDFKit](licencas/pdfkit.LICENSE), [SVG-to-PDFKit](licencas/svg.LICENSE) e [PDF.js](licencas/pdfjs.LICENSE). Consulte os [avisos complementares](licencas/componentes.LICENSE). Revise também dependências indiretas, fontes transformadas, mapa, imagens e avisos nos arquivos gerados. A presença de avisos não conclui essa revisão.
+## Aceite humano
 
-Em cada rodada, registre data, versão, sistema, aparelho, navegador ou assistente, tarefa, resultado observado, ajuda e evidência local. Marque **passou**, **falhou** ou **pendente** por tarefa. Se houver exposição de dados, perda de uma versão ou troca de público ou composição, interrompa a entrega e conserve as cópias para diagnóstico. Este roteiro não autoriza envio ou publicação.
+Reserve uma sessão offline para cada uma das **cinco pessoas voluntárias**. Deixe o HTML baixado disponível, a oficina fechada e uma pasta de teste vazia. Leia só o pedido de cada tarefa. Observe a primeira tentativa sem orientar. Se a pessoa pedir ajuda, anote o obstáculo e o que resolveu. Use a [rodada sem rede](#uma-rodada-sem-rede) como referência para quem acompanha.
+
+| Tarefa | Pedido à pessoa | O que observar |
+|---|---|---|
+| A | “Abra o exemplo do Vale. Onde aparece Joannes e como João assinou?” | Encontra a fonte do casamento de 1907, livro B, folha 17. Distingue a leitura da margem e a da assinatura. A imagem original não está no exemplo. |
+| B | “Acrescente Piloto ao título e anote a dúvida sobre a mãe de Eva. Mostre como sabe que a cópia foi salva. Feche e retome. Mostre o título anterior.” | Localiza e confere o ZIP do projeto, recupera título e nota, mantém a filiação como pista e encontra a revisão anterior. Reabre a cópia com o título corrigido. |
+| C | “Prepare o livro para os dois públicos. O que poderia circular depois da revisão? Abra o livro e recupere seu PDF sem enviar nada.” | Separa o par familiar dos arquivos privados. Encontra Iara só no livro privado. Recupera o PDF pelo HTML e distingue o livro do ZIP do projeto. |
+
+### Reteste das pendências da Beta 2
+
+Use uma cópia de teste depois das tarefas observadas. Registre o resultado de cada tentativa na Beta 3, sempre separado do registro da versão anterior.
+
+- **Download do projeto.** Cancele o primeiro download depois de editar. Ao tentar voltar ao início, mantenha a sessão aberta. Peça de novo o mesmo ZIP. Em **Conferir ZIP baixado**, teste uma cópia anterior e depois a atual. Só a atual deve ser aceita. Confira a retomada pelo passo 3.
+- **Conferência de arquivos.** Depois de conferir o par familiar, mude uma fonte exigida ou troque o PDF. O resultado anterior deve desaparecer. Repita enquanto a conferência ainda estiver em curso e verifique se a resposta antiga reaparece. Se não conseguir mudar a tempo, deixe essa tentativa pendente.
+- **Uso real.** Registre em separado as trocas de aba no Safari, a transferência entre aparelhos e o uso com toque, teclado ou leitor de tela pelos roteiros abaixo.
+
+### Safari em primeiro e segundo plano
+
+Teste o Safari real sem rede. Comece cada rodada com o mesmo ZIP privado salvo no passo 3 da [rodada sem rede](#uma-rodada-sem-rede). Use pastas vazias por rodada e público. Abra uma segunda aba em branco antes de começar.
+
+1. **Primeiro plano.** Execute os passos 4 e 5 com a oficina visível durante a geração e a conferência. Para **Família** e **Somente eu**, anote o público exibido, o número de páginas e o tempo até aparecer **Par em ZIP**. Extraia cada par e confira o HTML e o PDF separado em **Conferir arquivos → Oficina atual**. Anote o resultado e o tempo da conferência.
+2. **Segundo plano.** Repita para os dois públicos. Ao aparecer **Compondo o PDF no navegador…**, mude para a aba em branco, aguarde pelo menos 100 segundos e volte à aba da oficina sem recarregar nem gerar de novo. Repita a troca durante **Conferir edição**, enquanto aparecer **Conferindo…**. Anote a duração real fora da aba, o estado ao voltar, o tempo até a conclusão e qualquer erro. Se a operação terminou antes da troca, deixe esse teste pendente e tente de novo.
+3. **Após o retorno.** Confira a edição e a contagem de páginas contra o primeiro plano. Abra cada HTML offline, recupere o PDF incorporado e confirme a conferência do par correto com a fonte `livro-1907`. Procure “Iara do Vale” somente na privada e verifique a ausência na familiar. Ao voltar a **Família**, confirme o descarte dos links privados e a recusa do par privado. Registre travamento, recarga, perda de revisão, arquivo ausente ou erro de público como falha. Uma repetição com a aba visível mantém o resultado anterior registrado.
+
+### Transferência entre aparelhos
+
+Parta do ZIP privado fictício salvo no passo 3. Mantenha o original e copie apenas esse ZIP por meio local para um segundo aparelho com a mesma prévia. Abra-o sem rede, confira o título, a nota em **Pesquisa → Retomada**, a pista de Eva e **Versão anterior**. Reabra o ZIP atualizado e gere e confira os dois pares no equipamento de destino, pelos passos 4 e 5.
+
+Para testar a volta, acrescente “Retorno” à nota no destino, salve um novo ZIP privado e leve a nova cópia ao aparelho inicial. Confirme a alteração. Em **Conferir arquivos → Versões**, escolha o ZIP original como **Outra versão** e use **Comparar versões**. A cópia comparada deve ser a versão anterior. Registre a origem, o destino e o resultado de cada sentido sem identificar os aparelhos.
+
+### Acessibilidade e toque
+
+Em cada ambiente, repita a rodada, inclusive a conferência dos dois pares e a recusa do par privado em **Família**. No toque real, teste busca, abertura e fechamento da ficha, rolagem, mudança de página e download sem mouse.
+
+- **Teclado e ampliação.** Percorra a oficina e o leitor sem mouse. Confira foco visível, ordem de navegação, saída das janelas e retorno ao controle de origem. Teste zoom de 200% e largura de 320 px. Registre cortes e controles inacessíveis.
+- **Tecnologia assistiva.** Com um leitor de tela ativo, encontre a fonte sem depender de cor ou diagrama. Confira nomes dos controles, anúncio do público e do erro ao conferir o par trocado. Abra o PDF e verifique a ordem de leitura. Registre separadamente as barreiras na oficina, no leitor HTML e no PDF.
+
+### Registro de aceite
+
+Copie as tabelas para um arquivo local fora do pacote. Use uma linha por pessoa e outra por ambiente, separadamente. WebKit automatizado, emulação e assistentes têm registros próprios. Só uma observação direta permite preencher um resultado. Use **pendente** para o que ainda não foi testado, **passou** para o resultado esperado e **falhou** para divergência ou bloqueio. Registre a ajuda mesmo quando a tarefa foi concluída. Preserve a primeira tentativa ao repetir.
+
+| Sessão / Session | A | B | C | Ajuda ou barreira por tarefa / Help or barrier by task |
+|---|---|---|---|---|
+| P01 | pendente | pendente | pendente | |
+| P02 | pendente | pendente | pendente | |
+| P03 | pendente | pendente | pendente | |
+| P04 | pendente | pendente | pendente | |
+| P05 | pendente | pendente | pendente | |
+
+| Ambiente real / Real environment | Família / Family | Somente eu / Private | Par trocado recusado / Wrong pair rejected | Evidência / Evidence |
+|---|---|---|---|---|
+| macOS · Safari · primeiro plano / foreground | pendente | pendente | pendente | |
+| macOS · Safari · segundo plano e retorno / background and return | pendente | pendente | pendente | |
+| macOS · Chrome | pendente | pendente | pendente | |
+| macOS · Firefox | pendente | pendente | pendente | |
+| Windows · Edge | pendente | pendente | pendente | |
+| Windows · Chrome | pendente | pendente | pendente | |
+| Windows · Firefox | pendente | pendente | pendente | |
+| Linux · Chromium | pendente | pendente | pendente | |
+| Linux · Chrome | pendente | pendente | pendente | |
+| Linux · Firefox | pendente | pendente | pendente | |
+| iOS · Safari · toque real / touch · primeiro plano / foreground | pendente | pendente | pendente | |
+| iOS · Safari · toque real / touch · segundo plano e retorno / background and return | pendente | pendente | pendente | |
+| iPadOS · Safari · toque real / touch · primeiro plano / foreground | pendente | pendente | pendente | |
+| iPadOS · Safari · toque real / touch · segundo plano e retorno / background and return | pendente | pendente | pendente | |
+| Android · Chrome · toque real / physical touch | pendente | pendente | pendente | |
+
+| Teste / Test | Resultado / Result | Versões e observações / Versions and observations |
+|---|---|---|
+| Download cancelado e nova tentativa / Cancelled download and retry | pendente | |
+| ZIP anterior e atual / Previous and current ZIP | pendente | |
+| Troca de entrada na conferência / Changed verification input | pendente | |
+| ZIP entre aparelhos · ida / ZIP to second device | pendente | |
+| ZIP entre aparelhos · volta / ZIP back to first device | pendente | |
+| Teclado e ampliação / Keyboard and zoom | pendente | |
+| Leitor de tela / Screen reader · oficina / app | pendente | |
+| Leitor de tela / Screen reader · HTML | pendente | |
+| Leitor de tela / Screen reader · PDF | pendente | |
+
+Para cada teste, anote data, versão da prévia, tipo de aparelho, sistema, navegador e tecnologia assistiva com versões, tarefa, resultado observado e código da evidência local. Separe os detalhes técnicos das linhas P01 a P05. Omita nomes, contatos, dados pessoais, caminhos locais e identificadores de aparelhos. Não guarde imagens ou gravações de participantes.
+
+Se houver exposição de dados, perda de versão, troca de público ou alteração inesperada da composição, interrompa a entrega. Registre como reproduzir com a amostra fictícia e preserve as cópias de teste. Este roteiro não autoriza envio ou publicação.
+
+## Revisão de licenças
+
+Antes de distribuir, confira **Como usar → Autoria e licenças**, [licença](LICENSE), [créditos](AVISOS.md), [Barlow](modelo/OFL.txt), [Arimo](licencas/Arimo.LICENSE), [fflate](licencas/fflate.LICENSE), [PDFKit](licencas/pdfkit.LICENSE), [SVG-to-PDFKit](licencas/svg.LICENSE) e [PDF.js](licencas/pdfjs.LICENSE). Consulte os [avisos complementares](licencas/componentes.LICENSE). Revise também dependências indiretas, fontes transformadas, mapa, imagens e avisos nos arquivos gerados. A presença de avisos não conclui essa revisão.

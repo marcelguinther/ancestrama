@@ -14,7 +14,9 @@ Abra **Começar uma pesquisa** para criar a primeira ficha protegida. Sem uma pe
 
 Em **Pesquisa → Retomada**, confira a base ativa, as notas e os índices de resumo, pessoas, fontes, grafias e campanhas. **Conferir última versão salva** usa a revisão aberta. Confira separadamente as mudanças da sessão. Consulte **Diário** para verificar o alcance de cada busca. Os índices orientam a navegação. Consulte **Campanhas** para determinar dependências e reaberturas.
 
-Use **Salvar projeto privado** para solicitar um ZIP novo. Guarde a revisão anterior. Verifique se o download terminou e reabra a cópia por **Abrir projeto** antes de considerá-la recuperável. Verifique anexos, notas manuais, índices e **Versão anterior**. O ZIP contém dados sensíveis sem criptografia. Compare por ID quaisquer versões divergentes e reconcilie antes de prosseguir.
+Use **Salvar projeto privado → Baixar projeto privado** para solicitar um ZIP novo. Guarde a revisão anterior. Se o navegador bloquear o download, use **Tentar baixar de novo** para obter o mesmo ZIP. Em **Conferir ZIP baixado**, selecione a cópia gravada e verifique se é idêntica. Se houver edições sem essa conferência, a oficina pede confirmação ao sair. Mantenha a sessão aberta até conferir o arquivo.
+
+Reabra a cópia por **Abrir projeto** antes de considerá-la recuperável. Verifique anexos, notas manuais, índices e **Versão anterior**. O ZIP contém dados sensíveis sem criptografia. Compare por ID quaisquer versões divergentes e reconcilie antes de prosseguir.
 
 O ZIP da oficina registra a identidade do projeto, a revisão e o inventário em `ancestrama.projeto.json`. Uma matriz editável gera nova versão na mesma pasta e mantém a anterior no projeto. O ZIP do livro contém só HTML e PDF. Para retomar a pesquisa, conserve o projeto com o diário.
 

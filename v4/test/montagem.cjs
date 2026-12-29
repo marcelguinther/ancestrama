@@ -77,8 +77,17 @@ async function exercitar({ sentinela, tipos, marcas }) {
     const imagens = [];
     const livro = await Extrair.paginas(p.pdf, imagens, true);
     const folhas = await Extrair.paginas(p.poster, null, true);
+    const estruturas = [];
+    for (const bytes of [p.pdf, p.poster]) {
+      const tarefa = await Extrair.abrir(bytes);
+      try {
+        const doc = await tarefa.promise;
+        const pag = await doc.getPage(bytes === p.pdf ? 2 : 1);
+        estruturas.push(await pag.getStructTree());
+      } finally { await tarefa.destroy(); }
+    }
     return {
-      d: p.d, html: Acervo.compor(p), pdf: Livro.base64(p.pdf), poster: Livro.base64(p.poster),
+      estruturas, d: p.d, html: Acervo.compor(p), pdf: Livro.base64(p.pdf), poster: Livro.base64(p.poster),
       livro: [...livro], folhas: [...folhas], extras: JSON.stringify([livro.extras, folhas.extras]),
       imagens: [...imagens], pagina: p.pagina, mudou: p.mudou, prova: p.prova, atualizada: p.atualizada,
     };
@@ -174,6 +183,14 @@ test('montagem das duas edições no Chrome sem rede', { timeout: 120000 }, asyn
         assert.equal(par.poster === original.poster, !mudou);
         const esperado = structuredClone(original.d);
         if (mudou) {
+          for (const estrutura of par.estruturas) {
+            const texto = JSON.stringify(estrutura);
+            assert.match(texto, /Árvore radial/);
+            assert.match(texto, /Pai de Ana Luar, Célio Prado/);
+            assert.doesNotMatch(texto, /Caio Antigo/);
+            assert.equal(texto.includes('Lia Sigilosa'), privada);
+            assert.equal(texto.includes('Pessoa reservada'), !privada);
+          }
           esperado.pessoas[1].nome = 'Célio Prado';
           assert.match(normal(par.folhas[0]), /CélioPrado/);
           assert.doesNotMatch(normal(par.folhas[0]), /CaioAntigo/);

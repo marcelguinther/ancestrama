@@ -807,6 +807,221 @@ globalThis.Enxerto = (() => {
       return valor === obj.valor ? obj : {valor, dados: obj.dados};
     });
   }
-  return Object.freeze({editar, substituir, abrir, gravar, reorganizar});
+  function textoEstrutura(s) {
+    let hex = 'feff';
+    for (let i = 0; i < s.length; i++) hex += s.charCodeAt(i).toString(16).padStart(4, '0');
+    return '<' + hex + '>';
+  }
+
+  function lerEstrutura(base, documento, raiz) {
+    const vistos = new Set();
+    const indice = pg => {
+      if (pg === undefined) return undefined;
+      const pagina = base.porId.get(pg?.id);
+      exigir(mesmaRef(pagina?.r, pg));
+      return pagina.indice;
+    };
+    function ler(r, pai, pgPai, nivel) {
+      exigir(nivel <= 100 && referencia(r) && !vistos.has(r.id));
+      vistos.add(r.id);
+      const no = dicionario(base.resolver(r));
+      const tipo = no.get('/S');
+      exigir(tipo?.startsWith('/') && mesmaRef(no.get('/P'), pai));
+      const pg = no.get('/Pg') ?? pgPai;
+      const k = no.get('/K');
+      const dados = base.resolver(k);
+      const filhos = (Array.isArray(dados) ? dados : k === undefined ? [] : [k]).map(f => {
+        const item = base.resolver(f);
+        if (item instanceof Map && item.has('/S')) return ler(f, r, pg, nivel + 1);
+        const tipo = item instanceof Map ? item.get('/Type') : null;
+        exigir(natural.test(typeof item === 'string' ? item : '') || ['/MCR', '/OBJR'].includes(tipo));
+        const n = indice(tipo ? item.get('/Pg') ?? pg : pg);
+        exigir(n !== undefined && base.paginas[n].pg.has('/StructParents'));
+        return {r: f, inicio: n, fim: n};
+      });
+      let inicio = indice(no.get('/Pg')) ?? Infinity, fim = -Infinity, anterior = -Infinity;
+      if (inicio !== Infinity) fim = inicio;
+      for (const filho of filhos) {
+        if (filho.inicio === Infinity) continue;
+        exigir(anterior <= filho.inicio);
+        anterior = filho.fim;
+        inicio = Math.min(inicio, filho.inicio);
+        fim = Math.max(fim, filho.fim);
+      }
+      return {r, no, tipo, filhos, inicio, fim};
+    }
+    return ler(documento, raiz, undefined, 0);
+  }
+
+  function fluxoSemMcid(base, pagina, verificar) {
+    const conteudo = pagina.pg.get('/Contents');
+    const resolvido = base.resolver(conteudo);
+    const fluxos = Array.isArray(resolvido) ? resolvido : conteudo === undefined ? [] : [conteudo];
+    const recursos = base.resolver(pagina.atributos.get('/Resources'));
+    const props = base.resolver(recursos?.get('/Properties'));
+    if (props) for (const item of dicionario(props).values()) exigir(!base.resolver(item)?.has('/MCID'));
+    for (const r of fluxos) verificar(r);
+    return fluxos;
+  }
+
+  function estruturar(bytes, descricoes) {
+    if (!(descricoes instanceof Map)) return bytes;
+    try {
+      const base = abrir(bytes);
+      const folhas = base.paginas.filter(({pg}) => !pg.has('/StructParents'));
+      if (!folhas.length) return bytes;
+      const alterados = new Map(), catalogo = new Map(base.catalogo), pais = new Map();
+      let proximo = base.total, arvore, documento;
+      const reservar = () => ref(proximo++);
+      const guardar = (r, valor, dados) => { alterados.set(r.id, {valor, dados}); return r; };
+      const no = (r, tipo, pai, campos = []) => guardar(r, new Map([
+        ['/Type', '/StructElem'], ['/S', tipo], ['/P', pai], ...campos
+      ]));
+      let raiz = catalogo.get('/StructTreeRoot');
+      if (raiz !== undefined) {
+        exigir(referencia(raiz));
+        arvore = new Map(dicionario(base.resolver(raiz)));
+        const k = arvore.get('/K'), filhos = base.resolver(k);
+        const doc = Array.isArray(filhos) ? filhos.length === 1 && filhos[0] : k;
+        documento = lerEstrutura(base, doc, raiz);
+        exigir(documento.tipo === '/Document' && !documento.no.has('/Pg'));
+        for (const [chave, valor] of paresArvore(base, arvore.get('/ParentTree'), '/Nums')) {
+          const n = base.resolver(chave);
+          exigir(natural.test(n) && Number.isSafeInteger(+n) && !pais.has(+n));
+          pais.set(+n, valor);
+        }
+      } else {
+        exigir(folhas.length === base.paginas.length);
+        raiz = reservar();
+        const r = no(reservar(), '/Document', raiz);
+        documento = {r, no: alterados.get(r.id).valor, filhos: []};
+        arvore = new Map([['/Type', '/StructTreeRoot'], ['/K', [r]]]);
+        catalogo.set('/StructTreeRoot', raiz);
+      }
+      let chave = Number(base.resolver(arvore.get('/ParentTreeNextKey')) ?? 0);
+      exigir(Number.isSafeInteger(chave) && chave >= 0);
+      for (const n of pais.keys()) chave = Math.max(chave, n + 1);
+      const registrar = valor => {
+        exigir(Number.isSafeInteger(chave + 1));
+        pais.set(chave, valor);
+        return String(chave++);
+      };
+      const anotacoes = new Set(), compartilhadas = new Set(), modificado = new Set();
+      for (const {pg} of base.paginas) {
+        for (const a of lista(base.resolver(pg.get('/Annots')) ?? [])) if (referencia(a)) {
+          if (anotacoes.has(a.id)) compartilhadas.add(a.id);
+          anotacoes.add(a.id);
+        }
+        if (pg.has('/StructParents')) exigir(pais.has(Number(base.resolver(pg.get('/StructParents')))));
+      }
+      let nomes;
+      function rotuloLink(link) {
+        const acao = base.resolver(link.get('/A'));
+        if (acao?.get('/S') === '/URI') {
+          const uri = nome(base.resolver(acao.get('/URI')));
+          try { return 'Abrir link em ' + new URL(uri).hostname; } catch { return 'Abrir link externo'; }
+        }
+        let valor = base.resolver(link.get('/Dest') ?? acao?.get('/D'));
+        if (typeof valor === 'string') {
+          nomes ??= destinos(base);
+          valor = base.resolver(nomes.get(nome(valor)));
+        }
+        if (valor instanceof Map) valor = base.resolver(valor.get('/D'));
+        const alvo = Array.isArray(valor) && base.porId.get(valor[0]?.id);
+        return alvo ? 'Ir à página ' + (alvo.indice + 1) : 'Ir para o destino no documento';
+      }
+      const permiteSecao = new Set(['/Part', '/Art', '/Sect', '/Div', '/NonStruct']);
+      function inserir(grupo, novo, indice) {
+        const dentro = grupo.filhos.find(f => f.inicio < indice && indice < f.fim);
+        if (dentro) {
+          exigir(permiteSecao.has(dentro.tipo) && !dentro.no.has('/Pg'));
+          return inserir(dentro, novo, indice);
+        }
+        const depois = grupo.filhos.findIndex(f => f.inicio !== Infinity && f.inicio > indice);
+        grupo.filhos.splice(depois < 0 ? grupo.filhos.length : depois, 0, {r: novo, inicio: indice, fim: indice});
+        modificado.add(grupo);
+        return grupo.r;
+      }
+      // O array Contents da página é um fluxo para as marcas (ISO 32000, 14.6).
+      const verificados = new Set(), limite = 4 * 1024 * 1024;
+      let temporario;
+      function verificar(r) {
+        exigir(referencia(r));
+        if (verificados.has(r.id)) return;
+        const {valor, dados} = base.objeto(r);
+        const f = base.resolver(valor.get('/Filter'));
+        const filtros = Array.isArray(f) ? f : f === undefined ? [] : [f];
+        const duplo = filtros.join(' ') === '/ASCII85Decode /FlateDecode';
+        exigir(dados && !valor.has('/StructParents') && !valor.has('/DecodeParms') &&
+          (filtros.length === 0 || filtros.join(' ') === '/FlateDecode' || duplo));
+        if (filtros.length && !temporario) temporario = new Uint8Array(limite);
+        const bruto = filtros.length ? fflate.unzlibSync(duplo ? Acabamento.ascii85(dados) : dados, {out: temporario}) : dados;
+        exigir(bruto.length < limite);
+        const operadores = texto(bruto, 0, bruto.length).replace(/#([\da-f]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
+        exigir(!operadores.includes('/MCID'));
+        verificados.add(r.id);
+      }
+      function emitir(s) {
+        const dados = Uint8Array.from(s, c => c.charCodeAt(0));
+        return guardar(reservar(), new Map([['/Length', String(dados.length)]]), dados);
+      }
+      const inicioP = emitir('/P << /MCID 0 >> BDC\n'), fim = emitir('\nEMC\n');
+      let inicioFigura;
+      for (const pagina of folhas) {
+        const n = pagina.indice + 1;
+        const {titulo, alternativa} = descricoes.get(n) ?? {};
+        exigir(typeof titulo === 'string' && titulo.trim() && titulo.length <= 16000);
+        exigir(alternativa === undefined || typeof alternativa === 'string' && alternativa.trim() && alternativa.length <= 16000);
+        const fluxos = fluxoSemMcid(base, pagina, verificar), pg = new Map(pagina.pg);
+        const r = pagina.r, secao = reservar(), corpo = reservar(), itens = [corpo];
+        const pai = inserir(documento, secao, pagina.indice);
+        const campos = [['/Pg', r], ['/K', '0']];
+        if (alternativa) {
+          campos.push(['/Alt', textoEstrutura(alternativa)]);
+          inicioFigura ??= emitir('/Figure << /MCID 0 >> BDC\n');
+        }
+        no(corpo, alternativa ? '/Figure' : '/P', secao, campos);
+        pg.set('/StructParents', registrar([corpo]));
+        pg.set('/Tabs', '/S');
+        pg.set('/Contents', [alternativa ? inicioFigura : inicioP, ...fluxos, fim]);
+        if (pg.has('/Annots')) pg.set('/Annots', lista(base.resolver(pg.get('/Annots'))).map(a => {
+          const link = new Map(dicionario(base.resolver(a)));
+          exigir(link.get('/Subtype') === '/Link' && !link.has('/StructParent') && !compartilhadas.has(a?.id));
+          const anotacao = referencia(a) ? a : reservar(), elemento = reservar();
+          const contents = base.resolver(link.get('/Contents'));
+          if (typeof contents !== 'string' || !/^[<(]/.test(contents) || !nome(contents).trim()) {
+            link.set('/Contents', textoEstrutura(rotuloLink(link)));
+          }
+          link.set('/P', r);
+          link.set('/StructParent', registrar(elemento));
+          guardar(anotacao, link);
+          no(elemento, '/Link', secao, [['/Pg', r], ['/K', [new Map([['/Type', '/OBJR'], ['/Obj', anotacao], ['/Pg', r]])]]]);
+          itens.push(elemento);
+          return anotacao;
+        }));
+        no(secao, '/Sect', pai, [['/Pg', r], ['/T', textoEstrutura(titulo)], ['/K', itens]]);
+        guardar(r, pg);
+      }
+      for (const grupo of modificado) {
+        const no = new Map(grupo.no);
+        no.set('/K', grupo.filhos.map(f => f.r));
+        guardar(grupo.r, no);
+      }
+      const nums = [...pais].sort(([a], [b]) => a - b).flatMap(([k, v]) => [String(k), v]);
+      arvore.set('/ParentTree', guardar(reservar(), new Map([['/Nums', nums]])));
+      arvore.set('/ParentTreeNextKey', String(chave));
+      guardar(raiz, arvore);
+      const marca = new Map(base.resolver(catalogo.get('/MarkInfo')));
+      marca.set('/Marked', 'true');
+      catalogo.set('/MarkInfo', marca);
+      if (!catalogo.has('/Lang')) catalogo.set('/Lang', '(pt-BR)');
+      guardar(base.trailer.get('/Root'), catalogo);
+      return gravar(base, base.versao < '1.7' ? '1.7' : base.versao, alterados, new Set());
+    } catch {
+      // Uma prova parcialmente estruturada pode alterar a ordem de leitura original.
+      return bytes;
+    }
+  }
+  return Object.freeze({editar, substituir, abrir, gravar, reorganizar, estruturar});
 })();
 if (typeof module === 'object' && module.exports) module.exports = globalThis.Enxerto;

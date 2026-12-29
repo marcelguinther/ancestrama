@@ -22,12 +22,14 @@ const arquivo = (tipo, bytes) => ({ name: 'teste.' + tipo, mimeType: mime[tipo],
 function pdfSintetico(tipo, marcador = '') {
   return new Promise((ok, erro) => {
     const info = marcador === 'autor' ? { Author: 'Lia Sigilosa' } : {};
-    const pdf = new PDF({ size: [1240, 1180], info }), blocos = [];
+    const pdf = new PDF({ size: [1240, 1180], info, tagged: marcador === 'alternativa' }), blocos = [];
     pdf.on('data', parte => blocos.push(parte));
     pdf.on('error', erro);
     pdf.on('end', () => ok(Buffer.concat(blocos)));
     if (marcador) {
       pdf.text('Edição da família');
+      if (marcador === 'alternativa') pdf.addStructure(pdf.struct('Figure', { alt: 'Lia Sigilosa' },
+        () => pdf.rect(70, 90, 50, 10).fill()));
       if (marcador === 'url') pdf.link(70, 90, 50, 10, 'https://acervo.invalid/Lia%20Sigilosa');
     } else {
       for (let n = 1; n <= 15; n++) {
@@ -69,7 +71,7 @@ async function demonstracao(p) {
 
 async function recusas(p, amostra) {
   const extras = {};
-  for (const marcador of ['autor', 'url']) extras[marcador] = (await pdfSintetico('familiar', marcador)).toString('base64');
+  for (const marcador of ['autor', 'url', 'alternativa']) extras[marcador] = (await pdfSintetico('familiar', marcador)).toString('base64');
   return p.evaluate(async ({ matriz, familiar, privada, posterPrivado, extras }) => {
     const base = new TextEncoder().encode(JSON.stringify(matriz));
     const bytes = x => Uint8Array.from(atob(x), c => c.charCodeAt(0));
@@ -89,6 +91,7 @@ async function recusas(p, amostra) {
     const outroPDF = (await Livro.gerar(vazado)).pdf;
     await recusar('nome apenas no texto do PDF familiar', leitor(d, outroPDF));
     await recusar('nome apenas no autor do PDF', leitor(d, bytes(extras.autor)));
+    await recusar('nome apenas no texto alternativo do PDF', leitor(d, bytes(extras.alternativa)));
     await recusar('nome apenas na URL do PDF', leitor(d, bytes(extras.url)));
     await recusar('pares trocados', v, f);
     await recusar('PDF separado de outro público', { ...f, pdf: v.pdf });

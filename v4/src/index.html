@@ -4,7 +4,7 @@
 <title>Ancestrama · Oficina do livro</title><style>@@CSS@@</style>
 <link rel="icon" type="image/png" href="data:image/png;base64,@@LOGO@@"></head>
 <body>
-<header><div class="marca"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M5 6v16c0 7 2 8 8 8h13M5 17h8c6 0 8-4 8-9"/><circle cx="5" cy="5" r="3"/><circle cx="21" cy="5" r="3"/><circle cx="26" cy="30" r="3"/></svg>Ancestrama <span>4.0 alfa 8</span></div>
+<header><div class="marca"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M5 6v16c0 7 2 8 8 8h13M5 17h8c6 0 8-4 8-9"/><circle cx="5" cy="5" r="3"/><circle cx="21" cy="5" r="3"/><circle cx="26" cy="30" r="3"/></svg>Ancestrama <span>4.0 Beta 3</span></div>
 <div class="acoes"><button id="ajuda">Como usar</button><button id="inicio" hidden>Início</button><button class="principal" id="salvar" hidden>Salvar projeto privado</button></div></header>
 <main id="boas">
  <div class="intro">
@@ -22,16 +22,21 @@
 <main id="mesa" hidden>
  <aside>
   <span class="chapeu" id="origem"></span>
-  <h2 id="nomeLivro"></h2>
+  <h1 id="nomeLivro"></h1>
   <p id="resumo"></p>
   <div class="botoes"><button class="contorno" id="editar">Editar dados</button><button class="contorno" id="pesquisar">Pesquisa</button><button class="contorno" id="conferir">Conferir arquivos</button><button class="contorno" id="assistente">Assistente</button><button class="contorno" id="anterior" hidden>Versão anterior</button></div>
-  <button class="link" id="ampliar">Ampliar prévia ↗</button><div id="mudancas"></div><div id="pendencias" role="status"></div>
+  <button class="link" id="ampliar">Ampliar prévia ↗</button><div id="mudancas" role="status" tabindex="-1"></div>
+  <div id="verificarCopia" class="botoes" hidden>
+   <button class="contorno" id="conferirZip">Conferir ZIP baixado</button>
+   <button class="contorno" id="repetirZip">Tentar baixar de novo</button>
+   <input type="file" id="copiaLocal" accept=".zip" hidden>
+  </div><div id="pendencias" role="status"></div>
   <fieldset><legend>Quem vai ler?</legend><label><input type="radio" name="publico" value="familia" checked> Família</label><label><input type="radio" name="publico" value="privado"> Somente eu</label></fieldset>
   <p id="escopo"></p>
   <div id="mensagens"></div>
   <label class="revisao"><input type="checkbox" id="revisao"> <span id="revisaoTexto"></span></label>
   <button class="principal" id="gerar" disabled>Gerar edição familiar</button>
-  <div id="resultado" hidden><h3 id="feito"></h3><div class="botoes"><a id="html">Livro HTML</a><a id="pdf">PDF</a><a id="par">Par em ZIP</a></div><p id="relatorio"></p></div>
+  <div id="resultado" hidden><h3 id="feito" tabindex="-1"></h3><div class="botoes"><a id="html">Livro HTML</a><a id="pdf">PDF</a><a id="par">Par em ZIP</a></div><p id="relatorio"></p></div>
   <button class="link" id="avulso" disabled>Baixar HTML sem PDF</button>
  </aside>
  <section id="visor"><button id="voltar" hidden>← Voltar à edição</button>

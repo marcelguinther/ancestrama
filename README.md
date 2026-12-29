@@ -13,7 +13,7 @@
   <a href="#como-começar">Como começar</a>
 </p>
 
-> **Prévia 4.0 para testes com dados fictícios.** [Baixe o HTML offline e veja o guia](v4/README.md). A versão estável continua na [branch principal](https://github.com/marcelguinther/ancestrama/tree/main). As instruções abaixo são da 3.5.0.
+> **Prévia 4.0 · Beta 3 para testes com dados fictícios.** [Baixe Ancestrama.html](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0-beta.3/Ancestrama.html) e abra o arquivo no navegador, sem instalação ou terminal. [Veja o guia e a skill opcional](v4/README.md). As instruções abaixo são da [versão estável 3.5.0](https://github.com/marcelguinther/ancestrama/tree/main).
 
 ## Da primeira pista ao livro da família
 

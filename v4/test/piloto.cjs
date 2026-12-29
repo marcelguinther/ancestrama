@@ -87,7 +87,7 @@ async function exercitar() {
 }
 
 test('piloto local · guias e adaptador da distribuição', async t => {
-  const caminho = path.resolve(__dirname, '../dist/ancestrama-skill-4.0-alfa8.zip');
+  const caminho = path.resolve(__dirname, '../dist/ancestrama-skill-4.0-beta3.zip');
   const zip = fs.readFileSync(caminho);
   // Nunca execute o conteúdo de um pacote fornecido por terceiros.
   assert.ok(zip.equals(empacotar()), 'A distribuição precisa ser recomposta a partir das fontes locais.');
@@ -105,8 +105,13 @@ test('piloto local · guias e adaptador da distribuição', async t => {
       ...['Arimo', 'fflate', 'pdfkit', 'pdfjs', 'svg', 'componentes'].map(n => 'licencas/' + n + '.LICENSE')];
     for (const nome of avisos) {
       const original = ler(nome).trim();
-      assert.ok(original && recursos.licencas.includes(nome === 'modelo/OFL.txt' ?
-        original.replaceAll('--', '—') : original), nome);
+      assert.ok(original && recursos.licencas.includes(original), nome);
+      if (['AVISOS.md', 'modelo/OFL.txt'].includes(nome)) {
+        assert.ok(recursos.modelo.includes(original.replaceAll('&', '&amp;').replaceAll('<', '&lt;')), nome);
+      }
+    }
+    for (const marca of ['HarfBuzz', 'SASLprep', 'Copyright International Color Consortium, 2015']) {
+      assert.ok(ler('licencas/componentes.LICENSE').includes(marca), marca);
     }
     for (const guia of ['README.md', 'README.en.md']) {
       const rotas = [...ler(guia).matchAll(/\]\(([^)#]+)\)/g)].map(m => m[1]);

@@ -2,10 +2,10 @@
 globalThis.Oficina=(()=>{
  const $=id=>document.getElementById(id),state={projeto:null,dados:null,edicao:null,alteracoes:new Map(),pendente:false};
  const content=$('conteudo'),dialog=$('janela'),enc=new TextEncoder();
- let seq=0,timer=0,busy=false;
+ let seq=0,timer=null,busy=false,origem=null;
  function avisar(msg){
-  clearTimeout(timer);$('noticia').textContent=msg;$('noticia').hidden=false;
-  timer=setTimeout(()=>$('noticia').hidden=true,7500);
+  timer?.();$('noticia').textContent=msg;$('noticia').hidden=false;
+  timer=Extrair.prazoVisivel(()=>$('noticia').hidden=true,7500);
  }
  function erro(e){
   const msg=e.message||String(e);
@@ -34,7 +34,16 @@ globalThis.Oficina=(()=>{
   if(!dialog.open)dialog.showModal();dialog.scrollTop=0;return content;
  }
  $('fechar').onclick=()=>dialog.close();
- dialog.addEventListener('close',()=>{if(!dialog.open)content.replaceChildren()});
+ // No Safari, clicar num botão nem sempre lhe dá o foco antes de showModal.
+ document.addEventListener('click',e=>{
+  if(!dialog.open)origem=e.target.closest('button');
+ },true);
+ dialog.addEventListener('close',()=>{
+  if(dialog.open)return;
+  content.replaceChildren();
+  if(!busy&&origem?.isConnected&&!origem.disabled)origem.focus({preventScroll:true});
+  origem=null;
+ });
  function bloquear(on){
   busy=on;
   for(const id of ['mesa','boas'])$(id).inert=on;
@@ -45,10 +54,21 @@ globalThis.Oficina=(()=>{
   dialog.close();bloquear(true);avisar(msg);
   try{await fn()}finally{bloquear(false)}
  }
+ // O navegador pode recusar a gravação depois do clique. Conserve o Blob
+ // exato até a conferência, a próxima alteração ou o encerramento da sessão.
+ let copia=null;
+ function esquecerCopia(){
+  copia=null;$('verificarCopia').hidden=true;$('copiaLocal').value='';
+ }
  function atualizarStatus(){
+  if(copia){
+   $('verificarCopia').hidden=false;
+   $('mudancas').textContent='Confira se o ZIP privado chegou aos seus arquivos antes de sair.';
+   return;
+  }
   $('mudancas').textContent=state.pendente?'Há mudanças nesta sessão. Salve uma cópia privada antes de sair.':'';
  }
- function marcar(){state.pendente=true;atualizarStatus()}
+ function marcar(){esquecerCopia();state.pendente=true;atualizarStatus()}
  function projetoAtivo(){
   return {...state.projeto,dados:state.dados,arquivos:new Map([...state.projeto.arquivos,...state.alteracoes])};
  }
@@ -56,7 +76,7 @@ globalThis.Oficina=(()=>{
   for(const [nome,bytes] of changes)state.alteracoes.set(nome,bytes);
   marcar();
  }
- function descartar(){return !state.pendente||confirm('Sair sem salvar as mudanças desta sessão?')}
+ function descartar(){return !state.pendente||confirm(copia?'O ZIP ainda não foi conferido. Sair mesmo assim?':'Sair sem salvar as mudanças desta sessão?')}
  function invalidar(){
   seq++;$('avulso').disabled=true;$('resultado').hidden=true;$('gerar').disabled=true;$('revisao').checked=false;
   for(const id of ['html','pdf','par']){
@@ -88,7 +108,7 @@ globalThis.Oficina=(()=>{
   }catch(e){$('pendencias').textContent=e.message}
  }
  function iniciar(projeto,nome,pendente=false){
-  dialog.close();state.projeto=projeto;state.alteracoes.clear();state.pendente=pendente;
+  dialog.close();esquecerCopia();state.projeto=projeto;state.alteracoes.clear();state.pendente=pendente;
   $('boas').hidden=true;$('mesa').hidden=$('inicio').hidden=$('salvar').hidden=false;
   $('editar').disabled=!!projeto.perfil;$('avulso').hidden=!!projeto.perfil;
   $('origem').textContent=nome+(projeto.perfil?' · PERFIL REVISADO':'')+' · ÁREA PRIVADA';
@@ -97,7 +117,7 @@ globalThis.Oficina=(()=>{
  }
  $('inicio').onclick=()=>{
   if(!descartar())return;
-  invalidar();state.pendente=false;state.projeto=state.dados=state.edicao=null;state.alteracoes.clear();
+  invalidar();esquecerCopia();state.pendente=false;state.projeto=state.dados=state.edicao=null;state.alteracoes.clear();
   $('boas').hidden=false;$('mesa').hidden=$('inicio').hidden=$('salvar').hidden=true;
   $('previa').removeAttribute('srcdoc');content.replaceChildren();
   for(const id of ['nomeLivro','resumo','mensagens','pendencias','origem'])$(id).textContent='';
@@ -150,10 +170,37 @@ globalThis.Oficina=(()=>{
   iniciar(await Projeto.anterior(state.projeto),'REVISÃO ANTERIOR');
  });
  function download(content,tipo,nome){
-  const url=URL.createObjectURL(new Blob([content],{type:tipo}));
+  const url=URL.createObjectURL(content instanceof Blob&&content.type===tipo?content:new Blob([content],{type:tipo}));
   const link=document.createElement('a');link.href=url;link.download=nome;link.click();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
  }
+ function baixarCopia(){
+  if(copia)download(copia.blob,'application/zip',copia.nome);
+ }
+ $('repetirZip').onclick=acao(baixarCopia);
+ $('conferirZip').onclick=()=>$('copiaLocal').click();
+ $('copiaLocal').onchange=acao(async ev=>{
+  const atual=copia,arquivo=ev.target.files[0];
+  ev.target.value='';
+  if(!atual||!arquivo||busy)return;
+  bloquear(true);
+  const status=$('mudancas');
+  try{
+   status.textContent='Comparando o arquivo com o ZIP desta sessão…';
+   let igual=arquivo.size===atual.blob.size;
+   const bloco=1024*1024;
+   for(let i=0;igual&&i<arquivo.size;i+=bloco){
+    const [a,b]=await Promise.all([arquivo,atual.blob].map(async f=>new Uint8Array(await f.slice(i,i+bloco).arrayBuffer())));
+    igual=a.length===b.length&&a.every((byte,j)=>byte===b[j]);
+   }
+   if(copia!==atual)return;
+   if(!igual){status.textContent='O arquivo não coincide com o ZIP desta sessão. Confira a seleção ou tente baixar de novo.';return}
+   esquecerCopia();state.pendente=false;
+   status.textContent='Cópia conferida. O ZIP selecionado é idêntico ao desta sessão.';
+  }catch{
+   if(copia===atual)status.textContent='Não foi possível ler o ZIP. Selecione o arquivo novamente.';
+  }finally{bloquear(false);status.focus()}
+ });
  $('salvar').onclick=()=>{
   const box=abrir('Salvar projeto privado');
   el(box,'p','O ZIP preserva dados, originais e histórico, inclusive informações que o livro familiar oculta. Guarde-o em local privado. O arquivo não é criptografado.');
@@ -169,9 +216,9 @@ globalThis.Oficina=(()=>{
    });
    const file=new File([zip],'Projeto.zip',{type:'application/zip'});
    const salvo=await Projeto.abrir([file],state.projeto.perfil?.sha256);
-   download(zip,'application/zip','Projeto-privado-'+salvo.indice.revisao.slice(0,8)+'.zip');
-   state.projeto=salvo;state.dados=salvo.dados;state.alteracoes.clear();state.pendente=false;
-   $('anterior').hidden=false;atualizarStatus();avisar(semIndices?'Download solicitado sem atualizar os índices. Confira o ZIP e preserve as notas manuais.':'Download solicitado. Confira o ZIP nos seus arquivos antes de fechar.');
+   copia={blob:file,nome:'Projeto-privado-'+salvo.indice.revisao.slice(0,8)+'.zip'};
+   state.projeto=salvo;state.dados=salvo.dados;state.alteracoes.clear();
+   $('anterior').hidden=false;atualizarStatus();baixarCopia();avisar(semIndices?'Download solicitado sem atualizar os índices. Confira o ZIP e preserve as notas manuais.':'Download solicitado. Confira o ZIP nos seus arquivos antes de fechar.');
   }),'principal');
  };
  for(const radio of document.querySelectorAll('[name=publico]'))radio.onchange=()=>mostrar(state.dados);
@@ -187,7 +234,12 @@ globalThis.Oficina=(()=>{
   if(erros.length)throw Error(erros.join(' '));
   download(html,'text/html;charset=utf-8','Arvore-'+state.edicao.edicao.toLowerCase()+'.html');
  });
- $('gerar').onclick=acao(()=>tarefa('Compondo o PDF no navegador…',async()=>{
+ $('gerar').onclick=acao(async()=>{
+  try{await tarefa('Compondo o PDF no navegador…',gerar)}
+  catch(e){$('gerar').focus({preventScroll:true});throw e}
+  if(!$('resultado').hidden)$('feito').focus({preventScroll:true});
+ });
+ async function gerar(){
   const anterior=seq,ed=state.edicao;
   if(!ed||!$('revisao').checked)throw Error('Confira o público e a prévia.');
   const {html,pdf,paginas,avisos}=await Livro.gerar(ed);
@@ -205,7 +257,7 @@ globalThis.Oficina=(()=>{
   $('relatorio').textContent=['Dados, texto dos capítulos e PDF incorporado conferidos. Revise a diagramação do PDF antes de usar.',...avisos].join('\n');
   $('resultado').hidden=false;$('previa').srcdoc=html;$('noticia').hidden=true;
   $('resultado').scrollIntoView({block:'nearest'});
- }));
+ }
  function ampliar(sim){
   $('visor').classList.toggle('grande',sim);$('voltar').hidden=!sim;
   document.querySelector('header').inert=sim;document.querySelector('aside').inert=sim;
@@ -217,7 +269,7 @@ globalThis.Oficina=(()=>{
   for(const [title,body] of [
    ['1. Explore o exemplo','Abra a família do Vale e busque Joannes na prévia. Na ficha de João, selecione a fonte do casamento de 1907.'],
    ['2. Monte sua árvore','Crie um projeto ou abra uma cópia. Em Editar dados, registre pessoas, documentos e capítulos. Uma referência indica onde conferir a informação. Ela não garante o parentesco.'],
-   ['3. Guarde seu trabalho','As mudanças ficam nesta sessão até você baixar o projeto privado. O ZIP inclui os arquivos selecionados e as versões anteriores. Guarde uma cópia separada.'],
+   ['3. Guarde seu trabalho','As mudanças ficam nesta sessão até você baixar o projeto privado. Use Conferir ZIP baixado para verificar a cópia privada. Se o navegador bloquear o download, escolha Tentar baixar de novo.'],
    ['4. Revise a edição','Confira o público e revise todas as páginas. O livro HTML funciona offline e leva o PDF. A edição privada e o ZIP do projeto devem ficar com você.'],
    ['5. Confira o que baixou','Em Conferir arquivos, selecione o HTML e o PDF no mesmo navegador e público. Para uma edição anterior, escolha a conferência parcial. A aba Versões mostra quem pode ser afetado por uma mudança.'],
    ['6. Peça uma revisão, se quiser','Em Assistente, confira os campos do registro antes de baixar o contexto privado. A oficina não envia o arquivo. Para continuar em outra sessão, salve o projeto antes de preparar o contexto.'],

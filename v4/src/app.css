@@ -13,7 +13,7 @@ header{justify-content:space-between;padding:13px clamp(18px,5vw,85px);border-bo
 h1,h2,h3,p{margin:0}h1,h2{font:normal 34px/1.1 Georgia,serif;letter-spacing:-1px}h3{font-size:17px}small{display:block;font-size:13px;line-height:1.55;color:var(--cinza)}
 #boas{min-height:calc(100svh - 78px);display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:6%;width:min(1110px,88%);padding:48px 0 62px;margin:auto}
 .chapeu{font:700 12px/1.45 system-ui;letter-spacing:2.1px;color:var(--verde);display:block}
-h1{font-size:clamp(47px,5.6vw,80px);line-height:1.04;margin:22px 0;letter-spacing:-.045em}
+.intro h1{font-size:clamp(47px,5.6vw,80px);line-height:1.04;margin:22px 0;letter-spacing:-.045em}
 em{color:var(--verde)}
 .intro>p{font-size:clamp(17px,1.55vw,20px);max-width:450px;color:#445d67;line-height:1.55}
 .convites{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin:34px 0 20px;max-width:420px}
@@ -36,7 +36,7 @@ em{color:var(--verde)}
 #mesa{display:grid;grid-template-columns:350px minmax(0,1fr);min-height:calc(100dvh - 76px)}
 aside{padding:27px 25px;background:white;border-right:1px solid var(--borda);overflow-wrap:anywhere}
 aside .chapeu{font-size:10px;letter-spacing:1.35px}
-aside h2{font-size:27px;margin:10px 0}
+aside h1,aside h2{font-size:27px;margin:10px 0}
 aside p,#mensagens,#pendencias{font-size:14px;color:var(--cinza);margin:9px 0;white-space:pre-line}
 #pendencias{color:#8d3122}#pendencias:empty{display:none}
 .botoes{margin:14px 0;flex-wrap:wrap;gap:7px}
@@ -63,7 +63,7 @@ dialog::backdrop{background:#071e2bb3}
 #conteudo textarea{resize:vertical;min-height:92px}
 #conteudo .linha{display:flex;flex-wrap:wrap;gap:8px}#conteudo .linha>*{flex:1 1 120px}
 #conteudo button.selecionado{background:var(--claro);color:var(--verde)}
-#conteudo summary{cursor:pointer}#conteudo pre{font-size:13px;white-space:pre-wrap}
+#conteudo summary{cursor:pointer;min-height:28px}#conteudo pre{font-size:13px;white-space:pre-wrap}
 #conteudo .erro{color:#902f1f;white-space:pre-line;font-size:14px}
 #noticia{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;max-height:32vh;overflow:auto;background:#102f44;color:white;box-shadow:0 6px 18px #092c4640;padding:13px 22px;border-radius:10px;z-index:25;font-size:15px;white-space:pre-line}
 @media(max-width:850px){
@@ -76,7 +76,7 @@ dialog::backdrop{background:#071e2bb3}
  header{flex-wrap:wrap;min-height:65px;padding:12px 15px;gap:6px}.marca{font-size:19px;gap:6px}.marca span{font-size:10px}.marca svg{height:26px}
  .acoes{gap:0}.acoes button{padding:9px;font-size:13px}
  #boas{display:flex;flex-direction:column;align-items:start;width:87%;gap:32px;padding:36px 0 65px}
- .intro{width:100%}h1{font-size:clamp(41px,10.5vw,59px);margin:13px 0 17px}
+ .intro{width:100%}.intro h1{font-size:clamp(41px,10.5vw,59px);margin:13px 0 17px}
  .intro>p{font-size:17px}.convites{gap:8px;margin:25px 0 14px}
  .convites .principal{font-size:15px;padding:14px;text-align:left}.convites .contorno{font-size:13px}
  .mostruario{align-self:center;width:90%}.encadernado{width:244px;min-width:0}

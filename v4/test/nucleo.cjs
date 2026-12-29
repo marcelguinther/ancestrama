@@ -216,6 +216,73 @@ test('recusa nome reservado e grafias em texto livre com pontuação, caixa e ac
   }
 });
 
+test('protege nomes reservados com espaços invisíveis e variantes em texto e links', async t => {
+  const reservada = {
+    id: 'r', nome: 'Márcia do Morro', vivo: true,
+    formas: ['Amada do Morro'], variantes_busca: ['Marcy do Morro'],
+  };
+  for (const [caso, nome] of [
+    ['dentro de uma palavra', 'Márc\u200bia do Morro'],
+    ['entre palavras', 'Márcia\u200bdo Morro'],
+    ['em posições mistas', 'Már\u200bcia\u200bdo Morro'],
+    ['forma do índice', 'Amada do Morro'],
+    ['variante de busca', 'Marcy do Morro'],
+  ]) {
+    for (const link of [false, true]) await t.test(caso + (link ? ' no endereço' : ' no texto'), () => {
+      const doc = { id: 'd', titulo: 'Registro de ensaio', revisado_circulacao: true };
+      if (link) doc.link = 'https://acervo.invalid/?q=' + encodeURIComponent(nome);
+      else doc.transcricao = 'Quem declarou foi ' + nome + '.';
+      const base = { raiz: 'r', pessoas: [reservada], documentos: [doc] };
+      const antes = structuredClone(base);
+      assert.throws(() => preparar(base), /nome reservado/i);
+      const privada = preparar(base, true).dados;
+      assert.deepEqual(privada.pessoas, antes.pessoas);
+      assert.deepEqual(privada.documentos, antes.documentos);
+      assert.deepEqual(base, antes);
+    });
+  }
+});
+
+test('mídia familiar não leva caminhos nem metadados quando src vem em uma lista', async t => {
+  require('../src/metadados.js');
+  require('../src/livro.js');
+  const { crc32 } = require('node:zlib');
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGPQz2/4DwAEDQIe2gOy/gAAAABJRU5ErkJggg==', 'base64');
+  const bloco = Buffer.from('tEXtAuthor\0AUTORIA_RESERVADA');
+  const tamanho = Buffer.alloc(4), crc = Buffer.alloc(4);
+  tamanho.writeUInt32BE(bloco.length - 4);
+  crc.writeUInt32BE(crc32(bloco));
+  const uri = b => 'data:image/png;base64,' + b.toString('base64');
+  const original = uri(Buffer.concat([png.subarray(0, -12), tamanho, bloco, crc, png.subarray(-12)]));
+  const baseComFoto = src => ({
+    raiz: 'p', pessoas: [{ id: 'p', nome: 'Sol da Serra', vivo: false, foto: { src, revisado_circulacao: true } }],
+  });
+  const base = baseComFoto(original);
+  for (const privada of [false, true]) {
+    const { dados } = preparar(base, privada);
+    Livro.midia(dados, {});
+    assert.equal(dados.pessoas[0].foto.src, privada ? original : uri(png));
+  }
+  for (const [caso, src] of [['caminho local', '/tmp/FICHA_RESERVADA.png'], ['PNG com autoria', original]]) {
+    await t.test(caso, () => {
+      const matriz = baseComFoto([src]);
+      const antes = structuredClone(matriz);
+      let dados;
+      try {
+        dados = preparar(matriz).dados;
+        Livro.midia(dados, {});
+      } catch (erro) {
+        assert.match(erro.message, /imagem|mídia|src|foto/i);
+        assert.ok(!erro.message.includes(src));
+        dados = null;
+      }
+      if (dados) assert.ok(!JSON.stringify(dados).includes(src), 'A mídia sem tratamento entrou na circulação.');
+      assert.deepEqual(preparar(matriz, true).dados.pessoas, antes.pessoas);
+      assert.deepEqual(matriz, antes);
+    });
+  }
+});
+
 test('reserva hipóteses de idade ou morte e protege IDs alternativos já existentes', () => {
   const base = {
     raiz: 's',
@@ -310,4 +377,16 @@ test('dados inválidos retornam diagnósticos e ciclos são recusados', () => {
   pessoa(base, 'joao').pai = 'iara';
   assert.match(conferir(base).erros.join('\n'), /Ciclo de parentesco em iara/);
   assert.throws(() => preparar(base), /Ciclo de parentesco/);
+});
+
+test('quebras invisíveis no nome da matriz têm interpretação independente', () => {
+  const base = { raiz:'r', pessoas:[{id:'r', nome:'Ia\u200bra\u200bdo Vale', vivo:true}],
+    documentos:[{id:'d', titulo:'Iara do Vale'}] };
+  for (const texto of ['Iara do Vale','I\u200bara d\u200bo Vale','Iara\u200bdo Vale']) {
+    base.documentos[0].titulo = texto;
+    assert.throws(() => preparar(base), /nome reservado/i);
+    assert.equal(preparar(base,true).dados.documentos[0].titulo, texto);
+  }
+  base.documentos[0].titulo = 'Iara do Valente';
+  assert.doesNotThrow(() => preparar(base));
 });

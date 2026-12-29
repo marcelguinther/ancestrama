@@ -32,11 +32,11 @@ function adaptador() {
 function empacotar() {
   const files = {};
   const incluir = (destino, bytes) => { files['ancestrama/' + destino] = Buffer.from(bytes) };
-  for (const nome of ['LICENSE', 'AVISOS.md', 'agents/openai.yaml', 'assets/monograma.png', 'modelo/OFL.txt',
+  for (const nome of ['LICENSE', 'AVISOS.md', 'assets/monograma.png', 'modelo/OFL.txt',
     'modelo/terra.svg', 'exemplo/familia.json', 'referencias/fontes-brasil.md']) incluir(nome, ler('../' + nome));
-  incluir('DESIGN.md', ler('../DESIGN.md').toString().replace(' · 3.5', ' · 4.0 alfa'));
+  incluir('DESIGN.md', ler('../DESIGN.md').toString().replace(' · 3.5', ' · 4.0 Beta 3'));
   for (const nome of ['Arimo', 'fflate', 'svg', 'pdfkit', 'pdfjs','componentes']) incluir('licencas/' + nome + '.LICENSE', vendor(nome + '.LICENSE'));
-  for (const nome of ['SKILL.md', 'README.md', 'README.en.md']) incluir(nome, ler('skill/' + nome));
+  for (const nome of ['agents/openai.yaml', 'SKILL.md', 'README.md', 'README.en.md']) incluir(nome, ler('skill/' + nome));
   for (const guia of ['11-operacao', '12-investigacao', '13-reconciliacao', '14-projeto', '15-entrega', 'busca', 'dados', 'assistente']) {
     const nome = 'referencias/' + guia + '.md';
     incluir(nome, ler('skill/' + nome));
@@ -62,7 +62,7 @@ function empacotar() {
 module.exports = { adaptador, empacotar };
 if (require.main === module) {
   const zip = empacotar();
-  const destino = 'dist/ancestrama-skill-4.0-alfa8.zip';
+  const destino = 'dist/ancestrama-skill-4.0-beta3.zip';
   fs.writeFileSync(path.join(__dirname, destino), zip);
   console.log(destino + ' · ' + zip.length + ' bytes');
 }

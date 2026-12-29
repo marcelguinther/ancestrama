@@ -5,15 +5,40 @@ on:
   pull_request:
     paths:
       - 'v4/**'
+      - 'assets/**'
+      - 'exemplo/**'
+      - 'ferramentas/**'
+      - 'modelo/**'
+      - 'referencias/**'
+      - 'testes/**'
+      - '.gitattributes'
       - '.github/workflows/previa-v4.yml'
+      - 'AVISOS.md'
+      - 'DESIGN.md'
+      - 'LICENSE'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PLAYWRIGHT_VERSION: '1.66.1'
+
 jobs:
   previa:
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
+    name: Pacote, referência e Chromium (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    outputs:
+      projeto_linux: ${{ steps.projeto.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,13 +52,143 @@ jobs:
           python-version: '3.14'
       - name: Construir a oficina e a skill
         run: |
+          pacote=v4/dist/ancestrama-skill-4.0-beta3.zip
           node v4/build.cjs
           node v4/skill.cjs
-          sha256sum v4/dist/Ancestrama.html v4/dist/ancestrama-skill-4.0-alfa8.zip
+          unzip -tq "$pacote"
+          unzip -p "$pacote" ancestrama/Ancestrama.html | cmp v4/dist/Ancestrama.html -
+          sha256sum v4/dist/Ancestrama.html "$pacote"
+      - name: Gerar os dois públicos e salvar o projeto fictício no Chromium
+        run: |
+          bancada="$RUNNER_TEMP/bancada"
+          npm install --prefix "$bancada" --no-save --ignore-scripts --no-audit --no-fund "playwright-core@$PLAYWRIGHT_VERSION"
+          export NODE_PATH="$bancada/node_modules"
+          node "$NODE_PATH/playwright-core/cli.js" install --with-deps --only-shell chromium
+          node v4/test/oficina.cjs "$RUNNER_TEMP/Prova de edição" chromium
+      - name: Transferir somente o projeto fictício do Linux
+        id: projeto
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: projeto-ficticio-linux
+          path: ${{ runner.temp }}/Prova de edição/Projeto.zip
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+          overwrite: true
       - name: Conferir o núcleo, a privacidade e os exemplos do pacote
         run: |
-          node --test v4/test/{atualizar,busca,campanhas,inclusoes,memoria,metadados,nomes,nucleo,paridade_extra,perfil,projeto,reconciliar,verificar}.cjs
+          node --test v4/test/{atualizar,busca,campanhas,inclusoes,memoria,metadados,nomes,nucleo,paridade_extra,perfil,prazo,projeto,recompor,reconciliar,regex,verificar}.cjs
           node v4/test/agente.cjs --pacote
           node v4/test/piloto.cjs
       - name: Conferir a referência estável
         run: python3 -B -m unittest discover -s testes -p 'teste*.py'
+
+  navegadores:
+    name: Oficina offline (${{ matrix.os }}, ${{ matrix.motor }})
+    needs: previa
+    if: ${{ !cancelled() }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, motor: firefox}
+          - {os: ubuntu-24.04, motor: webkit}
+          - {os: windows-2025, motor: chrome}
+          - {os: windows-2025, motor: msedge}
+          - {os: windows-2025, motor: firefox}
+          - {os: macos-15, motor: chrome}
+          - {os: macos-15, motor: webkit}
+    env:
+      MOTOR: ${{ matrix.motor }}
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Preparar o navegador na máquina de testes
+        run: |
+          bancada="$RUNNER_TEMP/bancada"
+          pacotes=("playwright-core@$PLAYWRIGHT_VERSION")
+          if [ "$RUNNER_OS/$MOTOR" = Windows/chrome ]; then pacotes+=(axe-core@4.11.1); fi
+          npm install --prefix "$bancada" --no-save --ignore-scripts --no-audit --no-fund "${pacotes[@]}"
+          node -p '"NODE_PATH="+require("node:path").join(process.env.RUNNER_TEMP,"bancada","node_modules")' >> "$GITHUB_ENV"
+          cli="$bancada/node_modules/playwright-core/cli.js"
+          case "$MOTOR" in
+            chrome|msedge) echo "Canal da imagem do executor" ;;
+            *)
+              if [ "$RUNNER_OS" = Linux ]; then
+                node "$cli" install --with-deps "$MOTOR"
+              else
+                node "$cli" install "$MOTOR"
+              fi
+              ;;
+          esac
+      - name: Gerar os dois públicos, conferir sigilo e recuperar o projeto
+        run: |
+          node v4/build.cjs
+          node v4/test/oficina.cjs "$RUNNER_TEMP/Prova de edição" "$MOTOR"
+      - name: Conferir editor, auditoria e acessibilidade no Windows
+        if: ${{ runner.os == 'Windows' && matrix.motor == 'chrome' }}
+        run: |
+          node v4/test/editor.cjs
+          node --test --test-name-pattern="^Chrome" v4/test/{segundo-plano,download}.cjs
+          node --test --test-concurrency=1 v4/test/auditoria-sessao.cjs v4/test/acessibilidade.cjs v4/test/pdf-acessivel.cjs
+      - name: Conferir a geração em segundo plano no WebKit
+        if: ${{ runner.os == 'macOS' && matrix.motor == 'webkit' }}
+        run: node --test --test-name-pattern="^WebKit" v4/test/{segundo-plano,download}.cjs
+      - name: Receber o projeto fictício do Linux
+        if: ${{ matrix.motor == 'msedge' && needs.previa.outputs.projeto_linux != '' }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: projeto-ficticio-linux
+          path: ${{ runner.temp }}/Projeto recebido
+          digest-mismatch: error
+      - name: Reabrir e salvar no Edge do Windows
+        if: ${{ matrix.motor == 'msedge' && needs.previa.outputs.projeto_linux != '' }}
+        run: |
+          node v4/test/portabilidade.cjs "$RUNNER_TEMP/Projeto recebido/Projeto.zip" msedge "$RUNNER_TEMP/Projeto-retorno.zip"
+      - name: Transferir somente o projeto fictício regravado no Windows
+        if: ${{ matrix.motor == 'msedge' && needs.previa.outputs.projeto_linux != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: projeto-ficticio-windows
+          path: ${{ runner.temp }}/Projeto-retorno.zip
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+          overwrite: true
+
+  retorno:
+    name: Reabrir no Linux o projeto regravado no Windows
+    needs: [previa, navegadores]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: projeto-ficticio-windows
+          path: ${{ runner.temp }}/Projeto recebido
+          digest-mismatch: error
+      - name: Conferir a continuidade no Chromium offline
+        run: |
+          bancada="$RUNNER_TEMP/bancada"
+          npm install --prefix "$bancada" --no-save --ignore-scripts --no-audit --no-fund "playwright-core@$PLAYWRIGHT_VERSION"
+          export NODE_PATH="$bancada/node_modules"
+          node "$NODE_PATH/playwright-core/cli.js" install --with-deps --only-shell chromium
+          node v4/build.cjs
+          node v4/test/portabilidade.cjs "$RUNNER_TEMP/Projeto recebido/Projeto-retorno.zip" chromium

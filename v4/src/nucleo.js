@@ -472,6 +472,10 @@
             }
             if(!permitido)throw new Error('Link incompatível com a edição familiar. Revise o endereço e remova credenciais.');
           }
+          if (objeto(obj[chave]) && (!textoValido(midia.src) ||
+              ['legenda', 'credito'].some(k => tem(midia, k) && midia[k] != null && typeof midia[k] !== 'string'))) {
+            throw new Error('Imagem inválida para circulação. Confira o caminho, a legenda e o crédito.');
+          }
           limitar(midia, 'src legenda credito');
         }
       }
@@ -561,13 +565,38 @@
       else if(x&&typeof x==='object')for(const [k,v] of Object.entries(x)){partes.push(k);ler(v,k)}
     }
     ler(dados);
-    const texto = ` ${chaveReservada(partes.join(' '))} `;
+    // Uma quebra invisível pode separar palavras ou interromper uma palavra.
+    const bruto = partes.join(' ');
+    const texto = ' ' + chaveReservada(bruto) + ' ';
+    const invisiveis = /[\p{Cf}\u034f\ufe00-\ufe0f]+/gu;
+    // Conserve os pontos ambíguos em separado. Cada um pode representar uma
+    // fronteira ou fazer parte da palavra, sem enumerar todas as combinações.
+    function marcar(valor) {
+      return dobrarCaixa(valor).normalize('NFKD').replace(invisiveis, '\0')
+        .replace(/[\u0300-\u036f]/gu, '').replace(/[^\p{L}\p{N}\0]+/gu, ' ')
+        .replace(/[ \0]+/g, s => s.includes(' ') ? ' ' : '\0');
+    }
+    const marcado = bruto.search(invisiveis) < 0 ? '' : ' ' + marcar(bruto) + ' ';
+    function contem(nome) {
+      const chave = chaveReservada(nome);
+      if (!chave) return false;
+      if (texto.includes(' ' + chave + ' ')) return true;
+      const ambiguo = nome.search(invisiveis) >= 0;
+      if (!marcado && !ambiguo) return false;
+      // A ambiguidade pode vir da ficha ou do texto. Cada fronteira tem
+      // uma só posição possível, sem expandir combinações de grafias.
+      const termo = ambiguo ? marcar(nome).replace(/^[ \0]|[ \0]$/g, '') : chave;
+      const palavras = termo.split(' ').map(p => p.split('\0')
+        .map(t => [...t].join('\\x00?')).join('[ \\x00]?'));
+      return new RegExp('[ \\x00]' + palavras.join('[ \\x00]') + '[ \\x00]', 'u').test(marcado || texto);
+    }
     for (const pessoa of pessoas) {
       if (!reservado(pessoa)) continue;
       const nomes = [pessoa.nome, ...lista(pessoa.outros_nomes), pessoa.nome_paralelo?.nome,
+        ...lista(pessoa.formas), ...lista(pessoa.variantes_busca),
         ...lista(pessoa.grafias).map(grafia => grafia.nome)];
       for (const nome of nomes) {
-        if (preenchido(nome) && texto.includes(` ${chaveReservada(nome)} `))
+        if (textoValido(nome) && contem(nome))
           throw new Error('Nome reservado em texto livre. Revise a cópia de circulação.');
       }
     }
