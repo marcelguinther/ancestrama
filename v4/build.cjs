@@ -81,8 +81,8 @@ const assets={legado,pdfjs,worker:ler("vendor/pdf.worker.min.mjs"),modelo,emisso
 const html=preencher(ler('src/index.html'),{
  CSS:preencher(ler('src/app.css'),{BARLOW:b64('../modelo/titulo.woff2')}), LOGO:b64('../assets/monograma.png'),CAPA:b64('../modelo/atlantico.jpg'),BARLOW:b64('../modelo/titulo.woff2'),
  SCRIPTS:kit+[ler('vendor/fflate.js'),'window.RECURSOS='+json(assets),
-  'RECURSOS.emissor=document.getElementById("kitPDF").outerHTML+document.getElementById("fontesPDF").outerHTML+RECURSOS.emissor;',...['verificar','perfil','projeto','nucleo','gedcom','projecao','reconciliar','extrair','metadados','livro','busca','nomes','memoria','campanhas','app','editor','pesquisa','auditoria','agente','acervo','legado-editorial','recompor','atualizar','radial','enxerto','paginacao','fotos','acabamento','inclusoes','capitulos','leitor-miolo','montagem','rascunho','revisao-rascunho','revisao-inclusoes','revisao-miolo','revisao-arvore','arquivo'].map(x=>ler('src/'+x+'.js'))].map(script).join('\n')
+  'RECURSOS.emissor=document.getElementById("kitPDF").outerHTML+document.getElementById("fontesPDF").outerHTML+RECURSOS.emissor;',...['verificar','perfil','projeto','nucleo','gedcom','projecao','reconciliar','extrair','metadados','livro','busca','nomes','memoria','campanhas','investigacao','app','editor','pesquisa','auditoria','agente','acervo','legado-editorial','recompor','atualizar','radial','enxerto','paginacao','fotos','acabamento','inclusoes','capitulos','leitor-miolo','montagem','rascunho','revisao-rascunho','revisao-inclusoes','revisao-miolo','revisao-arvore','arquivo'].map(x=>ler('src/'+x+'.js'))].map(script).join('\n')
 });
 fs.mkdirSync('dist',{recursive:true});
 fs.writeFileSync('dist/Ancestrama.html',html);
-console.log('Ancestrama 4.3.0 · '+Buffer.byteLength(html)+' bytes');
+console.log('Ancestrama 4.4.0 · '+Buffer.byteLength(html)+' bytes');

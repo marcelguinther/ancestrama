@@ -1,4 +1,4 @@
-# Ancestrama 4.3.0
+# Ancestrama 4.4.0
 
 **Ancestrama is a genealogy skill for Claude and GPT.** Start with a certificate, a family story or two people who share a name. Ask what each source supports, where to check the reading and which record could resolve the question.
 
@@ -6,7 +6,7 @@
 
 ## Use the skill
 
-Open the [instructions](../../SKILL.md) inside the `ancestrama/` folder extracted from `ancestrama-skill-4.3.0.zip`. Local links in this guide assume that folder structure. You can start in a conversation without opening the workshop.
+Open the [instructions](../../SKILL.md) inside the `ancestrama/` folder extracted from `ancestrama-skill-4.4.0.zip`. Local links in this guide assume that folder structure. You can start in a conversation without opening the workshop.
 
 Pick a starting point and adapt a request. Before attaching anything, cover details that identify living people and share only the excerpt you have permission to show.
 
@@ -51,7 +51,11 @@ According to the reading of the 1907 marriage entry (book B, folio 17), João si
 
 ## Offline workshop
 
-**New in 4.3** · In the workshop, select **Incluir cronologia e perguntas com fontes** before reviewing your preview. Open **Sumário → Ver cronologia e perguntas** in the reader. Branches come from the book’s chapters. The PDF can include up to three questions linked to source pages, one per person. Review the result for each audience. This session option is disabled for approved editorial profiles. On narrow screens, **Ler nomes** zooms in on the tree and **Enquadrar** restores the full view.
+**New in 4.4** · Open **Pesquisa → Investigar**. In the Vale demo, find João and compare the suggested spellings with his signature in the marriage record. In your tree, filter by name or ID to review opposing citations, inconsistent dates and possible namesakes. The workshop lists up to 300 findings and leaves your records intact. The [migration guide](../../referencias/imigracao.md) covers Germany, Italy, Portugal and Poland in Portuguese.
+
+Choose **Preparar campanha** to turn a question into a research plan. Add a place, time period and branch. Under **Campanhas → Investigar em paralelo**, review independent tasks and alternative routes. Share only authorized excerpts. The workshop organizes the queue locally without contacting archives or starting agents.
+
+**Timeline** · In the workshop, select **Incluir cronologia e perguntas com fontes** before reviewing your preview. Open **Sumário → Ver cronologia e perguntas** in the reader. Branches come from the book’s chapters. The PDF can include up to three questions linked to source pages, one per person. Review the result for each audience. This session option is disabled for approved editorial profiles. On narrow screens, **Ler nomes** zooms in on the tree and **Enquadrar** restores the full view.
 
 1. Locate [Ancestrama.html](../README.md#começar-sem-terminal) in the extracted package. If you downloaded just the HTML file, check its version and, when available, its checksum in `SHA256.txt`.
 2. Open the HTML in a browser with JavaScript enabled. If you see only a file preview, use **Open with** and choose your browser. The workshop works offline without a terminal, an account or an assistant. Its controls are in Portuguese. Choose **Como usar** for help.
@@ -150,7 +154,7 @@ With an authorized assistant, point it to [this copy of the instructions](../../
 
 ## Automatic selection
 
-Use a test environment where **Ancestrama 4.3.0** already appears as the only version of `ancestrama`. The workshop itself works without an assistant. Opening the HTML, extracting the ZIP or asking an assistant to follow the guide cannot demonstrate automatic selection.
+Use a test environment where **Ancestrama 4.4.0** already appears as the only version of `ancestrama`. The workshop itself works without an assistant. Opening the HTML, extracting the ZIP or asking an assistant to follow the guide cannot demonstrate automatic selection.
 
 Use a fresh session for each request. Omit the skill name, the table and the guides. All cases are fictional. Record the request, language, assistant and version, observed skill and response outcome separately. If the client hides skill selection or multiple versions conflict, mark selection **pending**.
 

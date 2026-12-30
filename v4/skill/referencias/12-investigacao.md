@@ -4,9 +4,21 @@
 
 Monte uma linha por evento com nome literal, pessoa e papel, data do fato, data do ato, local literal, jurisdição à época, fonte, informante, modo de leitura e evidência contrária. Vincule pelo identificador. Uma mesma fonte pode confirmar o casamento e deixar a filiação incerta. Diferencie datas de nascimento, batismo e registro. Uma notícia que confirma data e cônjuge não confirma pais que não menciona.
 
-- Separe identidade, vínculo familiar, local de nascimento, residência, porto, cidadania e pertencimento nacional. Mantenha o nome de exibição e registre separadamente as formas documentais e hipóteses. Ao preparar o livro, explique as variantes relevantes para interpretar a fonte. Preserve preferências de exibição nas notas editoriais.
-- Quando dois candidatos se parecem, crie duas cronologias. Compare filiações completas, cônjuge, condição civil, endereço ou lote, idades e trajetória dos filhos. Procure também evidência de que o suposto imigrante ficou na origem. Investigue nomes reutilizados depois de morte infantil. Um registro do irmão não substitui a certidão procurada.
-- Se dois países divergem por um ano, confira os registros de ambos os locais e os anos vizinhos no acervo de origem. Amplie a janela conforme idades, recasamentos, cobertura e primeiro filho. Teste a existência de outro casal. Não force fusão mesmo com quatro avós parecidos. Indique qual documento distinguiria os casos.
+Separe identidade, vínculo familiar, local de nascimento, residência, porto, cidadania e pertencimento nacional. Distinga o que o escrivão registrou, o que o declarante informou e o que a pessoa assinou. Uma divergência de grafia entre essas partes pode ocorrer no mesmo ato. Mantenha o nome de exibição separado das grafias documentadas e das hipóteses de busca. Guarde preferências de exibição nas notas editoriais e explique no livro as variantes necessárias à leitura.
+
+## Como pesar uma contradição
+
+Confirme se as fontes tratam da mesma pessoa, do mesmo fato e do mesmo momento. Ao estimar o nascimento por idade em anos completos, considere os dois anos possíveis se a data de aniversário for desconhecida. Se persistir a divergência, cite cada valor com seu localizador e compare a finalidade do ato, a legibilidade, a proximidade do fato e o que se sabe sobre a origem da informação. Um documento pode reproduzir outro ou repetir o mesmo informante. Evite decidir por maioria ou presumir que o registro mais antigo sempre prevalece.
+
+Justifique o peso dado a cada versão. Se faltar base para decidir, conserve ambas e identifique quais conclusões dependem da escolha. Na [matriz](dados.md), vincule as citações à afirmação afetada e registre a objeção em `motivo`. Ao corrigir uma leitura, [reveja os vínculos dependentes](13-reconciliacao.md).
+
+## O que distingue cada candidato
+
+Monte uma cronologia por ID. Confronte filiações completas, cônjuges, estado civil, endereço ou lote, idades, testemunhas e trajetória dos filhos. Para cada candidato, compare o valor esperado a partir das fontes dele com o observado no ato em dúvida. Explicite o que o favorece, o contradiz ou ainda falta. Descarte como critério de distinção qualquer dado comum a todos. Se faltar referência para um candidato, procure primeiro um ato independente que o identifique.
+
+Escolha o próximo documento pelo campo que poderia separar os candidatos. Se a filiação diferir, procure o nome dos pais na habilitação matrimonial. Sem acesso, procure outra declaração de filiação ligada à mesma pessoa pelo cônjuge ou por remissão entre atos. Um campo omitido deixa a questão aberta. Antes de excluir alguém, verifique recasamento, homônimos e reutilização de nomes após morte infantil. Um registro do irmão não substitui a certidão procurada.
+
+Em caso de [imigração](../../../referencias/imigracao.md), teste também se o candidato permaneceu na origem. Para divergência de um ano entre países, confira os dois locais e os anos vizinhos, ampliando o intervalo conforme idades, cobertura e primeiro filho. Teste a existência de outro casal mesmo com quatro avós parecidos.
 
 ## O que a transcrição permite concluir
 
@@ -29,6 +41,8 @@ Os exemplos regionais abaixo são opcionais. Considere registros civis, religios
 5. Para cruzar transcrições, use [Pesquisa → Nomes](busca.md). Quando houver imagem, leia a página inteira, páginas contíguas, margens e colunas. Compare a mesma mão em letras conhecidas. Marque [ilegível] e alternativas. Em OCR registre páginas sem camada de texto. Não conte duas vezes edições repetidas. Preserve o original.
 
 ## O que procurar se travar
+
+Quando houver vários ramos, anote para cada um a pergunta, a evidência decisiva, a lacuna e o teste alternativo. Prossiga nos ramos independentes e identifique nas [campanhas](11-operacao.md) quais conclusões exigem um elo comum. Se o canal estiver suspenso, respeite a suspensão em todos os ramos.
 
 | Falta | Teste que distingue |
 |---|---|

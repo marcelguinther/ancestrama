@@ -1,12 +1,12 @@
-# Ancestrama 4.3.0
+# Ancestrama 4.4.0
 
 **Ancestrama is a genealogy skill for Claude and GPT.** Start with a question about an ancestor, compare records or pick up an existing family history project. You can turn your findings into an interactive family tree and a PDF book with sources.
 
-[Download the 4.3.0 skill](https://github.com/marcelguinther/ancestrama/releases/download/v4.3.0/ancestrama-skill-4.3.0.zip) · [Português](README.md) · [Get started](#get-started) · [Sample book](exemplo/familia-do-vale.pdf) · [Offline workshop](#offline-workshop)
+[Download the 4.4.0 skill](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.0/ancestrama-skill-4.4.0.zip) · [Português](README.md) · [Get started](#get-started) · [Sample book](exemplo/familia-do-vale.pdf) · [Offline workshop](#offline-workshop)
 
 ## Get started
 
-**Try the [offline workshop](https://github.com/marcelguinther/ancestrama/releases/download/v4.3.0/Ancestrama.html)** with the fictional Vale family. Search for Joannes, inspect the marriage record and see why two women could fit the same initial on Eva’s file.
+**Try the [offline workshop](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.0/Ancestrama.html)** with the fictional Vale family. Search for Joannes, inspect the marriage record and see why two women could fit the same initial on Eva’s file.
 
 The [Brazilian research guide](referencias/fontes-brasil.md) covers twelve sources, including parish boundaries, immigration and records of enslaved and freed people. [Import a GEDCOM](v4/skill/referencias/gedcom.md) to review possible namesakes and preserve the original. The [research log](v4/skill/referencias/11-operacao.md) tracks images you checked, could not open or still need to read.
 
@@ -39,7 +39,7 @@ According to the reading of the 1907 marriage entry (book B, folio 17), João si
 
 ## Use an assistant
 
-[Download the ZIP](https://github.com/marcelguinther/ancestrama/releases/download/v4.3.0/ancestrama-skill-4.3.0.zip) and choose your assistant below. The file `ancestrama-skill-4.3.0.zip` contains one `ancestrama/` folder with instructions, guides, sample data, scripts and the optional offline workshop. For local clients, keep `SKILL.md` directly inside that folder.
+[Download the ZIP](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.0/ancestrama-skill-4.4.0.zip) and choose your assistant below. The file `ancestrama-skill-4.4.0.zip` contains one `ancestrama/` folder with instructions, guides, sample data, scripts and the optional offline workshop. For local clients, keep `SKILL.md` directly inside that folder.
 
 If you use an earlier version, keep the original private ZIP and open a copy in the workshop. To apply a previous suggestion, create a fresh excerpt and select which fields the assistant may change. [Proposal review guide in Portuguese](v4/skill/referencias/assistente.md).
 
@@ -82,7 +82,11 @@ To find the marriage entry, look up `livro-1907` under **Fontes da pesquisa** (R
 
 ## Offline workshop
 
-**New in 4.3** · In the workshop, select **Incluir cronologia e perguntas com fontes** before reviewing your preview. Open **Sumário → Ver cronologia e perguntas** in the reader. Branches come from the book’s chapters. The PDF can include up to three questions linked to source pages, one per person. Review the result for each audience. This session option is disabled for approved editorial profiles. On narrow screens, **Ler nomes** zooms in on the tree and **Enquadrar** restores the full view.
+**New in 4.4** · Open **Pesquisa → Investigar**. In the Vale demo, find João and compare the suggested spellings with his signature in the marriage record. In your tree, filter by name or ID to review opposing citations, inconsistent dates and possible namesakes. The workshop lists up to 300 findings and leaves your records intact. The [migration guide](referencias/imigracao.md) covers Germany, Italy, Portugal and Poland in Portuguese.
+
+Choose **Preparar campanha** to turn a question into a research plan. Add a place, time period and branch. Under **Campanhas → Investigar em paralelo**, review independent tasks and alternative routes. Share only authorized excerpts. The workshop organizes the queue locally without contacting archives or starting agents.
+
+**Timeline** · In the workshop, select **Incluir cronologia e perguntas com fontes** before reviewing your preview. Open **Sumário → Ver cronologia e perguntas** in the reader. Branches come from the book’s chapters. The PDF can include up to three questions linked to source pages, one per person. Review the result for each audience. This session option is disabled for approved editorial profiles. On narrow screens, **Ler nomes** zooms in on the tree and **Enquadrar** restores the full view.
 
 Open the package’s `Ancestrama.html` in a desktop browser. The workshop runs without a terminal, an account or an AI assistant. Its controls are in Portuguese. Choose **Experimentar com a família do Vale** to try the demo. Search for **Joannes** and open the marriage source. Choose **Começar uma pesquisa** for a new project or **Abrir projeto** to resume from a private ZIP, a folder with `genealogia.json` or an Ancestrama JSON dataset and its attachments.
 

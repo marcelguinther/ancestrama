@@ -1,5 +1,5 @@
 interface:
-  display_name: "Ancestrama 4.3.0"
+  display_name: "Ancestrama 4.4.0"
   short_description: "Skill de genealogia para Claude e GPT com pesquisa por fontes"
   icon_small: "./assets/monograma.png"
   icon_large: "./assets/monograma.png"

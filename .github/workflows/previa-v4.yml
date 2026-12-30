@@ -1,4 +1,4 @@
-name: Verificar Ancestrama 4.3.0
+name: Verificar Ancestrama 4.4.0
 on:
   push:
     branches: [preview/v4, main]
@@ -83,7 +83,7 @@ jobs:
           python-version: '3.14'
       - name: Construir a oficina e a skill
         run: |
-          pacote=v4/dist/ancestrama-skill-4.3.0.zip
+          pacote=v4/dist/ancestrama-skill-4.4.0.zip
           node v4/build.cjs
           node v4/skill.cjs
           unzip -tq "$pacote"
@@ -112,7 +112,7 @@ jobs:
           overwrite: true
       - name: Conferir o núcleo, a privacidade e os exemplos do pacote
         run: |
-          node --test v4/test/{afirmacoes,atualizar,busca,campanhas,fontes-brasil,gedcom,inclusoes,intervalos,memoria,prova-publico,metadados,nomes,nucleo,paridade_extra,perfil,prazo,projeto,recompor,reconciliar,regex,verificar}.cjs
+          node --test v4/test/{afirmacoes,atualizar,busca,campanhas,paralelas,investigacao,matriz44,fontes-brasil,gedcom,inclusoes,intervalos,memoria,prova-publico,metadados,nomes,nucleo,paridade_extra,perfil,prazo,projeto,recompor,reconciliar,regex,verificar}.cjs
           node v4/test/agente.cjs --pacote
           node v4/test/piloto.cjs
       - name: Conferir a referência estável
@@ -169,6 +169,7 @@ jobs:
         run: |
           node v4/test/editor.cjs
           node v4/test/fluxo42.cjs
+          node v4/test/pesquisa44.cjs
           node v4/test/cronologia.cjs
           node v4/test/intervalos.cjs --navegador
           node --test --test-name-pattern="^Chrome" v4/test/{segundo-plano,download}.cjs

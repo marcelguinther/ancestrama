@@ -5,11 +5,16 @@
  const boas=()=>el($('conteudo'),'small','Registro guardado na sessão. Baixe o projeto privado para continuar depois.');
  function painel(modo='Nomes', preferencia = {}){
   const box=abrir('Pesquisa privada'),tabs=el(box,'div','','botoes');
-  for(const m of ['Nomes','Diário','Campanhas','Retomada'])botao(tabs,m,()=>painel(m),modo===m?'selecionado':'contorno');
+  for(const m of ['Nomes','Investigar','Diário','Campanhas','Retomada']) {
+   const b = botao(tabs,m,()=>painel(m),modo===m?'selecionado':'contorno');
+   b.setAttribute('aria-pressed', String(modo === m));
+   if (modo === m && document.activeElement === document.body) b.focus();
+  }
   el(box,'small','Esta área usa a base privada, mesmo durante a prévia familiar. Os registros de pesquisa ficam no projeto.');
   if(modo==='Nomes')nomes(box);
   else if(modo==='Diário')diario(box);
   else if(modo==='Campanhas')campanhas(box, preferencia);
+  else if(modo==='Investigar')investigar(box);
   else notas(box);
  }
  function opcoes(box, titulo) {
@@ -284,7 +289,112 @@
  const temas = { filiacao:'Filiação', identidade:'Identidade', casamento:'Casamento', origem:'Origem',
   migracao:'Migração', nacionalidade:'Nacionalidade' };
 
- function novaCampanha(area, projeto, dir) {
+ function investigar(box) {
+  const {achados, total, truncado} = Investigacao.analisar(state.dados);
+  const pessoas = new Map(state.dados.pessoas.map(p => [p.id, p.nome]));
+  const fontes = new Map((state.dados.documentos || []).map(d => [d.id, d]));
+  const tipos = {contradicao_documental:'Conflitos', citacao_contraria:'Citações contrárias',
+   cronologia:'Datas incompatíveis', homonimos:'Homônimos', grafias_historicas:'Grafias para busca'};
+  el(box, 'h3', 'O que vale conferir?');
+  el(box, 'small', 'A triagem usa os campos da árvore. Não lê imagens ou textos livres e não muda vínculos.');
+  if (!total) {
+   el(box, 'p', 'Nenhum alerta ou grafia sugerida nos campos examinados. Ainda é preciso comparar as fontes.');
+   return;
+  }
+  if (truncado) el(box, 'p', 'Mostrando os primeiros ' + achados.length + ' de ' + total +
+   ' itens, com prioridade para conflitos. A triagem está incompleta.');
+  const filtros = el(box, 'div', '', 'linha');
+  const tipo = campo(filtros, 'Tipo de revisão', '', 'select', [['', 'Todos'],
+   ...Object.entries(tipos).filter(([k]) => achados.some(a => a.tipo === k))]);
+  const busca = campo(filtros, 'Nome ou ID');
+  const status = el(box, 'small');
+  status.setAttribute('role', 'status');
+  const lista = el(box, 'div', '', 'detalhes');
+  const mais = botao(box, 'Mostrar mais', () => desenhar(false));
+  const normal = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+  const pessoa = id => [pessoas.get(id), id].filter(Boolean).join(' · ');
+  const porId = new Map(state.dados.pessoas.map(p => [p.id,p]));
+  const linguas = {de:'alemão', it:'italiano', pl:'polonês', pt:'português'};
+  let vistos;
+  function desenhar(reiniciar = true) {
+   if (reiniciar) { lista.replaceChildren(); vistos = 0 }
+   const q = normal(busca.value);
+   const itens = achados.filter(a => (!tipo.value || a.tipo === tipo.value) &&
+    (!q || a.pessoas.some(id => normal(pessoa(id)).includes(q))));
+   const inicio = vistos;
+   for (const a of itens.slice(vistos, vistos + 10)) {
+    const ids = q ? a.pessoas.filter(id => normal(pessoa(id)).includes(q))
+     .concat(a.pessoas.filter(id => !normal(pessoa(id)).includes(q))) : a.pessoas;
+    const item = opcoes(lista, pessoas.get(ids[0]) + ' · ' + a.titulo);
+    el(item, 'b', ids.slice(0, 12).map(pessoa).join(' / ') + (ids.length > 12 ? ' e mais ' + (ids.length-12) : ''));
+    el(item, 'p', a.motivo);
+    const ficha = porId.get(a.pessoas[0]);
+    const fato = /^fatos\[(\d+)\]$/.exec(a.evento);
+    const evento = fato ? ficha?.fatos?.[Number(fato[1])] : ficha?.[a.evento];
+    const afirmacao = evento?.afirmacoes?.find(c => c.campo === a.campo);
+    if (afirmacao) {
+     el(item,'b', 'Afirmação · ' + afirmacao.texto);
+     if (a.campo === 'data' && evento.ano) el(item,'small','Ano na ficha · ' + evento.ano);
+     for (const c of afirmacao.citacoes || []) {
+      const papel = {apoio:'Apoio',contraria:'Objeção',contexto:'Contexto'}[c.papel];
+      el(item,'p',[papel, c.doc, c.localizador, c.trecho].filter(Boolean).join(' · '));
+     }
+    }
+    if (a.tipo === 'cronologia' || a.tipo === 'homonimos') {
+     for (const id of ids.slice(0,12)) {
+      const p = porId.get(id);
+      const datas = [['Nascimento',p.nasc],['Óbito',p.morte]].filter(([,ev]) => ev?.ano || ev?.texto)
+       .map(([rotulo,ev]) => rotulo + ' · ' + (ev.texto || ev.ano));
+      if (datas.length) el(item,'small',[p.nome,...datas].join(' · '));
+     }
+    }
+    if (a.variantes?.length) el(item, 'p', a.variantes.map(v => v.nome + ' (' + linguas[v.idioma] + ')').join(' · '));
+    for (const id of a.fontes.slice(0,20)) {
+     const doc = fontes.get(id);
+     const detalhes = opcoes(item, [doc?.titulo, id].filter(Boolean).join(' · '));
+     el(detalhes, 'b', doc?.onde || 'Localizador pendente');
+     el(detalhes, 'p', doc?.lido || 'Leitura pendente');
+    }
+    if (a.fontes.length > 20) el(item,'small','Outras fontes nas fichas · ' + (a.fontes.length - 20));
+    for (const teste of a.proximosTestes) el(item, 'p', teste.texto);
+    botao(item, 'Preparar campanha', () => painel('Campanhas', {nova:true,
+     pergunta: [pessoa(ids[0]), a.titulo, a.proximosTestes[0]?.texto].filter(Boolean).join(' · ')}));
+    if (!vistos) item.parentNode.open = true;
+    vistos++;
+   }
+   status.textContent = !itens.length ? 'Nenhum item corresponde aos filtros.' :
+    itens.length === 1 ? '1 item nesta seleção' : vistos + ' de ' + itens.length + ' itens nesta seleção';
+   mais.hidden = vistos >= itens.length;
+   if (!reiniciar) lista.children[inicio]?.querySelector('summary').focus();
+  }
+  tipo.onchange = busca.oninput = () => desenhar();
+  desenhar();
+ }
+
+ function porRamo(box, todas) {
+  const resumo = Campanhas.paralelas(todas);
+  const area = opcoes(box, 'Investigar em paralelo · ' + resumo.lote.length);
+  el(area, 'small', 'Até quatro ramos por rodada. Cada canal externo recebe uma tarefa. Compare com o diário antes de consultar. A oficina não envia pesquisas.');
+  if (!resumo.lote.length) el(area,'p','Sem tarefas independentes disponíveis. Confira as revisões e pendências em cada campanha.');
+  for (const {nome, objetivo, tarefa:t} of resumo.lote) {
+   el(area,'b', t.ramo + ' · ' + t.canal);
+   el(area,'p', objetivo);
+   el(area,'p', t.acao + ' ' + t.teste);
+   botao(area,'Abrir tarefa · ' + t.id, () => painel('Campanhas', {nome, ramo:t.ramo, tarefa:t.id}));
+  }
+  if (resumo.repetidas.length) {
+   const repetidas = opcoes(area,'Consultas repetidas · ' + resumo.repetidas.length);
+   for (const t of resumo.repetidas) el(repetidas,'p', [t.ramo, todas.get(t.nome).fila.objetivo, t.id,
+    t.registrada ? 'Já registrada em outra campanha' : 'Consulta equivalente na fila'].join(' · '));
+  }
+  for (const t of resumo.alternativas) {
+   const vias = opcoes(area, 'Outra via · ' + t.ramo + ' · ' + t.id);
+   el(vias, 'b', t.objetivo);
+   for (const rota of t.rotas) el(vias,'p',rota.acao + ' ' + rota.teste);
+  }
+ }
+
+ function novaCampanha(area, projeto, dir, pergunta = '') {
   const tema = campo(area, 'Tema', Campanhas.temas[0], 'select', Campanhas.temas.map(t => [t, temas[t]]));
   const extras = opcoes(area, 'Combinar com outros temas');
   const checks = Campanhas.temas.map(t => {
@@ -298,7 +408,7 @@
    for (const [t, check] of checks) check.parentNode.hidden = t === tema.value;
   };
   tema.onchange();
-  const objetivo = campo(area, 'Pergunta'), recorte = campo(area, 'Local e período'), ramo = campo(area, 'Ramo');
+  const objetivo = campo(area, 'Pergunta', pergunta), recorte = campo(area, 'Local e período'), ramo = campo(area, 'Ramo');
   el(area, 'small', 'O plano sugere consultas. A oficina não acessa acervos por você.');
   const montar = () => Campanhas.gerar({
    temas: [...new Set([tema.value, ...checks.filter(([, c]) => c.checked).map(([t]) => t)])],
@@ -379,13 +489,14 @@
    return [k, { fila, log, registros: Memoria.ler(projeto, log) }];
   }));
   const suspensos = Campanhas.suspensoes(todas.values());
+  if (filas.length) porRamo(box, todas);
   const options = filas.map(k => [k, todas.get(k).fila.objetivo]);
-  const select = campo(box, 'Campanha', preferencia.nome || filas[0] || '', 'select', [...options, ['', 'Criar campanha…']]);
+  const select = campo(box, 'Campanha', preferencia.nova ? '' : preferencia.nome || filas[0] || '', 'select', [...options, ['', 'Criar campanha…']]);
   const area = el(box, 'section', '', 'detalhes');
   select.onchange = acao(() => {
    area.replaceChildren();
    const nome = select.value;
-   if (!nome) return novaCampanha(area, projeto, dir);
+   if (!nome) return novaCampanha(area, projeto, dir, preferencia.pergunta);
    const { fila, log, registros } = todas.get(nome);
    const ramos = [...new Set(fila.tarefas.map(item => item.ramo))].map(r => [r, r]);
    if (fila.temas?.length) el(area, 'small', fila.temas.map(t => temas[t] || t).join(' · '));
@@ -402,7 +513,7 @@
     const plano = Campanhas.decidir(fila, registros, quantidade, foco, suspensos);
     const tarefas = Campanhas.tarefasDoRamo(fila, foco);
     mostrarPlano(corpo, plano, registros);
-    const inicial = plano.revisoes[0]?.id || plano.lote[0]?.id || tarefas[0].id;
+    const inicial = tarefas.find(t => t.id === atual.tarefa)?.id || plano.revisoes[0]?.id || plano.lote[0]?.id || tarefas[0].id;
     const tarefa = campo(corpo, 'Tarefa', inicial, 'select', tarefas.map(t => [t.id, t.id + ' · ' + t.canal]));
     const resultado = campo(corpo, 'Resultado', Campanhas.resultados[0], 'select', Campanhas.resultados.map(x => [x, x]));
     const nota = campo(corpo, 'Justificativa'), fonte = campo(corpo, 'Fonte ou registro do bloqueio');

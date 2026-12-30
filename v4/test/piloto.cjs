@@ -90,7 +90,7 @@ async function exercitar() {
 }
 
 test('piloto local · guias e adaptador da distribuição', async t => {
-  const caminho = path.resolve(__dirname, '../dist/ancestrama-skill-4.3.0.zip');
+  const caminho = path.resolve(__dirname, '../dist/ancestrama-skill-4.4.0.zip');
   const zip = fs.readFileSync(caminho);
   // Nunca execute o conteúdo de um pacote fornecido por terceiros.
   assert.ok(zip.equals(empacotar()), 'A distribuição precisa ser recomposta a partir das fontes locais.');

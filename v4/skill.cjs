@@ -16,7 +16,7 @@ const { zipSync, unzipSync } = require('./vendor/fflate.js');
 
 // O mesmo JS do navegador com escopo próprio, sem instalar globais no processo do agente.
 function adaptador() {
-  const modulos = ['Verificar', 'Nucleo', 'Perfil', 'Projeto', 'Busca', 'Nomes', 'Memoria', 'Campanhas', 'Reconciliar', 'Agente', 'Gedcom'];
+  const modulos = ['Verificar', 'Nucleo', 'Perfil', 'Projeto', 'Busca', 'Nomes', 'Memoria', 'Campanhas', 'Reconciliar', 'Agente', 'Gedcom', 'Investigacao'];
   return [
     "'use strict';",
     "const fflate = require('./fflate.cjs');",
@@ -49,7 +49,7 @@ function empacotar() {
   const files = {};
   const incluir = (destino, bytes) => { files['ancestrama/' + destino] = Buffer.from(bytes) };
   for (const nome of ['LICENSE', 'AVISOS.md', 'assets/monograma.png', 'modelo/OFL.txt',
-    'modelo/terra.svg', 'exemplo/familia.json', 'referencias/fontes-brasil.md']) incluir(nome, ler('../' + nome));
+    'modelo/terra.svg', 'exemplo/familia.json', 'referencias/fontes-brasil.md', 'referencias/imigracao.md']) incluir(nome, ler('../' + nome));
   incluir('DESIGN.md', ler('../DESIGN.md').toString().replaceAll('](v4/skill/', ']('));
   for (const nome of ['Arimo', 'fflate', 'svg', 'pdfkit', 'pdfjs','componentes']) incluir('licencas/' + nome + '.LICENSE', vendor(nome + '.LICENSE'));
   incluir('agents/openai.yaml', ler('../agents/openai.yaml'));
@@ -82,7 +82,7 @@ function empacotar() {
 module.exports = { adaptador, empacotar, guiaInstalado };
 if (require.main === module) {
   const zip = empacotar();
-  const destino = 'dist/ancestrama-skill-4.3.0.zip';
+  const destino = 'dist/ancestrama-skill-4.4.0.zip';
   fs.writeFileSync(path.join(__dirname, destino), zip);
   console.log(destino + ' · ' + zip.length + ' bytes');
 }

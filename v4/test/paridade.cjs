@@ -69,7 +69,7 @@ async function conferir() {
   console.log('Referência Python executada com 114 casos. Cobertura por comportamento após a execução em JS.\n');
   console.log(Object.entries(total).map(([estado, n]) => estado + ' ' + n).join(' · '));
   if (process.argv.includes('--relatorio')) {
-    console.log('\n| Caso 3.5 | Resultado | Provas 4.3 | Alcance ou limite |\n| --- | --- | --- | --- |');
+    console.log('\n| Caso 3.5 | Resultado | Provas 4.4 | Alcance ou limite |\n| --- | --- | --- | --- |');
     console.log(linhas.join('\n'));
   }
 }

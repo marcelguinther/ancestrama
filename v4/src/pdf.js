@@ -6,7 +6,7 @@
  const px=.75, largura=345.12, altura=667.92, util=altura-52;
  const rgb=s=>(s.match(/\d+/g)||[]).slice(0,3).map(Number);
  const pdf=new PDFDocument({autoFirstPage:false,margin:0,pdfVersion:'1.7',lang:'pt-BR',tagged:true,displayTitle:true,
-  info:{Title:document.title,Subject:edicao,Creator:'Ancestrama 4.3.0'}});
+  info:{Title:document.title,Subject:edicao,Creator:'Ancestrama 4.4.0'}});
  const livro={tipo:'Document',tag:pdf.struct('Document')};
  pdf.addStructure(livro.tag);
  function estrutura(pai,tipo,opcoes){

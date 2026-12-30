@@ -1,4 +1,4 @@
-# Avaliação comparativa da Ancestrama 4.3.0
+# Avaliação comparativa da Ancestrama 4.4.0
 
 Roteiro do avaliador. Todos os casos são fictícios e começam **pendentes**. Este arquivo e o gabarito ficam fora da distribuição e da pasta acessível ao assistente. Use sessões isoladas, sem acervo, memória anterior, consulta externa ou envio a terceiros. Apresente só o pedido da vez.
 

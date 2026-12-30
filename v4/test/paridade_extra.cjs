@@ -12,7 +12,7 @@ for (const nome of ['projeto', 'nucleo', 'livro', 'busca', 'memoria', 'campanhas
 const raiz = resolve(__dirname, '../..');
 const ler = nome => readFileSync(resolve(raiz, nome));
 const aplicativo = 'v4/dist/Ancestrama.html';
-const pacote = 'v4/dist/ancestrama-skill-4.3.0.zip';
+const pacote = 'v4/dist/ancestrama-skill-4.4.0.zip';
 const existe = nome => existsSync(resolve(raiz, nome));
 const base = () => structuredClone(require('../../exemplo/familia.json'));
 const pessoa = (d, id) => d.pessoas.find(p => p.id === id);
@@ -885,7 +885,7 @@ function originais() {
   const lista = new Map();
   const incluir = (nome, bytes) => lista.set('ancestrama/' + nome, bytes);
   for (const nome of ['LICENSE', 'AVISOS.md', 'assets/monograma.png',
-    'modelo/OFL.txt', 'modelo/terra.svg', 'exemplo/familia.json', 'referencias/fontes-brasil.md']) incluir(nome, ler(nome));
+    'modelo/OFL.txt', 'modelo/terra.svg', 'exemplo/familia.json', 'referencias/fontes-brasil.md', 'referencias/imigracao.md']) incluir(nome, ler(nome));
   incluir('agents/openai.yaml', ler('agents/openai.yaml'));
   // A entrada única da raiz usa caminhos do repositório. A cópia instalada funciona offline.
   incluir('SKILL.md', Buffer.from(ler('SKILL.md').toString().replaceAll('](v4/skill/', '](')));
@@ -921,7 +921,7 @@ function conferirPacote(zip) {
 }
 test('pacote.test_distribuicao', comPacote, () => {
   const zip = ler(pacote);
-  assert.equal(conferirPacote(zip), 31);
+  assert.equal(conferirPacote(zip), 32);
   // A recomposição exige também os mesmos cabeçalhos, CRC, ordem e metadados.
   assert.ok(zip.equals(require('../skill.cjs').empacotar()), 'O ZIP não corresponde ao empacotamento local');
 });

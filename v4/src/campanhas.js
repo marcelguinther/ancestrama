@@ -504,6 +504,68 @@
     return avaliar(objetivo, itens, historico(itens, registros), limite, ramo, canaisProjeto);
   }
 
+  // O ID pertence à sua campanha. Um canal externo só recebe uma tarefa por
+  // rodada. A leitura local pode ocorrer em paralelo em ramos independentes.
+  function paralelas(campanhas, limite = 4) {
+    exigir(campanhas instanceof Map && Number.isSafeInteger(limite) && limite > 0 && limite <= 12,
+      'Use um mapa de campanhas e limite de 1 a 12 ramos.');
+    const suspensos = suspensoes(campanhas.values());
+    const jaFeitas = new Set(), candidatos = [], repetidas = [], alternativas = [];
+    const chave = t => JSON.stringify([t.canal, t.pergunta, t.acao].map(canalProjeto));
+    for (const [nome, {fila, registros}] of campanhas) {
+      const {itens, objetivo} = plano(fila);
+      const atual = historico(itens, registros);
+      for (const [id, evento] of atual.estado) {
+        if (!['reabrir', 'dispensado'].includes(evento.resultado)) jaFeitas.add(chave(itens.get(id)));
+      }
+      const planoAtual = avaliar(objetivo, itens, atual, itens.size, null, suspensos);
+      for (const [id, rotas] of Object.entries(planoAtual.rotas_a_conferir)) {
+        alternativas.push({nome, objetivo, id, ramo: itens.get(id).ramo,
+          rotas: rotas.map(rota => ({id: rota, ...planoAtual.estrategias[rota]}))});
+      }
+      for (const tarefa of itens.values()) {
+        const id = tarefa.id;
+        if (tem(planoAtual.condicionais, id) || tem(planoAtual.pendencias, id) ||
+            tem(planoAtual.concluidas, id)) continue;
+        candidatos.push({nome, objetivo, tarefa, prioridade: tarefa.impacto +
+          Number(tem(planoAtual.prioridade_por_obstaculo, id))});
+      }
+    }
+    const ramos = new Map(), consultas = new Set();
+    for (const item of candidatos.sort((a, b) => b.prioridade - a.prioridade)) {
+      const t = item.tarefa, ramo = canalProjeto(t.ramo), consulta = chave(t);
+      if (jaFeitas.has(consulta) || consultas.has(consulta)) {
+        repetidas.push({nome:item.nome, id:t.id, ramo:t.ramo, registrada:jaFeitas.has(consulta)});
+        continue;
+      }
+      consultas.add(consulta);
+      if (!ramos.has(ramo)) ramos.set(ramo, []);
+      ramos.get(ramo).push(item);
+    }
+    // Se um ramo só tem um canal, realocar outro ramo para sua segunda via.
+    const vagas = new Map();
+    function alocar(ramo, vistos) {
+      for (const item of ramos.get(ramo)) {
+        const canal = item.tarefa.canal;
+        const vaga = canal === 'local' ? ramo : null;
+        const id = JSON.stringify([canal, vaga]);
+        if (vistos.has(id)) continue;
+        vistos.add(id);
+        const anterior = vagas.get(id);
+        if (!anterior || alocar(canalProjeto(anterior.tarefa.ramo), vistos)) {
+          vagas.set(id, item);
+          return true;
+        }
+      }
+      return false;
+    }
+    for (const ramo of ramos.keys()) {
+      if (vagas.size >= limite) break;
+      alocar(ramo, new Set());
+    }
+    return {lote:[...vagas.values()], repetidas, alternativas, suspensos};
+  }
+
   function dataLocal() {
     const agora = new Date();
     const fuso = agora.getTimezoneOffset();
@@ -542,5 +604,5 @@
     return { id, resultado, nota, fonte, controle, revisao, data: dataLocal() };
   }
 
-  global.Campanhas = Object.freeze({ gerar, decidir, registrar, suspensoes, tarefasDoRamo, temas, resultados });
+  global.Campanhas = Object.freeze({ gerar, decidir, registrar, paralelas, suspensoes, tarefasDoRamo, temas, resultados });
 })(globalThis);

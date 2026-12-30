@@ -1,4 +1,4 @@
-# Matriz de paridade da Ancestrama 4.3
+# Matriz de paridade da Ancestrama 4.4
 
 A referência é a suíte 3.5.0 da revisão `d99a0d116c53cdb736940a135c45601d57a47b3b`. Os 114 métodos em 15 arquivos usam material fictício. O código de cada caso abrevia `testes/teste_GRUPO.py` e o método correspondente. A prova informa o arquivo em `v4/test` e o nome exato do teste depois de `#`. Duas provas ligadas por `+` são cumulativas.
 
@@ -6,7 +6,7 @@ A referência é a suíte 3.5.0 da revisão `d99a0d116c53cdb736940a135c45601d57a
 
 Com os dois artefatos locais já construídos, execute `node v4/test/paridade.cjs --relatorio` na raiz do repositório com Node 24, Python 3, Chrome e Playwright Core disponível no ambiente de desenvolvimento. O relatório em Markdown sai pelo terminal. O comando executa a referência e os módulos JS mapeados sem criar nem alterar arquivos de distribuição. Para repetir os 13 cenários de CLI com ambos os motores, use também `node v4/test/cli.cjs --referencia`. Prova ausente, pulada ou com erro causa falha. Use `--estrito` para também bloquear qualquer caso parcial ou pendente. Executar este arquivo por `node --test` apenas confere o inventário. O módulo legado lê PDFs reais em Chrome. O restante da navegação, a inspeção visual das páginas e a validação em outros navegadores têm ensaios próprios.
 
-| Caso 3.5 | Cobertura | Prova 4.3 | Comportamento ou limite |
+| Caso 3.5 | Cobertura | Prova 4.4 | Comportamento ou limite |
 | --- | --- | --- | --- |
 | `atlantico.test_modelo_unico` | direta | `paridade_extra.cjs#atlantico.test_modelo_unico` | Modelo, capa, pôster, marcadores e público nas duas edições. |
 | `atlantico.test_reserva` | direta | `paridade_extra.cjs#atlantico.test_reserva` | Assinatura, diagrama e comparação sem revisão saem da cópia familiar. |

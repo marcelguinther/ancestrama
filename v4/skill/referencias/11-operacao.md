@@ -18,6 +18,10 @@ Na API local, `Memoria.registrar(projeto, 'busca', campos)` aceita `unidade`, `t
 
 ## Adaptar o plano
 
+Na oficina, **Pesquisa → Investigar** examina os dados estruturados da matriz privada. Compare a afirmação e os trechos citados no campo antes de abrir **Preparar campanha**. Confirme os IDs e o recorte. A triagem dá prioridade aos conflitos e exibe até 300 itens. Grafias sugeridas são chaves de busca. A oficina não interpreta imagens nem decide vínculos. O adaptador expõe a mesma análise em `Investigacao.analisar(dados)`.
+
+**Investigar em paralelo** distribui até quatro tarefas independentes entre ramos das campanhas, uma por ramo e uma por canal externo. Leituras locais distintas podem avançar juntas. O adaptador recebe `Campanhas.paralelas(mapa, limite)`, com um Map de identificadores de campanha para objetos com `fila` e `registros`. A comparação de duplicidade usa canal, pergunta e ação normalizados. Uma formulação diferente pode esconder uma repetição. Confira o diário antes da distribuição. Se houver agentes disponíveis e autorizados, entregue a cada um apenas a pergunta, a referência permitida, o impedimento e o critério de decisão. Reúna as evidências por ato antes de aceitar propostas.
+
 O desenho inicial deixa as buscas independentes disponíveis depois da revisão do acervo. A fila descreve o que pode ser pesquisado. Confira o acesso autorizado e só registre o que foi consultado. Antes de registrar qualquer conclusão, especifique a pergunta exata, a pessoa, o localizador, o canal real e os vínculos lógicos. Se houver vários ramos, use campanhas distintas ou IDs únicos na mesma fila.
 
 - Para uma condição necessária, use `depende`. Para vias equivalentes que comprovam o mesmo requisito, use `qualquer`. Quando precisar das duas provas, crie uma síntese explícita. Não promova evidência de apoio a condição suficiente. Planeje em separado as condições que a interface não consegue editar.
