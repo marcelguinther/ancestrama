@@ -6,7 +6,7 @@
  const px=.75, largura=345.12, altura=667.92, util=altura-52;
  const rgb=s=>(s.match(/\d+/g)||[]).slice(0,3).map(Number);
  const pdf=new PDFDocument({autoFirstPage:false,margin:0,pdfVersion:'1.7',lang:'pt-BR',tagged:true,displayTitle:true,
-  info:{Title:document.title,Subject:edicao,Creator:'Ancestrama 4.1.0'}});
+  info:{Title:document.title,Subject:edicao,Creator:'Ancestrama 4.3.0'}});
  const livro={tipo:'Document',tag:pdf.struct('Document')};
  pdf.addStructure(livro.tag);
  function estrutura(pai,tipo,opcoes){
@@ -196,8 +196,13 @@
   pdf.restore();
  }
  let numero=0;
- const destinos=new Set();
+ const destinos=new Map();
  for(const section of root.children){
+  // As referências já foram paginadas quando o quadro final é medido.
+  if(section.id==='perguntas')for(const a of section.querySelectorAll('[data-folha]')){
+   const pagina=destinos.get(a.dataset.folha);
+   if(pagina)a.textContent+=' · pág. '+pagina;
+  }
   const cover=section.classList.contains('capa'),poster=section.classList.contains('ramo-pdf');
   const W=poster?1249.92:largura,H=poster?1180.08:altura,inset=cover||poster?0:20;
   const box=bounds(section),paints=[],avoid=[];
@@ -216,7 +221,7 @@
   function scan(el,pai){
    const r=bounds(el),s=getComputedStyle(el);
    if(s.display==='none'||s.visibility==='hidden')return;
-   if(el.id)item(r,(x,y)=>{if(!destinos.has(el.id)){pdf.addNamedDestination(el.id,'XYZ',x,y,null);destinos.add(el.id)}},false);
+   if(el.id)item(r,(x,y)=>{if(!destinos.has(el.id)){pdf.addNamedDestination(el.id,'XYZ',x,y,null);destinos.set(el.id,numero)}},false);
    if(el.getAttribute('aria-hidden')==='true')pai=null;
    const href=el.matches('a[href]')?el.getAttribute('href'):'';
    const interno=href.startsWith('#'),externo=/^https?:\/\//i.test(href);

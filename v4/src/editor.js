@@ -146,6 +146,42 @@
     };
   }
 
+  function afirmacoes(box, ev, fontes, vinculo = false) {
+    const tipos = vinculo ? [['vinculo','Parentesco']] : [['data','Data'],['local','Local'],['fato','Outro fato']];
+    return repetidos(box, ev, 'afirmacoes', 'Por que sabemos disso?', 'afirmação', (b, a) => {
+      if (a.rever) el(b, 'p', 'A fonte ou o dado mudou. Confira o trecho e o grau antes de aprovar esta leitura.');
+      const campos = [
+        editarValor(b, a, 'campo', 'O que está em análise?', 'select', tipos),
+        editarValor(b, a, 'texto', 'Conclusão'),
+        editarValor(b, a, 'nivel', 'Grau da afirmação', 'select', niveis.slice(1)),
+        editarValor(b, a, 'motivo', 'Justificativa e conflitos', 'textarea'),
+        editarValor(b, a, 'proximo', 'Próxima verificação'),
+        repetidos(b, a, 'citacoes', 'Trechos e fontes', 'citação', (c, item) => {
+          const editores = [
+            editarValor(c, item, 'doc', 'Fonte já selecionada acima', 'select', [['','Escolha'], ...fontes]),
+            editarValor(c, item, 'papel', 'Papel da fonte', 'select', [['apoio','Apoia'],['contraria','Contradiz'],['contexto','Contexto']]),
+            editarValor(c, item, 'trecho', 'Trecho da fonte', 'textarea'),
+            editarValor(c, item, 'localizador', 'Livro, folha ou imagem'),
+            editarValor(c, item, 'origem', 'Ato de origem · mesmo código para cópias'),
+            editarValor(c, item, 'informante', 'Informante, se conhecido · privado'),
+          ];
+          return () => { editores.forEach(f => f()); return item; };
+        }, () => ({ papel: 'apoio' })),
+      ];
+      const aprovar = campo(b, 'Conferi estes trechos e a conclusão para a família', '', 'checkbox');
+      aprovar.checked = a.revisado_circulacao === true && !a.rever;
+      b.addEventListener('input', e => { if (e.target !== aprovar) aprovar.checked = false; });
+      b.addEventListener('click', e => { if (e.target.closest('button')) aprovar.checked = false; });
+      return () => {
+        campos.forEach(f => f());
+        a.citacoes ??= [];
+        if (aprovar.checked) { a.revisado_circulacao = true; delete a.rever; }
+        else delete a.revisado_circulacao;
+        return a;
+      };
+    }, () => ({ campo: tipos[0][0], nivel: 'pista', citacoes: [] }));
+  }
+
   function evento(box, ev, rotulo, locais, fontes, noMapa = false) {
     const linha = el(box, 'div', '', 'linha');
     const ano = editarValor(linha, ev, 'ano', rotulo + ' · ano', 'number', null, conversaoNumero);
@@ -154,8 +190,9 @@
     const data = editarValor(box, ev, 'texto', 'Texto ou justificativa de ' + rotulo.toLowerCase());
     const docs = editarLista(box, ev, 'docs', 'Fontes de ' + rotulo.toLowerCase(), fontes);
     const sigilo = editarSigilo(box, ev, 'Acesso ao evento');
+    const prova = noMapa ? () => {} : afirmacoes(box, ev, fontes);
     return () => {
-      for (const aplicar of [ano, lugar, evidencia, data, docs, sigilo]) aplicar();
+      for (const aplicar of [ano, lugar, evidencia, data, docs, sigilo, prova]) aplicar();
       return ev;
     };
   }
@@ -330,9 +367,10 @@
         if (troca && inicial && escolha.value) el(detalhes, 'small', 'Escolha o nível e confira as fontes do novo vínculo.').setAttribute('role', 'status');
         const motivo = editarValor(detalhes, rel, 'porque', 'Justificativa do vínculo com ' + label.toLowerCase());
         const refs = editarLista(detalhes, rel, 'docs', 'Fontes do vínculo com ' + label.toLowerCase(), fontes);
+        const prova = afirmacoes(detalhes, rel, fontes, true);
         lerVinculo = () => {
           restaurar();
-          for (const aplicar of [grau, motivo, refs]) aplicar();
+          for (const aplicar of [grau, motivo, refs, prova]) aplicar();
           if (troca && inicial && !rel.nivel) throw Error('Confirme o nível de evidência do novo vínculo com ' + label.toLowerCase() + '.');
           return rel;
         };
@@ -548,6 +586,7 @@
         }
         if (atual !== abertura || projeto !== state.projeto || !controle.isConnected || !dialog.open) return;
         for (const aplicar of aplicarMidias) aplicar();
+        if (sec === 'documentos' || sec === 'pessoas') Nucleo.reabrirAfirmacoes(state.dados, data);
         if (mudancas.size) registrar(mudancas);
         marcar();
         dialog.close();

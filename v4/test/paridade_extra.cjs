@@ -12,7 +12,7 @@ for (const nome of ['projeto', 'nucleo', 'livro', 'busca', 'memoria', 'campanhas
 const raiz = resolve(__dirname, '../..');
 const ler = nome => readFileSync(resolve(raiz, nome));
 const aplicativo = 'v4/dist/Ancestrama.html';
-const pacote = 'v4/dist/ancestrama-skill-4.1.0.zip';
+const pacote = 'v4/dist/ancestrama-skill-4.3.0.zip';
 const existe = nome => existsSync(resolve(raiz, nome));
 const base = () => structuredClone(require('../../exemplo/familia.json'));
 const pessoa = (d, id) => d.pessoas.find(p => p.id === id);
@@ -173,7 +173,9 @@ test('eventos.test_perda_das_fontes', () => {
     assert.deepEqual(evento.docs, []);
     assert.equal(evento.nivel, 'pista');
   }
-  assert.equal(pessoa(f, 'joao').fatos[0].nivel, 'provado');
+  // Desde a 4.2 uma referência restante pode ser justamente a contrária.
+  assert.equal(pessoa(f, 'joao').fatos[0].nivel, 'pista');
+  assert.equal(pessoa(editar(d, true), 'joao').fatos[0].nivel, 'provado');
   assert.deepEqual(pessoa(f, 'joao').fatos[0].docs, ['livro-1907']);
 });
 function integral(d) {
@@ -695,7 +697,7 @@ function vinculoPrivado() {
 }
 test('vinculos.test_certo_perde_documento_na_edicao_familiar', () => {
   const f = editar(vinculoPrivado());
-  assert.deepEqual(pessoa(f, 'raul').ligacao_pai, { nivel: 'pista', docs: [], porque: 'O batismo cita o pai.' });
+  assert.deepEqual(pessoa(f, 'raul').ligacao_pai, { nivel: 'pista', docs: [] });
   assert.deepEqual(Nucleo.conferir(f).erros, []);
 });
 test('vinculos.test_certo_conserva_documento_na_edicao_privada', () => integral(vinculoPrivado()));
@@ -704,7 +706,8 @@ test('vinculos.test_certo_com_documento_remanescente', () => {
   ligacao.docs.push('livro-1907');
   delete ligacao.porque;
   validar(d);
-  assert.deepEqual(pessoa(editar(d), 'raul').ligacao_pai, { nivel: 'certo', docs: ['livro-1907'] });
+  assert.deepEqual(pessoa(editar(d), 'raul').ligacao_pai, { nivel: 'pista', docs: ['livro-1907'] });
+  assert.deepEqual(pessoa(editar(d,true), 'raul').ligacao_pai, ligacao);
 });
 test('vinculos.test_certo_exige_documento_valido_ou_justificativa_textual', () => {
   const d = base();
@@ -886,10 +889,10 @@ function originais() {
   incluir('agents/openai.yaml', ler('agents/openai.yaml'));
   // A entrada única da raiz usa caminhos do repositório. A cópia instalada funciona offline.
   incluir('SKILL.md', Buffer.from(ler('SKILL.md').toString().replaceAll('](v4/skill/', '](')));
-  for (const nome of ['README.md', 'README.en.md']) incluir(nome, ler('v4/skill/' + nome));
-  for (const guia of ['11-operacao', '12-investigacao', '13-reconciliacao', '14-projeto', '15-entrega', 'busca', 'dados', 'assistente']) {
+  for (const nome of ['README.md', 'README.en.md']) incluir(nome, require('../skill.cjs').guiaInstalado(nome));
+  for (const guia of ['11-operacao', '12-investigacao', '13-reconciliacao', '14-projeto', '15-entrega', 'busca', 'dados', 'assistente', 'gedcom']) {
     const nome = 'referencias/' + guia + '.md';
-    incluir(nome, ler('v4/skill/' + nome));
+    incluir(nome, require('../skill.cjs').guiaInstalado(nome));
   }
   for (const lic of ['Arimo', 'fflate', 'svg', 'pdfkit', 'pdfjs','componentes']) {
     incluir('licencas/' + lic + '.LICENSE', ler('v4/vendor/' + lic + '.LICENSE'));
@@ -918,7 +921,7 @@ function conferirPacote(zip) {
 }
 test('pacote.test_distribuicao', comPacote, () => {
   const zip = ler(pacote);
-  assert.equal(conferirPacote(zip), 30);
+  assert.equal(conferirPacote(zip), 31);
   // A recomposição exige também os mesmos cabeçalhos, CRC, ordem e metadados.
   assert.ok(zip.equals(require('../skill.cjs').empacotar()), 'O ZIP não corresponde ao empacotamento local');
 });

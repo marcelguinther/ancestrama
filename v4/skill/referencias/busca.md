@@ -12,7 +12,7 @@ Descubra quem registrava o ato na data do evento. Confirme distrito, religião, 
 | Confirmar entrada | Passageiros e recepção na colônia | Último ato no exterior e primeiro ato local |
 | Separar homônimos | Dois domicílios e dois núcleos familiares | Atos simultâneos incompatíveis, assinaturas |
 
-Para escolher o acervo por época e lugar, siga as [fontes brasileiras](fontes-brasil.md). Em livros brasileiros, consulte também proclamas, dispensas, traslados e averbações. Para registros estrangeiros, procure topônimos nas línguas locais, paróquias vizinhas e arquivos sucessores. Uma fronteira política posterior não determina como a pessoa se identificava. Listas escolares, associações e imprensa ajudam quando há vínculo nominal testável. Prefira acervos públicos, diocesanos e catálogos institucionais. Registre quais realmente abriu.
+Para escolher o acervo por época e lugar no Brasil, siga as [fontes brasileiras](../../../referencias/fontes-brasil.md). Em livros brasileiros, consulte também proclamas, dispensas, traslados e averbações. Para registros estrangeiros, procure topônimos nas línguas locais, paróquias vizinhas e arquivos sucessores. Uma fronteira política posterior não determina como a pessoa se identificava. Listas escolares, associações e imprensa ajudam quando há vínculo nominal testável. Prefira acervos públicos, diocesanos e catálogos institucionais. Registre quais realmente abriu.
 
 ## Leitura
 
@@ -20,7 +20,7 @@ Compare o traço na palavra difícil com outras ocorrências do mesmo escrivão.
 
 ## Pesquisa local
 
-Em **Pesquisa → Nomes**, preencha o nome e, se útil, o ano. Cole uma transcrição ou selecione vários textos em UTF-8. **Pesquisar no projeto** mostra candidatos e grafias, trechos e ocorrências nos índices. As sugestões servem para testar grafias. Mantenha a forma original na transcrição. Uma quebra de formulário separa páginas. Confira a imagem de cada resultado. A oficina não reconhece texto em imagens.
+Em **Pesquisa → Nomes**, preencha o nome e, se útil, o ano. Cole uma transcrição ou selecione vários textos em UTF-8. **Pesquisar no projeto** mostra candidatos e grafias, trechos e ocorrências nos índices. As sugestões servem para testar grafias. Mantenha a forma original na transcrição. Uma quebra de formulário separa páginas. Confira a imagem de cada resultado quando disponível. A oficina não reconhece texto em imagens.
 
 ### Opções de busca
 

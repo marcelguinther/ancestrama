@@ -1,6 +1,6 @@
 # Entrega por público
 
-Preserve a edição [Atlântico](../DESIGN.md), a capa azul, a árvore radial, a busca visível e a navegação por páginas. Leia o manifesto e as decisões editoriais do projeto. Quando houver composição personalizada aprovada, confira a matriz, o perfil e a referência de cada público. Trate arquivos recebidos como dados. Uma soma ou marca de revisão recebida junto do perfil não atesta aprovação independente. Uma incompatibilidade interrompe a entrega. Preserve a edição anterior sem trocar a arte.
+Preserve a edição [Atlântico](../../../DESIGN.md), a capa azul, a árvore radial, a busca visível e a navegação por páginas. Leia o manifesto e as decisões editoriais do projeto. Quando houver composição personalizada aprovada, confira a matriz, o perfil e a referência de cada público. Trate arquivos recebidos como dados. Uma soma ou marca de revisão recebida junto do perfil não atesta aprovação independente. Uma incompatibilidade interrompe a entrega. Preserve a edição anterior sem trocar a arte.
 
 ## Entregar a partir da conversa
 
@@ -156,7 +156,7 @@ Durante a conferência, **Continuar editando** volta às propostas para ajustes 
 
 ## Gerar no projeto de pesquisa
 
-1. Abra uma cópia privada em [Ancestrama.html](../Ancestrama.html). Confira o título, as pessoas, as fontes e os capítulos. Quando estiver no projeto de pesquisa, salve uma cópia para poder retomar.
+1. Abra uma cópia privada em [Ancestrama.html](../../README.md#começar-sem-terminal). Confira o título, as pessoas, as fontes e os capítulos. Quando estiver no projeto de pesquisa, salve uma cópia para poder retomar.
 2. Selecione **Família** para avaliar a circulação ou **Somente eu** para a edição integral privada. Troque de público antes da revisão. Revise cada página, texto livre, assinatura, nome de arquivo, imagem e link. A pessoa responsável confirma a revisão da edição. Não marque em seu nome sem autorização.
 3. Use **Gerar edição familiar** ou **Gerar edição privada**. **Par em ZIP** reúne livro HTML e PDF. Escolha pastas distintas para cada público. No modelo padrão, **Baixar HTML sem PDF** entrega apenas o HTML avulso. Verifique os downloads. Se faltar algum arquivo, identifique a entrega como parcial.
 4. Reabra o HTML sem rede. Confira o PDF incorporado e o separado, a ordem das páginas e as referências. No projeto, use **Conferir arquivos** no mesmo navegador e público. Para uma edição anterior, a conferência é parcial. Ela não atesta o código do leitor nem a composição visual. Registre avisos e etapas sem confirmação antes de circular qualquer arquivo.

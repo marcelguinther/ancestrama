@@ -1,4 +1,4 @@
-# Ancestrama 4.1.0 · Oficina e desenvolvimento da skill
+# Ancestrama 4.3.0 · Oficina e desenvolvimento da skill
 
 A Ancestrama é uma skill de genealogia para Claude e GPT. Comece pelo [guia da skill](../README.md) para investigar uma pergunta no assistente. O [roteiro de avaliação](test/avaliacao-skill.md) separa a seleção da skill, a qualidade das respostas e a entrega dos livros. A oficina incluída também funciona de forma independente.
 
@@ -7,6 +7,8 @@ A Ancestrama é uma skill de genealogia para Claude e GPT. Comece pelo [guia da 
 1. Abra `Ancestrama.html` da pasta extraída da skill ou da distribuição local em `v4/dist/`. É o único arquivo necessário para usar a oficina no computador.
 2. Em **Downloads**, abra o arquivo em um navegador com JavaScript. Se aparecer só uma prévia de arquivo, use **Abrir com** e escolha o navegador. A oficina funciona offline, sem instalação, conta, servidor ou assistente. Abra **Como usar** para consultar a ajuda.
 3. Para explorar a demonstração, selecione **Experimentar com a família do Vale**. Busque **Joannes** na prévia e abra a fonte do casamento de 1907. Para trabalhar com seus dados, volte a **Início** e selecione **Começar uma pesquisa** ou **Abrir projeto**.
+4. Se a árvore veio de outro programa, escolha **Importar GEDCOM**. Confira o [subconjunto aceito](skill/referencias/gedcom.md), os avisos e a pessoa inicial. A importação cria um projeto privado separado.
+5. Em **Editar dados**, abra **Por que sabemos disso?** para separar as evidências de data, lugar ou filiação. Leia o [contrato de dados](skill/referencias/dados.md) antes de autorizar trechos para a família. Compare revisões em **Versões**. Um projeto com afirmações por campo requer a oficina 4.2 ou posterior.
 
 Use uma cópia privada, fora da pasta da ferramenta. **Salvar projeto privado → Baixar projeto privado** permite retomar a pesquisa. O ZIP inclui histórico e originais sem criptografia. Se o navegador bloquear o download, use **Tentar baixar de novo**. Em **Conferir ZIP baixado**, selecione a cópia salva e confirme que é idêntica antes de sair.
 
@@ -16,7 +18,7 @@ Para obter o livro em HTML e PDF, escolha o público, revise a prévia, gere a e
 
 ## Limites e piloto com dados fictícios
 
-A oficina da versão 4.1.0 é destinada ao uso no computador. Não houve aceite com participantes nem validação em celulares e tablets físicos. A abertura local do HTML, os downloads e o retorno à sessão podem variar em dispositivos móveis. Prefira o computador para editar e salvar. Experimente o PDF revisado para leitura no celular.
+A oficina da versão 4.3.0 é destinada ao uso no computador. Não houve aceite com participantes nem validação em celulares e tablets físicos. A abertura local do HTML, os downloads e o retorno à sessão podem variar em dispositivos móveis. Prefira o computador para editar e salvar. Experimente o PDF revisado para leitura no celular.
 
 Use apenas dados fictícios no piloto e na reprodução de falhas. Estes roteiros descrevem o que observar. Registre cada tentativa na versão em uso, sem transferir resultados entre versões.
 
@@ -44,7 +46,7 @@ No [teste do Safari](skill/README.md#safari-em-primeiro-e-segundo-plano), gere e
 
 ## Situação da migração
 
-A raiz do repositório conserva as ferramentas da versão 3.5 como referência de compatibilidade. A oficina usa o código de `v4` e recursos selecionados do leitor da 3.5. Para usar a skill, escolha o ZIP da versão 4.1.0. O manifesto v1 continua identificando a base e o diário. O ZIP guarda revisões em arquivos novos e preserva as versões de índices e notas alterados. Se o editor encontrar um índice manual, é possível salvar sem recalcular os índices. A retomada automática precisará de revisão.
+A raiz do repositório conserva as ferramentas da versão 3.5 como referência de compatibilidade. A oficina usa o código de `v4` e recursos selecionados do leitor da 3.5. Para usar a skill, escolha o ZIP da versão 4.3.0. O manifesto v1 continua identificando a base e o diário. O ZIP guarda revisões em arquivos novos e preserva as versões de índices e notas alterados. Se o editor encontrar um índice manual, é possível salvar sem recalcular os índices. A retomada automática precisará de revisão.
 
 ## Conferência e pesquisa
 
@@ -104,7 +106,7 @@ A verificação de navegadores em `.github/workflows/previa-v4.yml` executa o ro
 
 ## Construção e testes
 
-Na raiz de desenvolvimento, o comando `node v4/build.cjs` gera `v4/dist/Ancestrama.html`. `node v4/skill.cjs` cria o pacote da skill `v4/dist/ancestrama-skill-4.1.0.zip`. Os guias em `v4/skill` são fontes para o pacote.
+Na raiz de desenvolvimento, o comando `node v4/build.cjs` gera `v4/dist/Ancestrama.html`. `node v4/skill.cjs` cria o pacote da skill `v4/dist/ancestrama-skill-4.3.0.zip`. Os guias em `v4/skill` são fontes para o pacote.
 
 A bancada usa Node 24, o ambiente Python de testes da Ancestrama 3.5, Poppler, Chrome, WebKit automatizado e Playwright Core. Aponte `WEBKIT_BIN` para o executável do motor da bancada, `NODE_PATH` para a pasta de módulos e, se necessário, `FIREFOX_BIN` para Firefox. A validação estrutural usa o validador local de skill-creator. Essas ferramentas servem à equipe. A oficina só requer um navegador moderno com JavaScript.
 

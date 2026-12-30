@@ -97,6 +97,8 @@ globalThis.Oficina=(()=>{
   try{
    if(!dados.pessoas?.length)throw Error('Em Editar dados, cadastre a primeira pessoa para criar a base.');
    const recorte=Projecao.preparar(projetoAtivo(),privado);
+   delete recorte.dados.cronologia;
+   if(!state.projeto.perfil && $('tempo').checked)recorte.dados.cronologia=true;
    Livro.midia(recorte.dados,projetoAtivo());
    if(!privado&&/data:image\//.test(JSON.stringify(recorte.dados)))recorte.avisos.push('Confira cores e orientação das imagens após a remoção dos metadados de circulação.');
    const html=Livro.leitor(recorte.dados);
@@ -110,7 +112,9 @@ globalThis.Oficina=(()=>{
  function iniciar(projeto,nome,pendente=false){
   dialog.close();esquecerCopia();state.projeto=projeto;state.alteracoes.clear();state.pendente=pendente;
   $('boas').hidden=true;$('mesa').hidden=$('inicio').hidden=$('salvar').hidden=false;
+  $('tempo').checked=false;$('opcaoTempo').hidden=!!projeto.perfil;
   $('editar').disabled=!!projeto.perfil;$('avulso').hidden=!!projeto.perfil;
+  $('roteiroVale').hidden=nome!=='DEMONSTRAÇÃO FICTÍCIA';$('roteiroVale').open=false;
   $('origem').textContent=nome+(projeto.perfil?' · PERFIL REVISADO':'')+' · ÁREA PRIVADA';
   document.querySelector('[value=familia]').checked=true;
   mostrar(projeto.dados);window.scrollTo(0,0);$('noticia').hidden=true;
@@ -135,10 +139,83 @@ globalThis.Oficina=(()=>{
    iniciar(await Projeto.novo(base),'NOVO PROJETO',true);
   },'principal');name.focus();
  };
+ function importarGed(){
+  const box=abrir('Importar uma árvore GEDCOM');
+  el(box,'p','Crie um projeto privado separado. O original fica no ZIP e não será alterado. Os vínculos começam como pistas.');
+  const arquivo=campo(box,'Arquivo GEDCOM 5.5.1 ou 7 em UTF-8','','file');
+  arquivo.accept='.ged,.gedcom';
+  const painel=el(box,'div');
+  arquivo.onchange=acao(async()=>{
+   const file=arquivo.files[0];
+   painel.replaceChildren();
+   box.querySelector('.erro')?.remove();
+   if(!file)return;
+   if(file.size>Gedcom.limites.bytes)throw Error('O GEDCOM excede o limite de 16 MiB.');
+   const bytes=new Uint8Array(await file.arrayBuffer());
+   if(!arquivo.isConnected||!dialog.open||arquivo.files[0]!==file)return;
+   const a=Gedcom.analisar(bytes);
+   const {familias,referenciasResolvidas,camposSemConversao,parentescos,diagnosticos}=a.relatorio;
+   const exibir=(titulo,itens,formatar,aberto=false)=>{
+    if(!itens.length)return;
+    const detalhes=el(painel,'details');
+    el(detalhes,'summary',titulo+' ('+itens.length+')');
+    detalhes.open=aberto;
+    const lista=el(detalhes,'ul');
+    for(const item of itens.slice(0,40))el(lista,'li',formatar(item));
+    if(itens.length>40)el(detalhes,'small','A lista mostra os primeiros 40 itens. O diagnóstico privado contém a lista completa.');
+   };
+   el(painel,'h3','GEDCOM '+a.versao);
+   const contagem=new Intl.NumberFormat('pt-BR');
+   const plural=(n,singular,muitos)=>contagem.format(n)+' '+(n===1?singular:muitos);
+   el(painel,'p',[
+    plural(a.pessoas.length,'pessoa','pessoas'),plural(familias.length,'família','famílias'),
+    plural(referenciasResolvidas.length,'referência resolvida','referências resolvidas'),
+    plural(camposSemConversao,'campo sem conversão','campos sem conversão'),
+   ].join(' · '));
+   const nomes=new Map(a.pessoas.map(({id,nome})=>[id,nome]));
+   const pessoa=id=>nomes.get(id)+' ('+id+')';
+   if(a.relatorio.homonimos.length){
+    el(painel,'p','Há nomes coincidentes. Compare datas, lugares e filiação. As fichas permanecerão separadas.');
+    exibir('Possíveis homônimos',a.relatorio.homonimos,ids=>{
+     const exemplos=ids.slice(0,6).map(pessoa).join(' · ');
+     return ids.length>6?exemplos+' · mais '+(ids.length-6)+' no diagnóstico privado':exemplos;
+    },true);
+   }
+   const papeis={pai:'Pai',mae:'Mãe'};
+   exibir('Prévia dos parentescos',parentescos,p=>{
+    const origem=p.familia+' · linha '+p.linha;
+    if(p.tipo==='par')return 'Par registrado · pista · '+p.pessoas.map(pessoa).join(' e ')+' · '+origem;
+    const destino=p.tipo==='filiacao'?'na árvore':'em fatos a revisar';
+    const elos=p.ascendentes.map(e=>(papeis[e.papel]||e.papel)+' '+pessoa(e.id));
+    return ['Filiação '+destino+' · pista',pessoa(p.pessoa),...elos,...p.qualificadores,origem].join(' · ');
+   },parentescos.length<=6);
+   if(!parentescos.length)el(painel,'p','Nenhum parentesco identificado na prévia.');
+   exibir('Famílias no arquivo',familias,f=>f.xref+' · linha '+f.linha);
+   exibir('Referências resolvidas no GEDCOM',referenciasResolvidas,r=>
+    'Linha '+r.linha+' · '+r.tag+' → '+r.xref+' · '+r.destino+' na linha '+r.linhaDestino);
+   const mensagem=d=>'Linha '+d.linha+' · '+d.tag+' — '+d.mensagem;
+   exibir('Campos sem conversão',diagnosticos.filter(d=>d.tipo==='perda'),mensagem);
+   exibir('Avisos de revisão',diagnosticos.filter(d=>d.tipo!=='perda'),mensagem);
+   botao(painel,'Baixar diagnóstico privado',()=>download(JSON.stringify({...a.relatorio,listaPessoas:a.pessoas},null,2)+'\n',
+    'application/json','Revisao-GEDCOM.json'));
+   const raiz=campo(painel,'Pessoa inicial','','select',[['','Escolha uma pessoa'],...a.pessoas.map(p=>[p.id,p.nome+' · '+p.id])]);
+   const confirmar=campo(painel,'Revisei a importação e quero criar uma nova pesquisa privada.','','checkbox');
+   const criar=botao(painel,'Criar projeto a partir da árvore',async()=>{
+    if(!raiz.value||!confirmar.checked)throw Error('Escolha a pessoa inicial e confirme a revisão.');
+    criar.disabled=true;
+    try{
+     const projeto=await Gedcom.criar(a,raiz.value);
+     if(raiz.isConnected&&dialog.open&&arquivo.files[0]===file)iniciar(projeto,'IMPORTAÇÃO GEDCOM',true);
+    }finally{criar.disabled=false}
+   },'principal');
+  });
+ }
+ $('importarGed').onclick=importarGed;
  $('abrir').onclick=()=>{
   const box=abrir('Abrir projeto');
   el(box,'p','Escolha o ZIP privado da oficina, uma base JSON com suas imagens ou uma pasta com genealogia.json. Os originais permanecem intactos.');
   botao(box,'Escolher arquivos ou ZIP',()=>$('arquivos').click(),'principal');
+  botao(box,'Importar GEDCOM',importarGed);
   botao(box,'Edições aprovadas',()=>Arquivo.abrir());
   if('webkitdirectory' in $('pasta'))botao(box,'Escolher pasta do projeto',()=>$('pasta').click());
   el(box,'small','Selecione apenas o projeto desejado. Tudo na pasta será incluído na cópia privada. Para perfis editoriais compatíveis, tenha a soma SHA-256 da revisão aprovada em mãos.');
@@ -221,6 +298,7 @@ globalThis.Oficina=(()=>{
    $('anterior').hidden=false;atualizarStatus();baixarCopia();avisar(semIndices?'Download solicitado sem atualizar os índices. Confira o ZIP e preserve as notas manuais.':'Download solicitado. Confira o ZIP nos seus arquivos antes de fechar.');
   }),'principal');
  };
+ $('tempo').onchange=()=>mostrar(state.dados);
  for(const radio of document.querySelectorAll('[name=publico]'))radio.onchange=()=>mostrar(state.dados);
  $('revisao').onchange=()=>{
   $('avulso').disabled=$('gerar').disabled=!state.edicao||!$('revisao').checked;
@@ -269,7 +347,7 @@ globalThis.Oficina=(()=>{
   for(const [title,body] of [
    ['A skill e a oficina','A Ancestrama é uma skill de genealogia para Claude e GPT. Investigue as fontes na conversa com seu assistente. Nesta oficina, você pode organizar a pesquisa e gerar o livro sem conexão com a IA.'],
    ['1. Explore o exemplo','Abra a família do Vale e busque Joannes na prévia. Na ficha de João, selecione a fonte do casamento de 1907.'],
-   ['2. Monte sua árvore','Crie um projeto ou abra uma cópia. Em Editar dados, registre pessoas, documentos e capítulos. Uma referência indica onde conferir a informação. Ela não garante o parentesco.'],
+   ['2. Monte sua árvore','Crie um projeto, importe um GEDCOM como pistas ou abra uma cópia. Em Editar dados, registre pessoas, documentos e capítulos. Uma referência indica onde conferir a informação. Ela não garante o parentesco.'],
    ['3. Guarde seu trabalho','As mudanças ficam nesta sessão até você baixar o projeto privado. Use Conferir ZIP baixado para verificar a cópia privada. Se o navegador bloquear o download, escolha Tentar baixar de novo.'],
    ['4. Revise a edição','Confira o público e revise todas as páginas. O livro HTML funciona offline e leva o PDF. A edição privada e o ZIP do projeto devem ficar com você.'],
    ['5. Confira o que baixou','Em Conferir arquivos, selecione o HTML e o PDF no mesmo navegador e público. Para uma edição anterior, escolha a conferência parcial. A aba Versões mostra quem pode ser afetado por uma mudança.'],

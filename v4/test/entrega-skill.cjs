@@ -12,7 +12,7 @@ const { zipSync, unzipSync } = require('../vendor/fflate.js');
 const { exemplo } = require('./perfil.cjs');
 
 test('skill instalada · prévia, revisão e entrega offline', async t => {
-  const dist = fs.readFileSync(path.join(__dirname,'../dist/ancestrama-skill-4.1.0.zip'));
+  const dist = fs.readFileSync(path.join(__dirname,'../dist/ancestrama-skill-4.3.0.zip'));
   assert.ok(dist.equals(empacotar()));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'Livro local · '));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));

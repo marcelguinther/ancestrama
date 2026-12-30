@@ -4,7 +4,7 @@
 <title>Ancestrama · Oficina do livro</title><style>@@CSS@@</style>
 <link rel="icon" type="image/png" href="data:image/png;base64,@@LOGO@@"></head>
 <body>
-<header><div class="marca"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M5 6v16c0 7 2 8 8 8h13M5 17h8c6 0 8-4 8-9"/><circle cx="5" cy="5" r="3"/><circle cx="21" cy="5" r="3"/><circle cx="26" cy="30" r="3"/></svg>Ancestrama <span>4.1.0</span></div>
+<header><div class="marca"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M5 6v16c0 7 2 8 8 8h13M5 17h8c6 0 8-4 8-9"/><circle cx="5" cy="5" r="3"/><circle cx="21" cy="5" r="3"/><circle cx="26" cy="30" r="3"/></svg>Ancestrama <span>4.3.0</span></div>
 <div class="acoes"><button id="ajuda">Como usar</button><button id="inicio" hidden>Início</button><button class="principal" id="salvar" hidden>Salvar projeto privado</button></div></header>
 <main id="boas">
  <div class="intro">
@@ -12,7 +12,8 @@
   <h1>Uma família,<br><em>muitas histórias.</em></h1>
   <p>Esta oficina acompanha a skill Ancestrama para Claude e GPT. Aqui você cria a árvore interativa e o livro em PDF.</p>
   <div class="convites"><button class="principal" id="demo">Experimentar com a família do Vale <span>→</span></button>
-  <button class="contorno" id="novo">Começar uma pesquisa</button><button class="contorno" id="abrir">Abrir projeto</button></div>
+  <button class="contorno" id="novo">Começar uma pesquisa</button><button class="contorno" id="abrir">Abrir projeto</button>
+  <button class="contorno" id="importarGed">Importar GEDCOM</button></div>
   <small>Funciona offline no computador. Seus dados ficam no navegador até você baixar o projeto privado.</small>
  </div>
  <div class="mostruario" aria-hidden="true"><div class="encadernado"><div class="volume">
@@ -24,6 +25,14 @@
   <span class="chapeu" id="origem"></span>
   <h1 id="nomeLivro"></h1>
   <p id="resumo"></p>
+  <details id="roteiroVale" hidden>
+   <summary>Como conferir uma descoberta</summary>
+   <ol>
+    <li>Busque <strong>Joannes</strong> na prévia e abra João do Vale. Confira a fonte do casamento de 1907. Duas grafias do mesmo ato contam uma vez. Aqui você lê uma transcrição.</li>
+    <li>Busque <strong>Eva</strong>. Abra a ficha e confira por que a maternidade de Luzia continua em aberto.</li>
+    <li>Troque de edição e confira a pessoa no centro da árvore. A ficha completa aparece na privada.</li>
+   </ol>
+  </details>
   <div class="botoes"><button class="contorno" id="editar">Editar dados</button><button class="contorno" id="pesquisar">Pesquisa</button><button class="contorno" id="conferir">Conferir arquivos</button><button class="contorno" id="assistente">Assistente</button><button class="contorno" id="anterior" hidden>Versão anterior</button></div>
   <button class="link" id="ampliar">Ampliar prévia ↗</button><div id="mudancas" role="status" tabindex="-1"></div>
   <div id="verificarCopia" class="botoes" hidden>
@@ -33,6 +42,7 @@
   </div><div id="pendencias" role="status"></div>
   <fieldset><legend>Quem vai ler?</legend><label><input type="radio" name="publico" value="familia" checked> Família</label><label><input type="radio" name="publico" value="privado"> Somente eu</label></fieldset>
   <p id="escopo"></p>
+  <label id="opcaoTempo"><input type="checkbox" id="tempo"> Incluir cronologia e perguntas com fontes</label>
   <div id="mensagens"></div>
   <label class="revisao"><input type="checkbox" id="revisao"> <span id="revisaoTexto"></span></label>
   <button class="principal" id="gerar" disabled>Gerar edição familiar</button>

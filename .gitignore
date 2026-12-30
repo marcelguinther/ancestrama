@@ -68,3 +68,4 @@
 !/.github/workflows/previa-v4.yml
 !/.gitattributes
 !/v4/test/avaliacao-skill.md
+!/.github/ISSUE_TEMPLATE/sugerir-fonte.yml

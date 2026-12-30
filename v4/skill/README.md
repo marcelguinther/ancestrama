@@ -1,4 +1,4 @@
-# Ancestrama 4.1.0
+# Ancestrama 4.3.0
 
 **A Ancestrama é uma skill de genealogia para Claude e GPT.** Comece com uma certidão, um relato ou duas pessoas com o mesmo nome. Peça ao assistente que mostre o que cada fonte comprova, onde conferir a leitura e qual documento ajudaria a resolver a dúvida.
 
@@ -6,11 +6,31 @@
 
 ## Usar a skill
 
-Na pasta `ancestrama/` extraída de `ancestrama-skill-4.1.0.zip`, abra as [instruções](SKILL.md) e a [amostra fictícia](exemplo/familia.json). Os links locais deste guia pressupõem essa pasta. Se já tem um assistente com acesso à skill, experimente este pedido.
+Na pasta `ancestrama/` extraída de `ancestrama-skill-4.3.0.zip`, abra as [instruções](../../SKILL.md). Os links deste guia pressupõem essa pasta. Você pode começar na conversa sem abrir a oficina.
 
-> Use apenas a família fictícia do Vale em `exemplo/familia.json`, sem consultar a internet. Por que João e Joannes estão na mesma ficha? Luzia era a mãe de Eva? Cite as fontes, explique o que ainda é incerto e indique o próximo documento a procurar.
+Escolha o ponto de partida e copie um pedido. Antes de anexar algo, cubra dados de pessoas vivas e use só o trecho que tem autorização para mostrar.
 
-A leitura do casamento de 1907, livro B, folha 17, traz Joannes na margem e João na assinatura. Há um único ato, sem imagem do original na amostra. Duas vizinhas tinham o nome Luzia Ribeiro. Uma inicial deixa a filiação como pista. O nascimento de Eva pode identificar os avós, o endereço e o declarante.
+| O que tenho | Pedido para adaptar |
+|---|---|
+| Só uma lembrança | Minha avó dizia que o pai dela chegou de navio. Não sei o ano nem o porto. Por onde começo? |
+| Tenho uma certidão | Quem aparece como mãe neste trecho? Transcreva a linha, marque o que estiver ilegível e explique o que dá para concluir. |
+| Tenho uma árvore | Minha árvore liga Eva a Luzia. Pode conferir a fonte desse vínculo e deixar uma nota curta para eu retomar? |
+
+Se o assistente não abrir um link, cole o trecho ou anexe um recorte autorizado. Se tiver só uma referência, diga o que sabe sobre o livro, a folha ou o ato.
+
+### Experimente sem enviar documentos
+
+Copie o pedido abaixo. Ele já contém os dados necessários da [família fictícia do Vale](../../exemplo/familia.json).
+
+> Use só este exemplo fictício, sem internet. Na leitura do casamento de 1907, livro B, folha 17, o noivo assina João e outra pessoa escreve Joannes na margem. A família diz que Luzia era mãe de Eva. Só uma inicial coincide e duas vizinhas se chamavam Luzia Ribeiro. Por que as duas grafias estão na mesma ficha? Qual Luzia era a mãe? Deixe uma nota para retomar.
+
+**Uma resposta possível**
+
+Segundo a leitura do casamento de 1907 (livro B, folha 17), João assinou e outra mão escreveu Joannes na margem. É um único ato. A amostra não inclui a imagem, e a grafia de nascimento continua em aberto. A inicial não distingue as duas Luzias.
+
+**Nota para retomar** · Só o relato e uma inicial ligam Eva a Luzia. Guarde o vínculo como pista. Procure o nascimento de Eva e compare os avós maternos, o endereço e o declarante com o que se sabe das duas famílias.
+
+### Onde usar a skill
 
 | Onde você pesquisa | Como começar |
 |---|---|
@@ -31,7 +51,9 @@ A leitura do casamento de 1907, livro B, folha 17, traz Joannes na margem e Joã
 
 ## Oficina offline
 
-1. Localize [Ancestrama.html](Ancestrama.html) no pacote extraído. Se você baixou só o HTML, confira a versão e, quando disponível, a soma em `SHA256.txt`.
+**Novo em 4.3** · Na oficina, marque **Incluir cronologia e perguntas com fontes** antes de revisar a prévia. Abra **Sumário → Ver cronologia e perguntas** no leitor. Os ramos vêm dos capítulos. O PDF acrescenta até três perguntas sobre pessoas diferentes com fonte e página, quando houver dados em aberto com referência. Confira se a pergunta e a fonte fazem sentido para o público escolhido. Essa opção é da sessão e fica desativada em perfis aprovados. No celular, use **Ler nomes** na árvore para aproximar a pessoa central e **Enquadrar** para voltar.
+
+1. Localize [Ancestrama.html](../README.md#começar-sem-terminal) no pacote extraído. Se você baixou só o HTML, confira a versão e, quando disponível, a soma em `SHA256.txt`.
 2. Abra o HTML em um navegador com JavaScript. Se aparecer só uma prévia, use **Abrir com** e escolha o navegador. A oficina funciona offline, sem terminal, conta ou assistente. **Como usar** abre a ajuda.
 3. Para conhecer a oficina antes de começar, escolha **Experimentar com a família do Vale**. A demonstração já vem no arquivo. Volte a **Início** para criar seu próprio projeto.
 
@@ -43,6 +65,10 @@ A leitura do casamento de 1907, livro B, folha 17, traz Joannes na margem e Joã
 2. Para continuar uma pesquisa, escolha **Abrir projeto → Escolher arquivos ou ZIP** e abra o ZIP privado. Se usar uma pasta de projeto, selecione uma cópia só dessa família. Todos os arquivos selecionados podem entrar no ZIP. Preserve originais e versões em uma pasta privada fora da skill.
 3. **Não há gravação automática.** Use **Salvar projeto privado → Baixar projeto privado**. Se o navegador bloquear o download, escolha **Tentar baixar de novo** para receber o mesmo arquivo. Em **Conferir ZIP baixado**, selecione a cópia e aguarde a confirmação de que ela é idêntica. Se houver edições sem conferência, a oficina pede confirmação ao sair. Confira também a [retomada](referencias/14-projeto.md) reabrindo o ZIP.
 4. Em **Quem vai ler?**, escolha **Família** ou **Somente eu**. Revise cada edição antes de marcar a caixa de revisão. Gere a edição e escolha **Par em ZIP**. Confira os arquivos extraídos em **Conferir arquivos**, no mesmo navegador e público. Na edição familiar, revise texto livre, fotos, legendas, links, dados incorporados ao HTML e o PDF. Mesmo sem o nome, alguns detalhes podem identificar alguém.
+
+**Se a árvore está em GEDCOM**, escolha **Importar GEDCOM**. A oficina aceita um [subconjunto dos formatos 5.5.1 e 7 em UTF-8](referencias/gedcom.md). Revise os avisos e escolha a pessoa inicial. A importação cria um projeto privado novo, sem mesclar árvores. Guarde o original e confira o que ficou de fora. Os vínculos começam como pistas.
+
+A [cobertura de fontes por afirmação](referencias/dados.md) ajuda a localizar o que falta conferir. Uma referência cadastrada, por si só, não comprova o parentesco.
 
 Reserve uma pasta para cada tipo de download. Os nomes abaixo são os sugeridos pela oficina.
 
@@ -115,11 +141,11 @@ O JSON do rascunho admite até 104 MiB no total, com até 64 MiB para a matriz e
 
 Abra o ZIP privado salvo e escolha **Assistente**. Selecione a fonte `livro-1907`. Forneça apenas o localizador (`onde`) e a leitura (`lido`). Autorize a correção somente de `lido`. Pergunte “Reformule a leitura distinguindo a margem da assinatura”. Em **Conferir contexto**, verifique os dois campos fornecidos, o único campo autorizado, a pergunta e os identificadores. Guarde o comprovante do recorte na sua máquina, sem enviá-lo. Em **Fonte para leitura cega**, use uma pergunta neutra. Confira a ausência de valores da ficha, do ID original e da imagem.
 
-Com um assistente autorizado, indique as [instruções desta cópia](SKILL.md) e forneça só o primeiro contexto fictício. Peça uma [proposta JSON](referencias/assistente.md). Na oficina, confira a resposta com o comprovante local. Compare **Revisar proposta → Conferir diferenças** com o recorte. Verifique se uma tentativa de mudar `onde` é recusada. A pessoa responsável revisa a mudança de `lido`. A ficha só deve mudar após **Aplicar proposta**. Salve outra cópia e tente reutilizar a resposta anterior. A revisão antiga deve ser recusada.
+Com um assistente autorizado, indique as [instruções desta cópia](../../SKILL.md) e forneça só o primeiro contexto fictício. Peça uma [proposta JSON](referencias/assistente.md). Na oficina, confira a resposta com o comprovante local. Compare **Revisar proposta → Conferir diferenças** com o recorte. Verifique se uma tentativa de mudar `onde` é recusada. A pessoa responsável revisa a mudança de `lido`. A ficha só deve mudar após **Aplicar proposta**. Salve outra cópia e tente reutilizar a resposta anterior. A revisão antiga deve ser recusada.
 
 ## Seleção automática
 
-Use um ambiente de teste em que **Ancestrama 4.1.0** já apareça como única versão de `ancestrama`. A oficina sozinha funciona sem assistente. Abrir o HTML, extrair o ZIP ou pedir ao assistente que siga o guia não demonstra seleção automática.
+Use um ambiente de teste em que **Ancestrama 4.3.0** já apareça como única versão de `ancestrama`. A oficina sozinha funciona sem assistente. Abrir o HTML, extrair o ZIP ou pedir ao assistente que siga o guia não demonstra seleção automática.
 
 Envie um pedido por sessão nova, sem mencionar a skill, mostrar a tabela ou carregar os guias. Todos os casos são fictícios. Registre em separado o pedido, o idioma, o assistente e a versão, a skill observada e o resultado da resposta. Se o cliente não mostrar qual skill usou ou houver conflito de versões, mantenha o acionamento como **pendente**.
 
@@ -233,6 +259,6 @@ Se houver exposição de dados, perda de versão, troca de público ou alteraç�
 
 ## Revisão de licenças
 
-Antes de distribuir, confira **Como usar → Autoria e licenças**, [licença](LICENSE), [créditos](AVISOS.md), [Barlow](modelo/OFL.txt), [Arimo](licencas/Arimo.LICENSE), [fflate](licencas/fflate.LICENSE), [PDFKit](licencas/pdfkit.LICENSE), [SVG-to-PDFKit](licencas/svg.LICENSE) e [PDF.js](licencas/pdfjs.LICENSE). Consulte os [avisos complementares](licencas/componentes.LICENSE). Revise também dependências indiretas, fontes transformadas, mapa, imagens e avisos nos arquivos gerados. A presença de avisos não conclui essa revisão.
+Antes de distribuir, confira **Como usar → Autoria e licenças**, [licença](../../LICENSE), [créditos](../../AVISOS.md), [Barlow](../../modelo/OFL.txt), [Arimo](../vendor/Arimo.LICENSE), [fflate](../vendor/fflate.LICENSE), [PDFKit](../vendor/pdfkit.LICENSE), [SVG-to-PDFKit](../vendor/svg.LICENSE) e [PDF.js](../vendor/pdfjs.LICENSE). Consulte os [avisos complementares](../vendor/componentes.LICENSE). Revise também dependências indiretas, fontes transformadas, mapa, imagens e avisos nos arquivos gerados. A presença de avisos não conclui essa revisão.
 
 </details>

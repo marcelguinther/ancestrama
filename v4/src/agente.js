@@ -118,6 +118,7 @@
       alvo[campo] = depois;
     }
     exigir(diferencas.length, 'A proposta não altera a ficha.');
+    Nucleo.reabrirAfirmacoes(projeto.dados, dados);
     dados = Nucleo.preservarNomesReservados(projeto.dados, dados);
     const { erros, avisos } = Nucleo.conferir(dados);
     exigir(!erros.length, erros.join('\n'));

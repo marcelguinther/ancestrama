@@ -6,6 +6,16 @@
 2. Em **Pesquisa → Diário**, consulte lugar e ano. Leia também notas, inventários e evidências. Reabra um teste já coberto se mudou o método, o alcance ou a evidência disponível.
 3. Em **Pesquisa → Campanhas**, retome a pergunta pelo objetivo ou escolha **Criar campanha…**. Informe tema, pergunta, local, período e ramo. Se houver mais de um assunto, marque as opções de **Combinar com outros temas**. Confira as etapas e use **Planejar campanha** para abrir a nova fila na sessão. Anote na retomada qual pergunta ela atende. Sem arquivos, mantenha a mesma lógica em uma tabela na conversa.
 
+## Diário por intervalo
+
+Em **Pesquisa → Diário → Anotar uma busca realizada**, descreva a fonte e o método em **O que foi consultado**. Abra **Cobertura por intervalo (opcional)** para indicar a unidade, as imagens vistas e bloqueadas, as lacunas e o ponto de retomada. Use a unidade para identificar acervo, livro e reprodução. Para imagens numeradas, informe o total quando conhecido. Registros anteriores sem esses dados aparecem com cobertura por intervalo desconhecida.
+
+No exemplo fictício do Livro B2, informe cinco imagens no total, `1,2,4` em **Imagens vistas** e `3` em **Imagens bloqueadas**. Ao registrar, o diário sugere tentar a imagem 5 e buscar uma cópia alternativa da imagem 3. O livro continua em aberto. Ao relatar a nova consulta, registre as imagens examinadas nessa rodada. O diário considera a cobertura numérica anterior da mesma consulta e unidade ao sugerir a retomada. Anote lacunas conhecidas e preencha o ponto de retomada manualmente quando a numeração for por fólios ou quando houver um próximo teste mais informativo.
+
+Selecione **Negativo no recorte conferido** somente quando um controle positivo demonstrar que o mesmo acervo e método permitem encontrar um registro comparável. Preencha **Controle positivo** e **Escopo efetivamente conferido** com os localizadores. Limite a conclusão às imagens examinadas. Se o diário identificar a mesma consulta, indique em **Justificativa da repetição** a informação nova, a revisão ou a condição de acesso que motivou a repetição.
+
+Na API local, `Memoria.registrar(projeto, 'busca', campos)` aceita `unidade`, `total_imagens`, `imagens_vistas`, `imagens_bloqueadas`, `lacunas`, `retomada`, `escopo`, `resultado` e `justificativa_repeticao` além dos campos usuais. `resultado: 'negativo'` exige `controle` e `escopo`. A função devolve as alterações do JSONL no caminho do diário indicado pelo manifesto. Salve o ZIP privado para conservar o histórico e consulte o diário ao reabri-lo.
+
 ## Adaptar o plano
 
 O desenho inicial deixa as buscas independentes disponíveis depois da revisão do acervo. A fila descreve o que pode ser pesquisado. Confira o acesso autorizado e só registre o que foi consultado. Antes de registrar qualquer conclusão, especifique a pergunta exata, a pessoa, o localizador, o canal real e os vínculos lógicos. Se houver vários ramos, use campanhas distintas ou IDs únicos na mesma fila.

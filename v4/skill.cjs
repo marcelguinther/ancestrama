@@ -16,7 +16,7 @@ const { zipSync, unzipSync } = require('./vendor/fflate.js');
 
 // O mesmo JS do navegador com escopo próprio, sem instalar globais no processo do agente.
 function adaptador() {
-  const modulos = ['Verificar', 'Nucleo', 'Perfil', 'Projeto', 'Busca', 'Nomes', 'Memoria', 'Campanhas', 'Reconciliar', 'Agente'];
+  const modulos = ['Verificar', 'Nucleo', 'Perfil', 'Projeto', 'Busca', 'Nomes', 'Memoria', 'Campanhas', 'Reconciliar', 'Agente', 'Gedcom'];
   return [
     "'use strict';",
     "const fflate = require('./fflate.cjs');",
@@ -29,6 +29,22 @@ function adaptador() {
   ].join('\n');
 }
 
+// Na fonte, a oficina e o adaptador são gerados pela bancada.
+// No ZIP os links apontam diretamente para os arquivos prontos.
+function guiaInstalado(nome) {
+  const texto = ler('skill/' + nome).toString();
+  const ajustado = nome.startsWith('referencias/') ? texto
+    .replaceAll('](../../../referencias/', '](')
+    .replaceAll('](../../../exemplo/', '](../exemplo/')
+    .replaceAll('](../../../DESIGN.md)', '](../DESIGN.md)')
+    .replaceAll('](../../README.md#começar-sem-terminal)', '](../Ancestrama.html)')
+    .replaceAll('](../../skill.cjs)', '](../scripts/adaptador.cjs)') : texto
+    .replaceAll('](../../', '](')
+    .replaceAll('](../vendor/', '](licencas/')
+    .replaceAll('](../README.md#começar-sem-terminal)', '](Ancestrama.html)');
+  return Buffer.from(ajustado);
+}
+
 function empacotar() {
   const files = {};
   const incluir = (destino, bytes) => { files['ancestrama/' + destino] = Buffer.from(bytes) };
@@ -39,10 +55,10 @@ function empacotar() {
   incluir('agents/openai.yaml', ler('../agents/openai.yaml'));
   // A entrada única da raiz usa caminhos do repositório. A cópia instalada funciona offline.
   incluir('SKILL.md', Buffer.from(ler('../SKILL.md').toString().replaceAll('](v4/skill/', '](')));
-  for (const nome of ['README.md', 'README.en.md']) incluir(nome, ler('skill/' + nome));
-  for (const guia of ['11-operacao', '12-investigacao', '13-reconciliacao', '14-projeto', '15-entrega', 'busca', 'dados', 'assistente']) {
+  for (const nome of ['README.md', 'README.en.md']) incluir(nome, guiaInstalado(nome));
+  for (const guia of ['11-operacao', '12-investigacao', '13-reconciliacao', '14-projeto', '15-entrega', 'busca', 'dados', 'assistente', 'gedcom']) {
     const nome = 'referencias/' + guia + '.md';
-    incluir(nome, ler('skill/' + nome));
+    incluir(nome, guiaInstalado(nome));
   }
   incluir('scripts/adaptador.cjs', adaptador());
   incluir('scripts/entregar.cjs', ler('entregar.cjs'));
@@ -63,10 +79,10 @@ function empacotar() {
   }
   return zip;
 }
-module.exports = { adaptador, empacotar };
+module.exports = { adaptador, empacotar, guiaInstalado };
 if (require.main === module) {
   const zip = empacotar();
-  const destino = 'dist/ancestrama-skill-4.1.0.zip';
+  const destino = 'dist/ancestrama-skill-4.3.0.zip';
   fs.writeFileSync(path.join(__dirname, destino), zip);
   console.log(destino + ' · ' + zip.length + ' bytes');
 }

@@ -10,6 +10,7 @@
     'possivel', 'possível', 'tradução', 'equivalente',
   ];
   const camposCompostos = new Set([
+    'afirmacoes',
     'pessoas', 'lugares', 'documentos', 'livro', 'capa', 'nasc', 'morte', 'origemMapa',
     'ligacao_pai', 'ligacao_mae', 'origem', 'nome_paralelo', 'fatos', 'grafias',
     'foto', 'imagem', 'comparar', 'link', 'diagrama',
@@ -346,6 +347,113 @@
     }
   }
 
+  // Um evento pode reunir afirmações de forças diferentes. O papel de uma
+  // citação é local à afirmação e não é deduzido do texto ou da contagem.
+  const forte = nivel => nivel === 'provado' || nivel === 'certo';
+  function* alvos(p) {
+    for (const chave of camposInformante) if (objeto(p[chave])) yield [chave, p[chave]];
+    for (const [i, f] of lista(p.fatos).entries()) if (objeto(f)) yield ['fatos[' + i + ']', f];
+  }
+  function conferirAfirmacoes(gente, erros, avisos, projecao) {
+    for (const p of gente.values()) for (const [campo, ev] of alvos(p)) {
+      if (!tem(ev, 'afirmacoes')) continue;
+      const onde = p.id + ' · ' + campo;
+      if (!Array.isArray(ev.afirmacoes) || !ev.afirmacoes.length) {
+        erros.push(onde + ' exige uma lista não vazia de afirmações.');
+        continue;
+      }
+      const usados = new Set();
+      for (const a of ev.afirmacoes) {
+        const tipos = campo.startsWith('ligacao_') ? ['vinculo'] : ['data', 'local', 'fato'];
+        if (!objeto(a) || !tipos.includes(a.campo) || usados.has(a.campo) ||
+            !textoValido(a.texto) || !niveis.includes(a.nivel) || !Array.isArray(a.citacoes) ||
+            !textoValido(a.motivo) || ['rever','revisado_circulacao'].some(k=>tem(a,k)&&typeof a[k]!=='boolean') ||
+            (a.rever && (forte(a.nivel)||a.revisado_circulacao)) || (tem(a,'proximo') && !textoValido(a.proximo))) {
+          erros.push(onde + ' · confira campo único, conclusão, nível, motivo e citações.');
+          continue;
+        }
+        usados.add(a.campo);
+        const origens = new Set();
+        let apoio = false;
+        for (const c of a.citacoes) {
+          if (!objeto(c) || !lista(ev.docs).includes(c.doc) ||
+              !['apoio','contraria','contexto'].includes(c.papel) ||
+              !['trecho','localizador'].every(k => textoValido(c[k])) || (!projecao && !textoValido(c.origem)) ||
+              (tem(c,'informante') && !textoValido(c.informante))) {
+            erros.push(onde + ' · citação inválida. Selecione a fonte também no evento ou vínculo e indique papel, trecho, localizador e origem.');
+            continue;
+          }
+          if (c.papel === 'apoio') {
+            apoio = true;
+            const origem = chaveReservada(c.origem || c.doc);
+            if (origens.has(origem)) avisos.push(onde + ' · reproduções da mesma origem contam uma vez.');
+            origens.add(origem);
+          }
+        }
+        if (forte(a.nivel) && !apoio) erros.push(onde + ' · uma conclusão confirmada exige citação de apoio.');
+        if (forte(ev.nivel) && !forte(a.nivel)) erros.push(onde + ' · o nível geral não pode confirmar uma afirmação ainda em aberto.');
+      }
+    }
+  }
+
+  function projetarAfirmacoes(ev, citaveis) {
+    const completas = lista(ev.afirmacoes);
+    const perdeu = lista(ev.docs).some(id => !citaveis.has(id));
+    const visiveis = [];
+    for (const a of completas) {
+      // Excertos e sínteses só circulam após revisão. Dados sobre informante,
+      // origem e notas de trabalho ficam exclusivamente na matriz privada.
+      if (!publico(a) || a.revisado_circulacao !== true || a.rever === true) continue;
+      const citacoes = a.citacoes.filter(c => publico(c) && citaveis.has(c.doc));
+      if (citacoes.length !== a.citacoes.length) continue;
+      const item = {campo:a.campo, texto:a.texto, nivel:a.nivel, motivo:a.motivo,
+        citacoes:citacoes.map(({doc,papel,trecho,localizador}) => ({doc,papel,trecho,localizador}))};
+      if (a.proximo) item.proximo = a.proximo;
+      visiveis.push(item);
+    }
+    if (visiveis.length) ev.afirmacoes = visiveis;
+    else delete ev.afirmacoes;
+    const integral = visiveis.length && visiveis.length === completas.length &&
+      visiveis.every(a => forte(a.nivel) && a.citacoes.some(c => c.papel === 'apoio'));
+    // Em registros antigos não há indicação de qual referência era favorável.
+    if (perdeu) delete ev.porque;
+    if (forte(ev.nivel) && !integral && (perdeu || completas.length)) {
+      ev.nivel = 'pista';
+      delete ev.porque;
+    }
+  }
+
+  function reabrirAfirmacoes(antes, depois) {
+    const originais = new Map(lista(antes.documentos).map(d => [d.id,d]));
+    const mudou = new Set(lista(depois.documentos).filter(d => {
+      const antigo = originais.get(d.id);
+      return antigo && ['titulo','onde','lido','transcricao','explicacao','informantes','imagem','link','acervo','pais_nome','credito'].some(k =>
+        JSON.stringify(antigo[k]) !== JSON.stringify(d[k]));
+    }).map(d => d.id));
+    const pessoas = new Map(antes.pessoas.map(p => [p.id,p]));
+    for (const p of depois.pessoas) for (const [chave, ev] of alvos(p)) {
+      const anterior = pessoas.get(p.id);
+      const velho = anterior && new Map(alvos(anterior)).get(chave);
+      function alterada(a) {
+        if (lista(a.citacoes).some(c => mudou.has(c.doc))) return true;
+        if (!lista(velho?.afirmacoes).some(x => x.campo === a.campo)) return false;
+        if (a.campo === 'vinculo') {
+          const lado = chave.slice('ligacao_'.length);
+          return p[lado] !== anterior[lado];
+        }
+        const campos = a.campo === 'data' ? ['ano','texto'] :
+          a.campo === 'local' ? ['lugar'] : ['tipo','ano','texto','lugar'];
+        return campos.some(k => velho[k] !== ev[k]);
+      }
+      for (const a of lista(ev.afirmacoes)) if (alterada(a)) {
+        a.rever = true;
+        delete a.revisado_circulacao;
+        if (forte(a.nivel)) a.nivel = 'pista';
+        if (forte(ev.nivel)) ev.nivel = 'pista';
+      }
+    }
+  }
+
   function conferir(dados) {
     const erros = [];
     const avisos = [];
@@ -367,20 +475,22 @@
     conferirPessoas(gente, obras, erros, avisos);
     conferirInformantes(gente, obras, erros, avisos);
     conferirEstruturas(dados, gente, erros);
+    conferirAfirmacoes(gente, erros, avisos, dados.edicao === 'Familiar');
     return { erros, avisos };
   }
 
   function reservado(pessoa) {
     if (pessoa.reservado || !publico(pessoa)) return true;
     if (tem(pessoa, 'vivo')) return pessoa.vivo !== false;
-    const firme = evento => evento?.nivel == null || ['certo', 'provado'].includes(evento.nivel);
+    const firme = evento => (evento?.nivel == null || forte(evento.nivel)) &&
+      lista(evento?.afirmacoes).every(a => forte(a.nivel) && !a.rever);
     const anoValido = ano => Number.isInteger(ano) && ano > 0;
     const { nasc, morte } = pessoa;
     const anoAtual = new Date().getFullYear();
     const historico = firme(nasc) && anoValido(nasc?.ano) && nasc.ano <= anoAtual - 110;
     const obito = objeto(morte) && firme(morte) && (
       (anoValido(morte.ano) && morte.ano <= anoAtual) || textoValido(morte.lugar) ||
-      textoValido(morte.texto) || lista(morte.docs).some(textoValido)
+      (forte(morte.nivel) && textoValido(morte.texto)) || lista(morte.docs).some(textoValido)
     );
     return !(textoValido(pessoa.evidencia_historica) || obito || historico);
   }
@@ -438,15 +548,16 @@
       for (const chave of ['nasc', 'morte', 'origemMapa', 'ligacao_pai', 'ligacao_mae', 'origem', 'nome_paralelo']) {
         if (tem(ficha, chave) && (!preenchido(ficha[chave]) || !publico(ficha[chave]))) delete ficha[chave];
       }
+      for (const [,ev] of alvos(ficha)) projetarAfirmacoes(ev, citaveis);
       for (const lado of lados) {
-        if (tem(ficha, `ligacao_${lado}`)) limitar(ficha[`ligacao_${lado}`], 'nivel docs porque');
+        if (tem(ficha, `ligacao_${lado}`)) limitar(ficha[`ligacao_${lado}`], 'nivel docs porque afirmacoes');
       }
       if (tem(ficha, 'origem')) limitar(ficha.origem, 'codigo nota docs');
       if (tem(ficha, 'nome_paralelo')) limitar(ficha.nome_paralelo, 'nome tipo docs rotulo');
       if (tem(ficha, 'fatos')) ficha.fatos = ficha.fatos.filter(publico);
       const fatos = ['nasc', 'morte', 'origemMapa'].filter(chave => tem(ficha, chave)).map(chave => ficha[chave]);
       for (const fato of [...fatos, ...lista(ficha.fatos)]) {
-        limitar(fato, fato === ficha.origemMapa ? 'ano lugar texto docs' : 'ano lugar texto docs nivel');
+        limitar(fato, fato === ficha.origemMapa ? 'ano lugar texto docs' : 'ano lugar texto docs nivel afirmacoes');
         if (!locais.has(fato.lugar)) delete fato.lugar;
       }
       if (tem(ficha, 'grafias')) {
@@ -622,7 +733,27 @@
       if (reservado(pessoa)) for (const nome of nomesDaFicha(pessoa)) nomes.add(nome);
     }
     for (const nome of nomes) if (contem(nome)) {
-      throw new Error('Nome reservado em texto livre. Revise a cópia de circulação.');
+      // Só posições e rótulos conhecidos. O diagnóstico nunca reproduz nomes,
+      // valores, IDs, chaves livres ou o caminho do arquivo privado.
+      const campos = ['nome','resumo','titulo','texto','legenda','nasc','morte','fatos','duvidas',
+        'ligacao_pai','ligacao_mae','grafias','outros_nomes','lido','transcricao','explicacao',
+        'credito','onde','link','nota','imagem','foto','referencia','pais_nome','acervo','intro'];
+      const chave = ' ' + chaveReservada(nome) + ' ';
+      function localizar() {
+        for (const grupo of ['pessoas','livro','documentos','lugares','grupos']) {
+          for (const [i,item] of lista(dados[grupo]).entries()) {
+            for (const campo of campos) {
+              const valor = item?.[campo];
+              if (!valor || (['imagem','foto'].includes(campo) && typeof valor === 'string')) continue;
+              const texto = typeof valor === 'string' ? valor : JSON.stringify(valor,(k,v)=>k==='src'?undefined:v);
+              if ((' ' + chaveReservada(texto) + ' ').includes(chave))
+                return ' Confira no recorte familiar · ' + grupo + ' · item ' + (i+1) + ' · ' + campo + '.';
+            }
+          }
+        }
+        return '';
+      }
+      throw new Error('Nome reservado em texto livre. Revise a cópia de circulação.' + localizar());
     }
   }
 
@@ -656,12 +787,31 @@
     const { erros, avisos } = conferir(dados);
     if (erros.length) throw new Error(erros.join('\n'));
     const copia = JSON.parse(JSON.stringify(dados));
-    if (!privado) avisos.push(proteger(copia));
+    if (!privado) {
+      avisos.push(proteger(copia));
+      const obras = new Set(copia.documentos.map(d => d.id));
+      for (const p of dados.pessoas) {
+        if (reservado(p)) continue;
+        for (const [campo,ev] of alvos(p)) {
+          if (forte(ev.nivel) && lista(ev.docs).some(d => obras.has(d)) && lista(ev.docs).some(d => !obras.has(d)))
+            avisos.push(p.id + ' · ' + campo + ' · reveja o apoio e o texto após a retirada de fontes.');
+        }
+      }
+      // Diagnóstico privado. Não alterar nem repetir o conteúdo do texto.
+      for (const grupo of ['pessoas','documentos','livro']) copia[grupo].forEach((obj,i) => {
+        for (const [campo,valor] of Object.entries(obj)) {
+          if (['foto','imagem','comparar','diagrama'].includes(campo)) continue;
+          const texto = typeof valor === 'string' ? valor : JSON.stringify(valor);
+          if (texto?.includes('@') && /[a-z0-9_.+-]{1,80}@[a-z0-9_.-]{1,180}\.[a-z]{2,}/i.test(texto))
+            avisos.push(grupo + ' · item ' + (i+1) + ' · ' + campo + ' · confira possível e-mail antes de circular.');
+        }
+      });
+    }
     delete copia[historicoNomes];
     copia.edicao = privado ? 'Privada' : 'Familiar';
     derivarRotulos(copia);
     return { dados: copia, avisos };
   }
 
-  global.Nucleo = Object.freeze({ conferir, preparar, conferirNomes, preservarNomesReservados, reservado });
+  global.Nucleo = Object.freeze({ conferir, preparar, reabrirAfirmacoes, conferirNomes, preservarNomesReservados, reservado });
 })(globalThis);

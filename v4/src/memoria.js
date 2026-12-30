@@ -5,6 +5,9 @@
   const dec = new TextDecoder('utf-8', { fatal: true });
   const marca = '<!-- ancestrama:indice-v1 -->';
   const marcas = [marca, '<!-- genealogia-com-fontes:indice-v1 -->', '<!-- genealogia-autonoma:indice-v1 -->'];
+  const contextoBusca = ['lugar', 'tipo', 'anos', 'leu', 'quem'];
+  const camposCobertura = ['unidade', 'total_imagens', 'imagens_vistas', 'imagens_bloqueadas',
+    'lacunas', 'retomada', 'escopo'];
   const notas = {
     "README.md": "# Projeto privado de genealogia\n\nComece pela [retomada](RETOMADA.md). [Decisões](DECISOES.md) · [Próximos testes](PENDENCIAS.md) · [Entregas](ENTREGAS.md)\n\n[Base e cobertura](indices/RESUMO.md) · [Pessoas](indices/PESSOAS.md) · [Fontes](indices/FONTES.md) · [Grafias](indices/GRAFIAS.md) · [Campanhas](indices/CAMPANHAS.md)\n",
     "RETOMADA.md": "# Retomada\n\n## Pergunta atual e ramo\n\n## Última conclusão e fontes\n\n## Divergências que mudam a resposta\n\n## Próxima consulta e condição de parada\n\n## Preferências e limites da família\n",
@@ -51,6 +54,10 @@
 
   function adicionar(projeto, nome, registro) {
     ler(projeto, nome); // Recusar a alteração se o histórico já estiver ilegível.
+    return anexar(projeto, nome, registro);
+  }
+
+  function anexar(projeto, nome, registro) {
     exigir(objeto(registro), 'Informe um registro para o diário.');
     const anterior = projeto.arquivos.get(nome) || new Uint8Array();
     const separador = anterior.length && anterior.at(-1) !== 10 ? '\n' : '';
@@ -61,10 +68,117 @@
     return saida;
   }
 
+  function intervalosNumericos(valor) {
+    if (!valor) return [];
+    const intervalos = [];
+    for (const trecho of String(valor).split(/[,;]/)) {
+      const partes = /^\s*(\d+)(?:\s*[-–—]\s*(\d+))?\s*$/.exec(trecho);
+      if (!partes) return null;
+      const inicio = Number(partes[1]), fim = Number(partes[2] ?? partes[1]);
+      if (inicio < 1 || inicio > fim || !Number.isSafeInteger(fim)) return null;
+      intervalos.push([inicio, fim]);
+    }
+    return agruparIntervalos(intervalos);
+  }
+
+  function agruparIntervalos(intervalos) {
+    intervalos.sort(([a], [b]) => a - b);
+    const uniao = [];
+    for (const [inicio, fim] of intervalos) {
+      const anterior = uniao.at(-1);
+      if (anterior && inicio - anterior[1] <= 1) anterior[1] = Math.max(anterior[1], fim);
+      else uniao.push([inicio, fim]);
+    }
+    return uniao;
+  }
+
+  function primeiraBloqueada(vistas, bloqueadas) {
+    let i = 0;
+    for (const [inicio, fim] of bloqueadas) {
+      while (vistas[i] && vistas[i][1] < inicio) i++;
+      const vista = vistas[i];
+      if (!vista || vista[0] > inicio) return inicio;
+      if (vista[1] < fim) return vista[1] + 1;
+    }
+    return null;
+  }
+
+  function retomadaNumerica(registro, anteriores) {
+    const { imagens_vistas, imagens_bloqueadas, total_imagens } = registro;
+    if (!imagens_vistas && !imagens_bloqueadas && !total_imagens) return '';
+    const vistasAgora = intervalosNumericos(imagens_vistas), bloqueadasAgora = intervalosNumericos(imagens_bloqueadas);
+    if (!vistasAgora || !bloqueadasAgora) return '';
+    const total = total_imagens ?? anteriores.findLast(item => Number.isSafeInteger(item.total_imagens))?.total_imagens;
+    const historico = anteriores.filter(item => !total || !item.total_imagens || item.total_imagens === total);
+    const reunir = (chave, atuais) => agruparIntervalos([...atuais, ...historico.flatMap(item => intervalosNumericos(item[chave]) ?? [])]);
+    const vistas = reunir('imagens_vistas', vistasAgora), bloqueadas = reunir('imagens_bloqueadas', bloqueadasAgora);
+    const intervalos = [...vistas, ...bloqueadas].sort(([a], [b]) => a - b);
+    const ultima = Math.max(vistas.at(-1)?.[1] || 0, bloqueadas.at(-1)?.[1] || 0);
+    if (total && ultima > total) return '';
+    let proxima = total ? 1 : (intervalos[0]?.[0] ?? 1);
+    for (const [inicio, fim] of intervalos) {
+      if (inicio > proxima) break;
+      proxima = Math.max(proxima, fim + 1);
+    }
+    const passos = [];
+    if (Number.isSafeInteger(proxima) && (!total || proxima <= total)) {
+      const ressalva = !total && proxima > ultima ? ' se houver' : '';
+      passos.push('Tentar imagem ' + proxima + ressalva + '.');
+    }
+    const bloqueio = primeiraBloqueada(vistas, bloqueadas);
+    if (bloqueio !== null) passos.push('Buscar cópia alternativa para a imagem ' + bloqueio + '.');
+    return passos.join(' ');
+  }
+
+  const normalizar = valor => Busca.limpar(String(valor ?? ''));
+
+  function chaveConsulta(item) {
+    return JSON.stringify([...contextoBusca, 'unidade'].map(chave => normalizar(item[chave])));
+  }
+
+  function chaveImagens(item) {
+    return JSON.stringify(['imagens_vistas', 'imagens_bloqueadas'].map(chave =>
+      intervalosNumericos(item[chave]) ?? normalizar(item[chave])));
+  }
+
+  function preencherCobertura(registro, campos, anteriores) {
+    const extras = [...camposCobertura, 'justificativa_repeticao'];
+    for (const chave of extras) {
+      const valor = campos[chave];
+      if (valor == null || valor === '') continue;
+      exigir(typeof valor === 'string' || Number.isFinite(valor), 'Confira o campo ' + chave + ' do diário.');
+      const texto = String(valor).trim();
+      if (texto) registro[chave] = texto;
+    }
+    if (registro.total_imagens) {
+      const total = Number(registro.total_imagens);
+      exigir(/^\d+$/.test(registro.total_imagens) && Number.isSafeInteger(total) && total > 0,
+        'Informe um total de imagens inteiro e positivo.');
+      registro.total_imagens = total;
+    }
+    if (normalizar(campos.resultado) === 'negativo' || /^negativo(?: |$)/.test(Busca.limpar(registro.achou))) {
+      exigir(typeof campos.controle === 'string' && campos.controle.trim(),
+        'Negativo exige controle positivo no mesmo acervo e método.');
+      exigir(registro.escopo, 'Informe o escopo efetivamente conferido para registrar o negativo.');
+      registro.resultado = 'negativo';
+    }
+    const consulta = chaveConsulta(registro);
+    const coincidentes = anteriores.filter(item => chaveConsulta(item) === consulta);
+    if (!registro.justificativa_repeticao) {
+      const imagens = chaveImagens(registro);
+      exigir(!coincidentes.some(item => chaveImagens(item) === imagens),
+        'Essa busca já foi registrada. Informe uma justificativa para repetir a consulta.');
+    }
+    if (!registro.retomada) {
+      const sugestao = retomadaNumerica(registro, registro.unidade ? coincidentes : []);
+      if (sugestao) registro.retomada = sugestao;
+    }
+  }
+
   function registrar(projeto, tipo, campos) {
     exigir((tipo === 'busca' || tipo === 'pagina') && objeto(campos), 'Informe uma busca ou página.');
     const busca = tipo === 'busca';
-    const chaves = busca ? ['lugar', 'tipo', 'anos', 'leu', 'quem', 'achou'] : ['livro', 'numero', 'texto'];
+    const chaves = busca ? [...contextoBusca, 'achou'] : ['livro', 'numero', 'texto'];
     const hoje = new Date();
     const dia = [hoje.getFullYear(), hoje.getMonth() + 1, hoje.getDate()].map(x => String(x).padStart(2, '0')).join('-');
     const registro = { dia };
@@ -74,9 +188,16 @@
         'Preencha o campo ' + chave + ' do diário.');
       registro[chave] = String(valor);
     }
-    if (busca) registro.controle = campos.controle == null ? null : String(campos.controle);
     const nome = pasta(projeto) + (busca ? 'buscas.jsonl' : 'paginas.jsonl');
-    return new Map([[nome, adicionar(projeto, nome, registro)]]);
+    const anteriores = ler(projeto, nome);
+    if (busca) {
+      registro.controle = campos.controle == null ? null : String(campos.controle);
+      // Chamadas anteriores ao diário por intervalo mantêm o contrato sem os campos novos.
+      if ([...camposCobertura, 'resultado', 'justificativa_repeticao'].some(chave => Object.hasOwn(campos, chave))) {
+        preencherCobertura(registro, campos, anteriores);
+      }
+    }
+    return new Map([[nome, anexar(projeto, nome, registro)]]);
   }
 
   function consultar(projeto, lugar, ano = null) {

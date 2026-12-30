@@ -207,6 +207,24 @@
   cancelar.hidden = true;
   const out = el(box, 'section', '', 'detalhes');
  }
+ const rotulosIntervalo = {
+  unidade: 'Unidade consultada', total_imagens: 'Total de imagens', imagens_vistas: 'Imagens vistas',
+  imagens_bloqueadas: 'Imagens bloqueadas', lacunas: 'Lacunas', retomada: 'Ponto de retomada',
+ };
+ const rotulosBusca = {
+  ...rotulosIntervalo, resultado: 'Classificação do resultado', controle: 'Controle positivo',
+  escopo: 'Escopo efetivamente conferido', justificativa_repeticao: 'Justificativa da repetição',
+ };
+ function exibirDiario(out, item) {
+  const registro = el(out, 'article');
+  const resumo = Object.entries(item).filter(([chave, valor]) => valor && !Object.hasOwn(rotulosBusca, chave));
+  el(registro, 'p', resumo.map(([, valor]) => valor).join(' · '));
+  if (Object.hasOwn(item, 'leu') && !['imagens_vistas', 'imagens_bloqueadas', 'lacunas', 'retomada', 'escopo']
+   .some(chave => item[chave])) el(registro, 'small', 'Cobertura por intervalo desconhecida.');
+  for (const [chave, rotulo] of Object.entries(rotulosBusca)) {
+   if (item[chave]) el(registro, 'p', rotulo + ' · ' + item[chave]);
+  }
+ }
  function diario(box){
   const tipo=campo(box,'Atividade','consulta','select',[['consulta','Consultar registros'],['busca','Anotar uma busca realizada'],['pagina','Transcrever uma página']]);
   const area=el(box,'div','','detalhes');
@@ -217,12 +235,25 @@
     botao(area,'Consultar diário',()=>{
      const itens=Memoria.consultar(projetoAtivo(),termo.value,ano.value);
      out.replaceChildren();el(out,'h3',itens.length+' registros');
-     for(const item of itens)el(out,'p',Object.values(item).filter(Boolean).join(' · '));
+     for(const item of itens)exibirDiario(out,item);
     },'principal');
     const out=el(area,'div','','detalhes');
    }else{
-    const labels=tipo.value==='busca'?{lugar:'Local',tipo:'Tipo de documento',anos:'Período',leu:'O que foi consultado',quem:'Pessoa procurada',achou:'Resultado',controle:'Controle (opcional)'}:{livro:'Livro',numero:'Página',texto:'Transcrição'};
+    const busca=tipo.value==='busca';
+    const labels=busca?{lugar:'Local',tipo:'Tipo de documento',anos:'Período',leu:'O que foi consultado',quem:'Pessoa procurada',achou:'Resultado'}:{livro:'Livro',numero:'Página',texto:'Transcrição'};
     for(const [k,t] of Object.entries(labels))campos[k]=campo(area,t,'',k==='texto'?'textarea':'text');
+    if (busca) {
+     campos.resultado=campo(area,rotulosBusca.resultado,'','select',[['','Relato livre'],['negativo','Negativo no recorte conferido']]);
+     campos.controle=campo(area,rotulosBusca.controle);
+     campos.escopo=campo(area,rotulosBusca.escopo);
+     const cobertura=opcoes(area,'Cobertura por intervalo (opcional)');
+     el(cobertura,'small','Informe imagens como 1–2, 4. Em listas numéricas, o diário pode sugerir onde retomar.');
+     for (const [chave, rotulo] of Object.entries(rotulosIntervalo)) {
+      campos[chave]=campo(cobertura,rotulo,'',chave==='total_imagens'?'number':'text');
+     }
+     campos.total_imagens.min='1';
+     campos.justificativa_repeticao=campo(area,rotulosBusca.justificativa_repeticao);
+    }
     botao(area,'Registrar no diário',()=>{
      registrar(Memoria.registrar(projetoAtivo(),tipo.value,Object.fromEntries(Object.entries(campos).map(([k,v])=>[k,v.value]))));
      painel('Diário');boas();

@@ -1,24 +1,47 @@
-# Ancestrama 4.1.0
+# Ancestrama 4.3.0
 
 **Ancestrama is a genealogy skill for Claude and GPT.** Start with a question about an ancestor, compare records or pick up an existing family history project. You can turn your findings into an interactive family tree and a PDF book with sources.
 
-[**Download the 4.1.0 skill (ZIP)**](https://github.com/marcelguinther/ancestrama/releases/download/v4.1.0/ancestrama-skill-4.1.0.zip) · [Português](README.md) · [Get started](#get-started) · [Sample book](exemplo/familia-do-vale.pdf) · [Offline workshop](#offline-workshop)
-
-**Did João and Joannes refer to the same person?** In the [fictional do Vale family](exemplo/familia.json), the supplied reading of a 1907 marriage record gives *Joannes* in the margin and *João* in the signature. Both spellings come from a single entry in book B, folio 17. The sample contains a reading without a scan of the original. The spelling at birth remains unknown.
+[Download the 4.3.0 skill](https://github.com/marcelguinther/ancestrama/releases/download/v4.3.0/ancestrama-skill-4.3.0.zip) · [Português](README.md) · [Get started](#get-started) · [Sample book](exemplo/familia-do-vale.pdf) · [Offline workshop](#offline-workshop)
 
 ## Get started
 
-Choose [where to use the skill](#use-an-assistant), then try the request below with the fictional sample. In a chat, provide the [instructions](SKILL.md) and attach the sample or paste the relevant excerpts.
+**Try the [offline workshop](https://github.com/marcelguinther/ancestrama/releases/download/v4.3.0/Ancestrama.html)** with the fictional Vale family. Search for Joannes, inspect the marriage record and see why two women could fit the same initial on Eva’s file.
 
-> Use only the fictional do Vale family in `exemplo/familia.json` and stay offline. Why do João and Joannes appear in the same profile? Was Luzia Eva’s mother? Cite your sources, explain what remains uncertain and suggest a record that could resolve the question.
+The [Brazilian research guide](referencias/fontes-brasil.md) covers twelve sources, including parish boundaries, immigration and records of enslaved and freed people. [Import a GEDCOM](v4/skill/referencias/gedcom.md) to review possible namesakes and preserve the original. The [research log](v4/skill/referencias/11-operacao.md) tracks images you checked, could not open or still need to read.
 
-**What should you look for in the answer?** Two neighbors shared the name Luzia Ribeiro. A matching initial leaves Eva’s parentage uncertain. Look for Eva’s birth record and compare the grandparents, address and informant to distinguish the two candidates.
+
+Start a conversation with [an assistant](#use-an-assistant). The workshop is optional. You can investigate a question without building a tree or preparing a book.
+
+### Questions to try
+
+Pick a starting point and adapt a request. Before attaching anything, cover details that identify living people and share only the excerpt you have permission to show.
+
+| What I have | Request to adapt |
+|---|---|
+| Just a memory | My grandmother said her father arrived by ship. I don’t know the year or the port. Where do I start? |
+| I have a certificate | Who is named as the mother in this excerpt? Transcribe the line, mark anything you can’t read and explain what the wording establishes. |
+| I have a family tree | My tree links Eva to Luzia. Can you check the source for that relationship and leave a short note so I can pick up where we left off? |
+
+If the assistant can’t open a link, paste the text or attach an excerpt you have permission to share. If all you have is a reference, give any details you know about the book, folio or entry.
+
+### Try it without sharing documents
+
+Copy the request below. It includes everything you need from the [fictional do Vale family](exemplo/familia.json).
+
+> Stay offline and use only this fictional example. A reading of the 1907 marriage entry in book B, folio 17, says the groom signed João and someone else wrote Joannes in the margin. The family says Luzia was Eva’s mother. Only an initial matches and two neighbors were named Luzia Ribeiro. Why are both spellings in the same profile? Which Luzia was Eva’s mother? Leave a note for next time.
+
+**One possible answer**
+
+According to the reading of the 1907 marriage entry (book B, folio 17), João signed his name and another hand wrote Joannes in the margin. Both spellings come from one entry. The sample includes no scan, and the spelling at birth is still unknown. The initial alone can’t distinguish the two women named Luzia.
+
+**Note for next time** · A family story and a matching initial link Eva to Luzia. Keep that relationship as a lead. Look for Eva’s birth record and compare the maternal grandparents, address and informant with what’s known about both families.
 
 ## Use an assistant
 
-[**Download the 4.1.0 skill**](https://github.com/marcelguinther/ancestrama/releases/download/v4.1.0/ancestrama-skill-4.1.0.zip) and check the [release notes](https://github.com/marcelguinther/ancestrama/releases/tag/v4.1.0). The ZIP contains one `ancestrama/` folder with instructions, guides, sample data, scripts and the optional offline workshop. For local clients, keep `SKILL.md` directly inside `ancestrama/`.
+[Download the ZIP](https://github.com/marcelguinther/ancestrama/releases/download/v4.3.0/ancestrama-skill-4.3.0.zip) and choose your assistant below. The file `ancestrama-skill-4.3.0.zip` contains one `ancestrama/` folder with instructions, guides, sample data, scripts and the optional offline workshop. For local clients, keep `SKILL.md` directly inside that folder.
 
-Start your research in the conversation. If you use 4.0, keep the original private ZIP and open a copy in the 4.1 workshop. To apply a previous suggestion, create a fresh excerpt and select which fields the assistant may change. [Proposal review guide in Portuguese](v4/skill/referencias/assistente.md).
+If you use an earlier version, keep the original private ZIP and open a copy in the workshop. To apply a previous suggestion, create a fresh excerpt and select which fields the assistant may change. [Proposal review guide in Portuguese](v4/skill/referencias/assistente.md).
 
 | Where you work | How to start |
 |---|---|
@@ -30,12 +53,6 @@ Start your research in the conversation. If you use 4.0, keep the original priva
 **Manual context.** Point the assistant to the folder and ask it to follow `SKILL.md`. In a text-only chat, paste the instructions and relevant excerpts. You can do this without installing the skill. To test automatic selection, ask the question in a new session without mentioning the skill. Only mark it as selected if the client shows which skill it used.
 
 Reading images, opening files, searching online archives and running scripts depend on the tools and permissions available in your environment. Check that the assistant identifies the sources it actually consulted. Share only the necessary material you have permission to share.
-
-### Questions to try
-
-- **Read a record.** Transcribe the part about the bride’s parents. Mark uncertain words and distinguish the text from your interpretation.
-- **Check an identity.** Could both records describe the same man? Compare ages, addresses and witnesses. Look for evidence against the match.
-- **Prepare a book.** Tell my grandparents’ story in short chapters with sources. Create a PDF and an interactive family tree, and flag anything to review before sharing.
 
 ## From research to a book
 
@@ -65,7 +82,13 @@ To find the marriage entry, look up `livro-1907` under **Fontes da pesquisa** (R
 
 ## Offline workshop
 
-Open the package’s `Ancestrama.html` in a desktop browser. The workshop runs without a terminal, an account or an AI assistant. Its controls are in Portuguese. Choose **Experimentar com a família do Vale** to try the demo. Search for **Joannes** and open the marriage source. Choose **Começar uma pesquisa** for a new project or **Abrir projeto** to resume from a private ZIP, a folder with `genealogia.json` or an Ancestrama JSON dataset and its attachments. Direct GEDCOM import is unavailable.
+**New in 4.3** · In the workshop, select **Incluir cronologia e perguntas com fontes** before reviewing your preview. Open **Sumário → Ver cronologia e perguntas** in the reader. Branches come from the book’s chapters. The PDF can include up to three questions linked to source pages, one per person. Review the result for each audience. This session option is disabled for approved editorial profiles. On narrow screens, **Ler nomes** zooms in on the tree and **Enquadrar** restores the full view.
+
+Open the package’s `Ancestrama.html` in a desktop browser. The workshop runs without a terminal, an account or an AI assistant. Its controls are in Portuguese. Choose **Experimentar com a família do Vale** to try the demo. Search for **Joannes** and open the marriage source. Choose **Começar uma pesquisa** for a new project or **Abrir projeto** to resume from a private ZIP, a folder with `genealogia.json` or an Ancestrama JSON dataset and its attachments.
+
+**If your tree is in GEDCOM**, choose **Importar GEDCOM**. The workshop imports a [subset of versions 5.5.1 and 7 in UTF-8](v4/skill/referencias/gedcom.md). Review the warnings and choose the starting person. The import creates a new private project without merging trees. Keep the original and review anything left out. Imported relationships start as leads.
+
+[Source coverage for each claim](v4/skill/referencias/dados.md) helps you spot gaps. A citation alone can’t establish a relationship.
 
 **Save before closing.** Choose **Salvar projeto privado → Baixar projeto privado**. Select **Conferir ZIP baixado** and choose your saved copy to check that it matches. Reopen it under **Abrir projeto**. See the [English guide](v4/skill/README.en.md). User acceptance testing and testing on physical phones and tablets are still pending.
 
@@ -93,3 +116,7 @@ With Node.js 24, run `node v4/build.cjs` followed by `node v4/skill.cjs` at the 
 ## License
 
 Ancestrama uses the [MIT License](LICENSE). Keep the [third-party notices](AVISOS.md) when redistributing it.
+
+## Suggest a source
+
+Use the [public contribution form](https://github.com/marcelguinther/ancestrama/issues/new?template=sugerir-fonte.yml) to propose an archive, a correction or a research method. Include institutional links and fictional examples only. Suggestions are reviewed before inclusion.

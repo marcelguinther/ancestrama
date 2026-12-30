@@ -1,6 +1,6 @@
 # Contrato de dados da edição 3
 
-A [amostra completa](../exemplo/familia.json) funciona sem consulta externa. Use UTF-8. A raiz do JSON contém titulo, raiz, pessoas, documentos, lugares, livro e capa opcional. Use IDs curtos, opacos e sem dados pessoais. Uma base mínima pode começar assim.
+A [amostra completa](../../../exemplo/familia.json) funciona sem consulta externa. Use UTF-8. A raiz do JSON contém titulo, raiz, pessoas, documentos, lugares, livro e capa opcional. Use IDs curtos, opacos e sem dados pessoais. Uma base mínima pode começar assim.
 
 ```json
 {"raiz":"p1","pessoas":[{"id":"p1","nome":"Pessoa de exemplo","vivo":true}]}
@@ -23,13 +23,35 @@ Use provado para ligação sustentada por documento citado, familia para relato,
 
 Uma ligação `certo` exige pelo menos um documento existente em `docs` ou uma justificativa não vazia em `porque`. Sem isso, cite a fonte, explique a confirmação ou reduza o nível antes de gerar. Se o documento listar pessoas e não incluir filho nem ascendente, confira o aviso. O verificador confere referências, sem julgar o mérito da justificativa ou o teor do ato. Por exemplo, o casamento dos pais pode listar o pai sem provar a filiação do filho.
 
-Na circulação, uma ligação `provado` ou `certo` que perder todos os documentos citados vira `pista`. Se restar uma fonte ou se a confirmação sempre dependeu só da justificativa, mantém o nível. Revise o texto de `porque`, que pode mencionar a fonte retirada.
+Na edição familiar, ao retirar qualquer documento de uma ligação ou evento, a oficina omite `porque` e reduz `provado` ou `certo` a `pista`, salvo quando as afirmações revistas permanecem integralmente sustentadas por citações visíveis. Na matriz privada, confira a razão da retirada e reavalie a prova antes de compartilhar.
 
 ### Certeza de um evento
 
 Em `nasc`, `morte` ou cada item de `fatos`, o campo opcional `nivel` aceita os mesmos cinco valores das ligações. Ele vale para o evento inteiro. Se a data e o local tiverem forças distintas, registre o nível mais fraco e explique a diferença em `texto`. Só classifique com fundamento na fonte. Sem o campo, a ficha permanece sem rótulo. Não preencha bases antigas em massa.
 
-Para `provado`, cite a fonte em `docs`. Para `certo`, cite a fonte ou explique a confirmação em `texto`. Se a edição familiar retirar todas as fontes de um evento antes documentado como `provado` ou `certo`, a ficha exibirá “Pista”. Uma confirmação apoiada somente em texto mantém o nível. A edição integral conserva os dados. A classificação não se aplica a `origemMapa`.
+Para `provado`, cite a fonte em `docs`. Para `certo`, cite a fonte ou explique a confirmação em `texto`. Uma confirmação apoiada somente em texto mantém o nível. A edição integral conserva os dados. A classificação não se aplica a `origemMapa`.
+
+### Por que sabemos disso?
+
+Em `nasc`, `morte`, cada fato e cada ligação, a lista opcional `afirmacoes` identifica o que cada trecho sustenta. Em uma ligação use `vinculo`. Em um evento, use `data`, `local` ou `fato`, uma vez por campo. Exemplo de nascimento fictício com uma data documentada e um lugar incerto, com o documento `b` cadastrado na matriz.
+
+```json
+{
+  "ano": 1891, "nivel": "pista", "docs": ["b"],
+  "afirmacoes": [
+    {"campo": "data", "texto": "6 de maio de 1891", "nivel": "provado",
+     "motivo": "O termo identifica a pessoa e dá a data completa.",
+     "citacoes": [{"doc":"b", "papel":"apoio", "origem":"ato-18",
+       "trecho":"nascida a seis de maio de 1891", "localizador":"Livro 2, folha 18"}]},
+    {"campo":"local", "texto":"Vale", "nivel":"pista", "citacoes":[],
+     "motivo":"Só se conhece a residência.", "proximo":"Conferir a naturalidade no casamento."}
+  ]
+}
+```
+
+Inclua cada `doc` em `docs`. Registre o papel como `apoio`, `contraria` ou `contexto`. Use a mesma `origem` nas reproduções do mesmo ato. Registre o `informante` se conhecido. Explique a objeção em `motivo`. Uma confirmação exige apoio, e a quantidade de cópias jamais aumenta a certeza. O nível geral deve respeitar as dúvidas restantes.
+
+Marque `revisado_circulacao: true` somente após conferir a conclusão, a justificativa, o próximo passo e todos os trechos. A família só recebe uma afirmação revista com todas as citações permitidas. Origem e informante das citações ficam na matriz. O editor e as propostas reabrem leituras afetadas quando a fonte ou o dado correspondente muda. Reveja as marcadas com `rever: true`, compare a versão anterior e registre o motivo da nova conclusão. Se editar JSON à mão, faça essa revisão explicitamente. A ficha do leitor e o PDF exibem as afirmações permitidas com seus localizadores.
 
 ### Quem deu a informação
 
@@ -59,7 +81,7 @@ O mapa usa contornos terrestres de [Natural Earth, escala 1:110 milhões](https:
 
 ## Circulação
 
-Marque vivo como booleano. Sem indicação, a ferramenta reserva pessoas sem morte, evidência histórica ou nascimento há pelo menos 110 anos. Uma morte ou idade marcada como pista, provável ou relato familiar, sozinha, não libera a ficha. Confira exceções manualmente. Indique o fundamento em evidencia_historica. Exclua da cópia familiar qualquer dado não destinado ao público. Documentos ligados a pessoas reservadas saem da edição, inclusive por citação na ficha ou no vínculo com o ascendente reservado. Lugares citados só em dados reservados também saem. Todos os arquivos locais de imagem devem ficar sob a pasta do JSON. Formatos aceitos incluem JPEG, PNG, GIF e WebP. Só marque revisado_circulacao após avaliar a imagem inteira, metadados e destino dos links. O filtro da edição familiar seleciona os campos previstos no modelo e remove metadados extras das fichas. Use `privado: true` em uma pessoa que precise de reserva, ou em documentos, capítulos, lugares e fatos que devam sair. Confira todos os campos de texto e locais, inclusive os dados de terceiros que possam estar neles. Não use a pasta da skill como acervo.
+Marque vivo como booleano. Sem indicação, a ferramenta reserva pessoas sem morte, evidência histórica ou nascimento há pelo menos 110 anos. Um texto de óbito sem confirmação explícita, sozinho, mantém a reserva. Uma morte ou idade marcada como pista, provável ou relato familiar, sozinha, não libera a ficha. Confira exceções manualmente. Indique o fundamento em evidencia_historica. Exclua da cópia familiar qualquer dado não destinado ao público. Documentos ligados a pessoas reservadas saem da edição, inclusive por citação na ficha ou no vínculo com o ascendente reservado. Lugares citados só em dados reservados também saem. Todos os arquivos locais de imagem devem ficar sob a pasta do JSON. Formatos aceitos incluem JPEG, PNG, GIF e WebP. Só marque revisado_circulacao após avaliar a imagem inteira, metadados e destino dos links. O filtro da edição familiar seleciona os campos previstos no modelo e remove metadados extras das fichas. Use `privado: true` em uma pessoa que precise de reserva, ou em documentos, capítulos, lugares e fatos que devam sair. Confira todos os campos de texto e locais, inclusive os dados de terceiros que possam estar neles. Não use a pasta da skill como acervo.
 
 ## Conferência local
 

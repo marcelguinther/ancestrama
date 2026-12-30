@@ -390,3 +390,78 @@ test('quebras invisíveis no nome da matriz têm interpretação independente', 
   base.documentos[0].titulo = 'Iara do Valente';
   assert.doesNotThrow(() => preparar(base));
 });
+
+test('óbito apenas em texto sem nível não libera a ficha recente nem grafias antigas', () => {
+  const ano = new Date().getFullYear();
+  const ficha = {
+    id: 'recente', nome: 'Lívia da Névoa', nasc: { ano: ano - 29 },
+    morte: { texto: 'Talvez tenha falecido. Há uma homônima no índice.' },
+    grafias: [{ nome: 'Olívia do Orvalho', tipo: 'documentado', doc: 'registro' }],
+  };
+  const base = {
+    raiz: ficha.id, pessoas: [ficha],
+    documentos: [{ id: 'registro', titulo: 'Folha particular' }],
+  };
+  const antes = structuredClone(base);
+  const familiar = preparar(base).dados;
+  assert.deepEqual(familiar.pessoas, [{ id: 'reservado-1', nome: 'Pessoa reservada' }]);
+  assert.deepEqual(familiar.documentos, []);
+  assert.deepEqual(pessoa(preparar(base, true).dados, ficha.id).morte, ficha.morte);
+  assert.deepEqual(base, antes);
+
+  const depois = structuredClone(base);
+  depois.pessoas[0].grafias = [];
+  const atualizada = Nucleo.preservarNomesReservados(base, depois);
+  assert.deepEqual(atualizada.grafias_reservadas_anteriores, ['Olívia do Orvalho']);
+  atualizada.titulo = 'Histórias de Olivia do Orvalho';
+  assert.throws(() => preparar(atualizada), /nome reservado/i);
+});
+
+test('distingue texto sem nível de óbito confirmado e fundamento histórico independente', () => {
+  const ano = new Date().getFullYear();
+  const recente = { ano: ano - 30 };
+  const incerto = { texto: 'Anotação sem confirmação.' };
+  for (const [nasc, morte, protege] of [
+    [recente, incerto, true],
+    [recente, { texto: 'A folha registra o óbito.' }, true],
+    [recente, { texto: 'A folha registra o óbito.', nivel: 'certo' }, false],
+    [recente, { docs: ['d'], nivel: 'provado' }, false],
+    [recente, { ano: ano - 1 }, false],
+    [recente, { docs: ['d'] }, false],
+    [{ ano: ano - 109 }, incerto, true],
+    [{ ano: ano - 110 }, incerto, false],
+    [{ ano: ano - 110, nivel: 'provavel' }, incerto, true],
+  ]) {
+    const ficha = { id: 'prova', nome: 'Lua da Serra', nasc, morte };
+    const base = { raiz: ficha.id, pessoas: [ficha], documentos: [{ id: 'd', titulo: 'Termo fictício' }] };
+    assert.equal(preparar(base).dados.raiz, protege ? 'reservado-1' : ficha.id, JSON.stringify(ficha));
+    assert.deepEqual(preparar(base, true).dados.pessoas, [ficha]);
+  }
+});
+
+test('trata o nome e a grafia de pessoa com óbito incerto como reservados em texto e link', () => {
+  const pessoa = {
+    id: 's', nome: 'Sol da Névoa', nasc: { ano: 2001 }, morte: { texto: 'Óbito não confirmado.' },
+    grafias: [{ nome: 'Soledade da Serra', doc: 'a', tipo: 'registro' }],
+  };
+  for (const termo of ['Sol da Névoa', 'Soledade da Serra']) {
+    for (const campo of ['transcricao', 'link']) {
+      const valor = campo === 'link' ? 'https://example.invalid/?q=' + encodeURIComponent(termo) : termo;
+      const fonte = { id: 'b', titulo: 'Folha de circulação', revisado_circulacao: true, [campo]: valor };
+      const base = { raiz: pessoa.id, pessoas: [pessoa], documentos: [{ id: 'a', titulo: 'Índice' }, fonte] };
+      assert.throws(() => preparar(base), /nome reservado/i, campo);
+      assert.equal(documento(preparar(base, true).dados, 'b')[campo], valor);
+    }
+  }
+});
+
+test('localiza o campo de circulação sem reproduzir nome, ID ou o texto', () => {
+  const dados={raiz:'pk',pessoas:[{id:'pk',nome:'Ada do Vale',vivo:false},
+    {id:'id-sigiloso',nome:'Rosa Reservada',vivo:true}],
+    livro:[{titulo:'Exemplo',texto:['Amostra de Rosa Reservada em texto.']}]};
+  assert.throws(()=>Nucleo.preparar(dados,false), erro=>{
+    assert.match(erro.message,/livro · item 1 · texto/);
+    assert.doesNotMatch(erro.message,/Rosa|id-sigiloso|Amostra/);
+    return true;
+  });
+});

@@ -38,7 +38,7 @@ A pessoa responsável escolhe **Aplicar proposta** ou fecha o painel para descar
 
 ## Adaptador opcional
 
-Para ambientes CommonJS, [adaptador.cjs](../scripts/adaptador.cjs) expõe o núcleo de dados. A oficina funciona sem ele. O exemplo roda na pasta extraída da skill com Node 24, sem instalar módulos. Usa só a demonstração e devolve um contexto privado em memória.
+Para ambientes CommonJS, [adaptador.cjs](../../skill.cjs) expõe o núcleo de dados. A oficina funciona sem ele. O exemplo roda na pasta extraída da skill com Node 24, sem instalar módulos. Usa só a demonstração e devolve um contexto privado em memória.
 
 ```js
 const { Projeto, Nucleo, Busca, Agente } = require('./scripts/adaptador.cjs');

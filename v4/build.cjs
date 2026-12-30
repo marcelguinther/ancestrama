@@ -21,11 +21,35 @@ function substituir(texto,antes,depois){
 }
 let leitura=ler('../modelo/livro.js');
 for(const [a,b] of [
+ ["if(view==='livro')ler();","if(view==='cronologia'&&db.cronologia===true)abrirCronologia();else if(view==='livro')ler();"],
+ ["+(itens||'<p>Nenhuma ficha", `+(duvida&&db.cronologia===true?'<button class="link" data-aba="cronologia">Ver cronologia e perguntas →</button>':'')+(itens||'<p>Nenhuma ficha`],
+ ["(p.duvidas||[]).map", "provasDaFicha(p,print)+(p.duvidas||[]).map"],
+ ["const caderno=lidas.length", `for(const p of db.pessoas)for(const ev of [p.nasc,p.morte,p.ligacao_pai,p.ligacao_mae,...(p.fatos||[])])
+  {
+   if(db.cronologia===true)for(const id of ev?.docs||[])citadas.add(id);
+   for(const a of ev?.afirmacoes||[])for(const c of a.citacoes)citadas.add(c.doc);
+  }
+const caderno=lidas.length`],
+ ["+fichas+bibliografia()",`+fichas+(fichas?'':db.pessoas.map(p=>{
+  const texto=provasDaFicha(p,true);
+  return texto?'<section class="bloco"><h2>'+e(p.nome)+'</h2>'+texto+'</section>':'';
+ }).join(''))+bibliografia()+(db.cronologia===true?perguntasDaEdicao(true):'')`],
  ["lista.hidden=!s;$('#busca').setAttribute('aria-expanded',!!s);","lista.hidden=!s;$('#estadoBusca').textContent=s?(itens.length===1?'Um resultado':itens.length+' resultados')+' para '+$('#busca').value:'';"],
  ["for(const el of [$('#mais'),$('#busca')])el.setAttribute('aria-expanded','false');","$('#mais').setAttribute('aria-expanded','false');$('#estadoBusca').textContent='';"],
- ["aplicar(inicial,t.cx,t.cy);","if(view==='arvore')aplicar(fit());else aplicar(inicial,t.cx,t.cy);"],
+ ["aplicar(inicial,t.cx,t.cy);",`if(view==='arvore'){
+   aplicar(fit());
+   if(box.clientWidth<=430){
+    const lerNomes=document.createElement('button');
+    lerNomes.textContent='Ler nomes';lerNomes.className='lerNomes';
+    const ajuda=$('.guia');
+    ajuda.textContent+=' Após ampliar, arraste a árvore para ler os outros nomes.';
+    lerNomes.onclick=()=>aplicar(Math.max(1.1,fit()*1.65),t.cx,t.cy);
+    $('.comandos').prepend(lerNomes);
+   }
+  }else aplicar(inicial,t.cx,t.cy);`],
+ ["document.querySelectorAll('.comandos button')","document.querySelectorAll('.comandos button:not(.lerNomes)')"],
  ["+anexos+quadros(true)+poster","+anexos+quadros(true)+quadrosEditoriais(true)+poster"],
- ["+atalhos+(comGrafia.length?", "+atalhos+quadrosEditoriais()+(comGrafia.length?"],
+ ["+atalhos+(comGrafia.length?", "+atalhos+atalhoTempo()+quadrosEditoriais()+(comGrafia.length?"],
  ["e(g.flags.map(pais).join(''))","bandeirasEditoriais(g.flags)"],
  ["g.flags.map(pais).join('')","bandeirasEditoriais(g.flags)"],
  ["+atalhos+'</section>'","+atalhos+(i===0&&db.editorial?db.editorial.quadros.map((q,j)=>'<a class=\"entrada\" href=\"#quadro-'+j+'\">'+e(q.titulo)+'</a>').join(''):'')+'</section>'"]
@@ -34,7 +58,7 @@ const leitor=substituir(ler('../modelo/livro.html'),'aria-controls="achados" ari
  'aria-controls="achados"><span id="estadoBusca" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></span>');
 const modelo=preencher(leitor,{
  LICENCA:legal,CAPA:b64('../modelo/atlantico.jpg'),MAPA:ler('../modelo/terra.svg'),
- JS:leitura+'\n'+ler('src/editorial.js'),CSS:preencher(ler('../modelo/estilo.css'),{FONTE:b64('../modelo/titulo.woff2')})
+ JS:leitura+'\n'+ler('src/editorial.js')+'\n'+ler('src/provas-leitor.js')+'\n'+ler('src/cronologia.js'),CSS:preencher(ler('../modelo/estilo.css'),{FONTE:b64('../modelo/titulo.woff2')})+ler('src/cronologia.css')
 }).replace('</head>',()=>'<meta name="generator" content="Ancestrama"><link rel="icon" href="data:image/png;base64,'+b64('../assets/monograma.png')+'"><template id="avisos-leitor">'+avisosLeitor+'</template></head>')
 .replace('</body>',()=>script(ler('../modelo/atalhos.js'))+'</body>');
 if(modelo.split('@@BASE@@').length!==2)throw Error('Modelo sem marcador único');
@@ -57,8 +81,8 @@ const assets={legado,pdfjs,worker:ler("vendor/pdf.worker.min.mjs"),modelo,emisso
 const html=preencher(ler('src/index.html'),{
  CSS:preencher(ler('src/app.css'),{BARLOW:b64('../modelo/titulo.woff2')}), LOGO:b64('../assets/monograma.png'),CAPA:b64('../modelo/atlantico.jpg'),BARLOW:b64('../modelo/titulo.woff2'),
  SCRIPTS:kit+[ler('vendor/fflate.js'),'window.RECURSOS='+json(assets),
-  'RECURSOS.emissor=document.getElementById("kitPDF").outerHTML+document.getElementById("fontesPDF").outerHTML+RECURSOS.emissor;',...['verificar','perfil','projeto','nucleo','projecao','reconciliar','extrair','metadados','livro','busca','nomes','memoria','campanhas','app','editor','pesquisa','auditoria','agente','acervo','legado-editorial','recompor','atualizar','radial','enxerto','paginacao','fotos','acabamento','inclusoes','capitulos','leitor-miolo','montagem','rascunho','revisao-rascunho','revisao-inclusoes','revisao-miolo','revisao-arvore','arquivo'].map(x=>ler('src/'+x+'.js'))].map(script).join('\n')
+  'RECURSOS.emissor=document.getElementById("kitPDF").outerHTML+document.getElementById("fontesPDF").outerHTML+RECURSOS.emissor;',...['verificar','perfil','projeto','nucleo','gedcom','projecao','reconciliar','extrair','metadados','livro','busca','nomes','memoria','campanhas','app','editor','pesquisa','auditoria','agente','acervo','legado-editorial','recompor','atualizar','radial','enxerto','paginacao','fotos','acabamento','inclusoes','capitulos','leitor-miolo','montagem','rascunho','revisao-rascunho','revisao-inclusoes','revisao-miolo','revisao-arvore','arquivo'].map(x=>ler('src/'+x+'.js'))].map(script).join('\n')
 });
 fs.mkdirSync('dist',{recursive:true});
 fs.writeFileSync('dist/Ancestrama.html',html);
-console.log('Ancestrama 4.1.0 · '+Buffer.byteLength(html)+' bytes');
+console.log('Ancestrama 4.3.0 · '+Buffer.byteLength(html)+' bytes');

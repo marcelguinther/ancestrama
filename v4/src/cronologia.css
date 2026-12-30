@@ -1,0 +1,13 @@
+
+@media screen {
+ .tempo{overflow-wrap:anywhere}
+ .tempo select{font:inherit;max-width:100%;background:white;color:var(--texto);border:1px solid #547280;border-radius:6px;padding:8px}
+ .tempo ol{padding:0 0 0 10px;list-style:none}
+ .tempo li{position:relative;border-left:2px solid #a6ced0;padding:0 12px 24px 18px}
+ .tempo li::before{content:"";position:absolute;top:.3em;left:-7px;width:12px;height:12px;border-radius:50%;background:#00685f}
+ .tempo button,.tempo li b{color:#00574f}
+ .tempo button{text-decoration:underline;min-height:40px;max-width:100%;overflow-wrap:anywhere}
+ .tempo li p{margin:0 0 6px}
+ .comandos button.lerNomes{width:54px;font-size:12px;line-height:1.2;font-weight:700;padding:3px;min-height:48px;overflow-wrap:normal;word-break:normal;text-decoration:none}
+ .comandos:has(.lerNomes) button{width:54px}
+}

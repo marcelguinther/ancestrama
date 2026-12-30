@@ -156,7 +156,7 @@
       arquivos.set(MANIFESTO, codificar({ versao: 1, base: bases[0], diario: 'diario' }));
     }
     const manifesto = lerJSON(arquivos, MANIFESTO);
-    exigir(manifesto?.versao === 1, 'Versão do manifesto genealogia.json incompatível.');
+    exigir((manifesto?.versao === 1 || (manifesto?.versao === 2 && manifesto.afirmacoes === 1)), 'Versão do manifesto genealogia.json incompatível.');
     const base = manifesto.base == null ? null : caminho(manifesto.base);
     caminho(manifesto.diario);
     exigir(base !== INDICE && base !== MANIFESTO && !arquivos.has(manifesto.diario), 'Confira os caminhos da base e do diário.');
@@ -333,6 +333,12 @@
       validarArquivos(arquivos);
     }
     const proximo = { ...manifesto, base, ancestrama4: revisao };
+    // Impede que clientes anteriores descartem a revisão de afirmações ao salvar.
+    if (dados.pessoas.some(p => [p.nasc, p.morte, p.ligacao_pai, p.ligacao_mae,
+      ...(p.fatos || [])].some(ev => ev?.afirmacoes?.length))) {
+      proximo.versao = 2;
+      proximo.afirmacoes = 1;
+    }
     arquivos.set(prefixo + 'manifesto.json', arquivos.get(MANIFESTO));
     arquivos.set(prefixo + 'indice.json', arquivos.get(INDICE) || codificar(indice));
     arquivos.delete(INDICE);

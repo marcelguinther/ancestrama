@@ -69,6 +69,15 @@
     for (const id of rever) {
       for (const filho of filhos.get(id) || []) rever.add(filho);
     }
+    const afirmacoes = [];
+    for (const p of depois.pessoas || []) {
+      const eventos = [['nasc',p.nasc],['morte',p.morte],['ligacao_pai',p.ligacao_pai],
+        ['ligacao_mae',p.ligacao_mae],...(p.fatos||[]).map((f,i)=>['fatos['+i+']',f])];
+      for (const [evento,ev] of eventos) for (const a of ev?.afirmacoes || []) {
+        if (a.rever || a.citacoes.some(c => docs.has(c.doc)))
+          afirmacoes.push({pessoa:p.id,evento,campo:a.campo});
+      }
+    }
     const capitulos = [];
     for (const [i, c] of (depois.livro || []).entries()) {
       if (contem(c.pessoas, rever) || contem(c.fontes, docs) ||
@@ -77,6 +86,7 @@
       }
     }
     return {
+      ...(afirmacoes.length ? {afirmacoes_a_rever:afirmacoes} : {}),
       alterados, caminhos_a_rever: ordenar(rever), capitulos_a_reler: capitulos,
       livro_mudou: !iguais(antes.livro ?? null, depois.livro ?? null),
     };

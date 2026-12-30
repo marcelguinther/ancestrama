@@ -3,35 +3,58 @@
 </h1>
 
 <p align="center">
-  <strong>Sua história, geração por geração.</strong><br>
-  Skill de genealogia para <strong>Claude e GPT</strong>. Investigue suas origens com fontes, da primeira pergunta ao livro da família.
+  <strong>De onde veio essa história da família?</strong><br>
+  Use a skill de genealogia para <strong>Claude e GPT</strong> para conferir o registro, comparar hipóteses e escolher o que compartilhar no livro da família.
 </p>
 
 <p align="center">
-  <a href="https://github.com/marcelguinther/ancestrama/releases/download/v4.1.0/ancestrama-skill-4.1.0.zip"><strong>Baixar a skill 4.1.0 (ZIP)</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/marcelguinther/ancestrama/releases/download/v4.3.0/ancestrama-skill-4.3.0.zip"><strong>Baixar a skill 4.3.0</strong></a> &nbsp;·&nbsp;
   <a href="README.en.md">English</a> &nbsp;·&nbsp;
   <a href="#como-começar"><strong>Como começar</strong></a> &nbsp;·&nbsp;
   <a href="exemplo/familia-do-vale.pdf">Livro de exemplo</a> &nbsp;·&nbsp;
   <a href="#oficina-offline">Oficina offline</a>
 </p>
 
-**João e Joannes eram a mesma pessoa?** Na [família fictícia do Vale](exemplo/familia.json), a leitura do casamento de 1907 traz *Joannes* na margem e *João* na assinatura. As duas grafias vêm do mesmo ato, livro B, folha 17. A amostra inclui a leitura, sem imagem do original. A grafia de nascimento continua em aberto.
-
-A Ancestrama orienta o assistente a comparar certidões, relatos e índices, distinguir homônimos e explicar o que cada registro comprova. Você pode começar com uma dúvida, retomar uma pesquisa ou reunir os resultados numa árvore interativa e num livro com fontes.
-
 ## Como começar
 
-Escolha [onde usar a skill](#usar-com-um-assistente) e experimente com os dados fictícios do pacote. Se o assistente já tem acesso à skill, faça o pedido abaixo. Em um chat, forneça as [instruções](SKILL.md) e anexe a amostra ou cole os trechos pertinentes.
+**Quer ver como funciona?** Abra a demonstração do Vale na [oficina offline](https://github.com/marcelguinther/ancestrama/releases/download/v4.3.0/Ancestrama.html). Procure Joannes na árvore e abra a fonte do casamento. Na ficha de Eva, descubra por que uma inicial ainda deixa duas candidatas à maternidade.
 
-> Use apenas a família fictícia do Vale em `exemplo/familia.json`, sem consultar a internet. Por que João e Joannes estão na mesma ficha? Luzia era a mãe de Eva? Cite as fontes, explique o que ainda é incerto e indique o próximo documento a procurar.
+- [Explore 12 fontes brasileiras](referencias/fontes-brasil.md#catálogo-piloto) para investigar mudanças de freguesia, imigração portuguesa e famílias de pessoas escravizadas ou libertas.
+- [Traga sua árvore GEDCOM](v4/skill/referencias/gedcom.md) para um projeto privado. Confira possíveis homônimos e guarde o original.
+- [Retome pelo diário](v4/skill/referencias/11-operacao.md) e marque as imagens lidas, bloqueadas ou por examinar.
 
-**O que conferir na resposta?** Duas vizinhas se chamavam Luzia Ribeiro. A inicial coincidente deixa a maternidade de Eva como hipótese. No registro de nascimento de Eva, procure também avós, endereço e declarante para distinguir as candidatas.
+
+Comece na conversa com um [assistente](#usar-com-um-assistente). A oficina é opcional. Você pode investigar uma dúvida sem montar uma árvore ou preparar um livro.
+
+### Três pedidos para a sua família
+
+Escolha o ponto de partida e copie um pedido. Antes de anexar algo, cubra dados de pessoas vivas e use só o trecho que tem autorização para mostrar.
+
+| O que tenho | Pedido para adaptar |
+|---|---|
+| Só uma lembrança | Minha avó dizia que o pai dela chegou de navio. Não sei o ano nem o porto. Por onde começo? |
+| Tenho uma certidão | Quem aparece como mãe neste trecho? Transcreva a linha, marque o que estiver ilegível e explique o que dá para concluir. |
+| Tenho uma árvore | Minha árvore liga Eva a Luzia. Pode conferir a fonte desse vínculo e deixar uma nota curta para eu retomar? |
+
+Se o assistente não abrir um link, cole o trecho ou anexe um recorte autorizado. Se tiver só uma referência, diga o que sabe sobre o livro, a folha ou o ato.
+
+### Experimente sem enviar documentos
+
+Copie o pedido abaixo. Ele já contém os dados necessários da [família fictícia do Vale](exemplo/familia.json).
+
+> Use só este exemplo fictício, sem internet. Na leitura do casamento de 1907, livro B, folha 17, o noivo assina João e outra pessoa escreve Joannes na margem. A família diz que Luzia era mãe de Eva. Só uma inicial coincide e duas vizinhas se chamavam Luzia Ribeiro. Por que as duas grafias estão na mesma ficha? Qual Luzia era a mãe? Deixe uma nota para retomar.
+
+**Uma resposta possível**
+
+Segundo a leitura do casamento de 1907 (livro B, folha 17), João assinou e outra mão escreveu Joannes na margem. É um único ato. A amostra não inclui a imagem, e a grafia de nascimento continua em aberto. A inicial não distingue as duas Luzias.
+
+**Nota para retomar** · Só o relato e uma inicial ligam Eva a Luzia. Guarde o vínculo como pista. Procure o nascimento de Eva e compare os avós maternos, o endereço e o declarante com o que se sabe das duas famílias.
 
 ## Usar com um assistente
 
-[**Baixe a skill 4.1.0**](https://github.com/marcelguinther/ancestrama/releases/download/v4.1.0/ancestrama-skill-4.1.0.zip) e confira as [notas da versão](https://github.com/marcelguinther/ancestrama/releases/tag/v4.1.0). O ZIP contém uma pasta `ancestrama/` com as instruções, os guias, a família fictícia, os scripts e a oficina offline. Nos clientes locais, mantenha `SKILL.md` diretamente dentro de `ancestrama/`.
+[Baixe a skill em ZIP](https://github.com/marcelguinther/ancestrama/releases/download/v4.3.0/ancestrama-skill-4.3.0.zip) e escolha seu assistente. Para experimentar a árvore e o livro no computador, [abra a oficina offline](https://github.com/marcelguinther/ancestrama/releases/download/v4.3.0/Ancestrama.html) após baixar o HTML. O arquivo `ancestrama-skill-4.3.0.zip` reúne as instruções, os guias, a família fictícia, os scripts e a oficina offline em uma pasta `ancestrama/`. Nos clientes locais, mantenha `SKILL.md` diretamente nessa pasta.
 
-A pesquisa começa na conversa. A oficina é opcional. Se você já usa a 4.0, preserve o ZIP privado e abra uma cópia na oficina 4.1. Para aplicar uma sugestão antiga do assistente, gere um novo recorte e escolha os campos que ele pode alterar. [Como revisar uma proposta](v4/skill/referencias/assistente.md).
+Se vier de uma versão anterior, preserve o ZIP privado e abra uma cópia na oficina. Para aplicar uma sugestão antiga do assistente, gere um novo recorte e escolha os campos que ele pode alterar. [Como revisar uma proposta](v4/skill/referencias/assistente.md).
 
 | Onde você pesquisa | Como começar |
 |---|---|
@@ -43,17 +66,6 @@ A pesquisa começa na conversa. A oficina é opcional. Se você já usa a 4.0, p
 **Contexto manual.** Indique a pasta ao assistente e peça que siga `SKILL.md`. Em chat só de texto, cole as instruções e os trechos necessários. Esse método permite trabalhar sem instalar a skill. Para testar a seleção automática, use uma sessão nova e faça a pergunta sem mencionar a skill. A confirmação depende do que cada ambiente mostra.
 
 Acesso a imagens, arquivos, acervos online e execução de scripts dependem dos recursos e permissões do ambiente. Confira se o assistente distingue o que leu do que apenas sugere consultar. Compartilhe somente material necessário e autorizado.
-
-### Três pedidos para a sua família
-
-**Para ler uma certidão**
-> Transcreva o trecho sobre os pais da noiva. Separe o que está escrito do que você deduziu e marque as palavras que não conseguiu ler.
-
-**Para testar um parentesco**
-> Estes dois registros podem ser do mesmo homem? Compare as idades, os endereços e as testemunhas. Procure também evidências que contradigam essa hipótese.
-
-**Para preparar o livro**
-> Conte a história dos meus avós em capítulos curtos. Inclua as fontes em cada capítulo, gere o PDF e a árvore interativa e destaque o que preciso revisar antes de compartilhar.
 
 ## Da pesquisa ao livro
 
@@ -74,7 +86,13 @@ Acesso a imagens, arquivos, acervos online e execução de scripts dependem dos 
 
 ## Oficina offline
 
-Abra `Ancestrama.html` do pacote no navegador do computador. A oficina funciona sem terminal, conta ou IA. Em **Experimentar com a família do Vale**, busque **Joannes** e abra a fonte do casamento. Para dados próprios, escolha **Começar uma pesquisa** ou **Abrir projeto**. A oficina aceita a matriz JSON da Ancestrama, uma pasta com `genealogia.json` ou um ZIP de projeto privado. A importação direta de GEDCOM ainda não está disponível.
+**Novo em 4.3** · Na oficina, marque **Incluir cronologia e perguntas com fontes** antes de revisar a prévia. Abra **Sumário → Ver cronologia e perguntas** no leitor. Os ramos vêm dos capítulos. O PDF acrescenta até três perguntas sobre pessoas diferentes com fonte e página, quando houver dados em aberto com referência. Confira se a pergunta e a fonte fazem sentido para o público escolhido. Essa opção é da sessão e fica desativada em perfis aprovados. No celular, use **Ler nomes** na árvore para aproximar a pessoa central e **Enquadrar** para voltar.
+
+Abra `Ancestrama.html` do pacote no navegador do computador. A oficina funciona sem terminal, conta ou IA. Em **Experimentar com a família do Vale**, busque **Joannes** e abra a fonte do casamento. Para dados próprios, escolha **Começar uma pesquisa** ou **Abrir projeto**. A oficina aceita a matriz JSON da Ancestrama, uma pasta com `genealogia.json` ou um ZIP de projeto privado.
+
+**Se a árvore está em GEDCOM**, escolha **Importar GEDCOM**. A oficina aceita um [subconjunto dos formatos 5.5.1 e 7 em UTF-8](v4/skill/referencias/gedcom.md). Revise os avisos e escolha a pessoa inicial. A importação cria um projeto privado novo, sem mesclar árvores. Guarde o original e confira o que ficou de fora. Os vínculos começam como pistas.
+
+A [cobertura de fontes por afirmação](v4/skill/referencias/dados.md) ajuda a localizar o que falta conferir. Uma referência cadastrada, por si só, não comprova o parentesco.
 
 **Salve antes de fechar.** Use **Salvar projeto privado → Baixar projeto privado**. Em **Conferir ZIP baixado**, selecione a cópia salva. Para retomar, reabra o ZIP em **Abrir projeto**. Veja o [guia da oficina](v4/README.md) e os [limites para edições aprovadas](v4/README.md#perfis-e-limites). O piloto com pessoas e a validação em aparelhos móveis reais estão pendentes.
 
@@ -108,3 +126,7 @@ A [licença MIT](LICENSE) permite usar, adaptar e redistribuir a skill, inclusiv
   <a href="assets/monograma.png"><img src="assets/monograma.png" alt="Monograma da Ancestrama" width="48"></a><br>
   <strong>Ancestrama</strong> · Marcel Guinther Silveira Barbosa
 </p>
+
+## Sugira uma fonte
+
+Use o [formulário de contribuição](https://github.com/marcelguinther/ancestrama/issues/new?template=sugerir-fonte.yml) para propor um acervo, uma correção de cobertura ou um método de pesquisa. Envie só referências institucionais e exemplos inventados. A sugestão fica pública e passa por revisão.

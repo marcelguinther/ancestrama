@@ -71,6 +71,7 @@ globalThis.Auditoria=(()=>{
   for(const [k,ids] of Object.entries(r.alterados))el(box,'p','Mudanças em '+k+' · '+(ids.join(', ')||'nenhuma'));
   el(box,'p','Pessoas e descendentes a rever · '+(r.caminhos_a_rever.join(', ')||'nenhum'));
   el(box,'p','Capítulos a reler · '+(r.capitulos_a_reler.map(c=>c.numero+' '+c.titulo).join(', ')||'nenhum'));
+  for(const item of r.afirmacoes_a_rever||[])el(box,'p','Rever · '+item.pessoa+' · '+item.evento+' · '+item.campo);
   if(r.livro_mudou)el(box,'p','A lista ou o conteúdo dos capítulos mudou.');
  }
  function painel(modo='Livro',troca=false){

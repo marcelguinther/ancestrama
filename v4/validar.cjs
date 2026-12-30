@@ -41,15 +41,17 @@ async function principal(){
  try{
   const val=path.join(os.homedir(),'.codex/skills/.system/skill-creator/scripts/quick_validate.py');
   await etapa('estrutura.txt',python(val,'.'),
-   ['unzip','-q','v4/dist/ancestrama-skill-4.1.0.zip','-d',tmp],python(val,path.join(tmp,'ancestrama')),
+   ['unzip','-q','v4/dist/ancestrama-skill-4.3.0.zip','-d',tmp],python(val,path.join(tmp,'ancestrama')),
    python('-m','unittest','discover','-s','testes','-p','teste*.py'));
   assert(fs.readFileSync(path.join(tmp,'ancestrama/Ancestrama.html')).equals(fs.readFileSync(path.join(__dirname,'dist/Ancestrama.html'))));
  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
  // Isolar os processos de navegador da bancada diferencial e das medições de memória.
  await Promise.all([navegador('chrome'),navegador('webkit')]);
  {
-   await etapa('unidade.txt',['node','--test',...['busca','campanhas','memoria','metadados','nomes','nucleo','paridade_extra','perfil','projeto','atualizar','enxerto','recompor','legado-editorial','regex','reconciliar','verificar','cli','legado'].map(n=>'v4/test/'+n+'.cjs')]);
+   await etapa('unidade.txt',['node','--test',...['busca','campanhas','memoria','metadados','nomes','nucleo','prova-publico','afirmacoes','gedcom','fontes-brasil','intervalos','paridade_extra','perfil','projeto','atualizar','enxerto','recompor','legado-editorial','regex','reconciliar','verificar','cli','legado'].map(n=>'v4/test/'+n+'.cjs')]);
    await etapa('diferenciais.txt',...['memoria','reconciliar','verificar','cli'].map(n=>node(n,'--referencia')));
+   await etapa('provas-42.txt',node('prova-publico','--navegador'),node('fluxo42'));
+   await etapa('pesquisa-43.txt',node('cronologia'),node('intervalos','--navegador'),node('intervalos','--navegador','--webkit'));
    await etapa('agente-editor.txt',node('agente','--pacote'),node('editor'),node('nomes','--navegador'));
    await etapa('suspensao.txt',node('prazo'),node('segundo-plano'),node('auditoria-sessao'));
    await etapa('download.txt',node('download'));

@@ -149,7 +149,7 @@ test('pacote em memória inclui o aplicativo pronto, adaptador executável, guia
   assert.deepEqual(ler('Ancestrama.html'), readFileSync(resolve(__dirname, '../dist/Ancestrama.html')));
   const sdk = carregar(ler('scripts/adaptador.cjs').toString());
   assert.deepEqual(sdk.Nucleo.conferir(JSON.parse(ler('exemplo/familia.json'))).erros, []);
-  assert.equal(Object.keys(files).filter(k => k.includes('/referencias/')).length, 9);
+  assert.equal(Object.keys(files).filter(k => k.includes('/referencias/')).length, 10);
   assert.equal(Object.keys(files).filter(k => k.endsWith('.LICENSE')).length, 6);
   assert.equal(Object.keys(files).some(k => /\.py$|node_modules|\.git|\.env|\.zip$/i.test(k)), false);
   for (const [k, bytes] of Object.entries(files)) if (k.endsWith('.md')) {

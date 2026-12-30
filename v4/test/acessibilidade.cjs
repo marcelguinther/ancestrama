@@ -36,7 +36,7 @@ test('oficina, busca, ficha e editor em sessão offline',async t=>{
   await p.keyboard.type('Joannes');
   assert.match(await leitor.innerText('#estadoBusca'),/resultado/);
   await p.keyboard.press('Enter');
-  await leitor.locator('#painel [data-ref="livro-1907"]').last().waitFor();
+  await leitor.locator('#painel [data-ref="livro-1907"]:visible').last().waitFor();
   await conferir(leitor,'Ficha');
   await p.keyboard.press('Escape');
   await leitor.locator('#painel').waitFor({state:'hidden'});

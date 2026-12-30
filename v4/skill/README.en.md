@@ -1,4 +1,4 @@
-# Ancestrama 4.1.0
+# Ancestrama 4.3.0
 
 **Ancestrama is a genealogy skill for Claude and GPT.** Start with a certificate, a family story or two people who share a name. Ask what each source supports, where to check the reading and which record could resolve the question.
 
@@ -6,11 +6,31 @@
 
 ## Use the skill
 
-Open the [instructions](SKILL.md) and [fictional sample](exemplo/familia.json) inside the `ancestrama/` folder extracted from `ancestrama-skill-4.1.0.zip`. Local links in this guide assume that folder structure. If your assistant already has access to the skill, try this request.
+Open the [instructions](../../SKILL.md) inside the `ancestrama/` folder extracted from `ancestrama-skill-4.3.0.zip`. Local links in this guide assume that folder structure. You can start in a conversation without opening the workshop.
 
-> Use only the fictional do Vale family in `exemplo/familia.json` and stay offline. Why do João and Joannes appear in the same profile? Was Luzia Eva’s mother? Cite your sources, explain what remains uncertain and suggest a record that could resolve the question.
+Pick a starting point and adapt a request. Before attaching anything, cover details that identify living people and share only the excerpt you have permission to show.
 
-The supplied reading of the 1907 marriage entry in book B, folio 17, gives Joannes in the margin and João in the signature. They come from a single record. The sample has no scan of it. Two neighbors were named Luzia Ribeiro. A matching initial leaves Eva’s parentage uncertain. Her birth record may identify the grandparents, address and informant.
+| What I have | Request to adapt |
+|---|---|
+| Just a memory | My grandmother said her father arrived by ship. I don’t know the year or the port. Where do I start? |
+| I have a certificate | Who is named as the mother in this excerpt? Transcribe the line, mark anything you can’t read and explain what the wording establishes. |
+| I have a family tree | My tree links Eva to Luzia. Can you check the source for that relationship and leave a short note so I can pick up where we left off? |
+
+If the assistant can’t open a link, paste the text or attach an excerpt you have permission to share. If all you have is a reference, give any details you know about the book, folio or entry.
+
+### Try it without sharing documents
+
+Copy the request below. It includes everything you need from the [fictional do Vale family](../../exemplo/familia.json).
+
+> Stay offline and use only this fictional example. A reading of the 1907 marriage entry in book B, folio 17, says the groom signed João and someone else wrote Joannes in the margin. The family says Luzia was Eva’s mother. Only an initial matches and two neighbors were named Luzia Ribeiro. Why are both spellings in the same profile? Which Luzia was Eva’s mother? Leave a note for next time.
+
+**One possible answer**
+
+According to the reading of the 1907 marriage entry (book B, folio 17), João signed his name and another hand wrote Joannes in the margin. Both spellings come from one entry. The sample includes no scan, and the spelling at birth is still unknown. The initial alone can’t distinguish the two women named Luzia.
+
+**Note for next time** · A family story and a matching initial link Eva to Luzia. Keep that relationship as a lead. Look for Eva’s birth record and compare the maternal grandparents, address and informant with what’s known about both families.
+
+### Where to use the skill
 
 | Where you work | How to start |
 |---|---|
@@ -31,7 +51,9 @@ The supplied reading of the 1907 marriage entry in book B, folio 17, gives Joann
 
 ## Offline workshop
 
-1. Locate [Ancestrama.html](Ancestrama.html) in the extracted package. If you downloaded just the HTML file, check its version and, when available, its checksum in `SHA256.txt`.
+**New in 4.3** · In the workshop, select **Incluir cronologia e perguntas com fontes** before reviewing your preview. Open **Sumário → Ver cronologia e perguntas** in the reader. Branches come from the book’s chapters. The PDF can include up to three questions linked to source pages, one per person. Review the result for each audience. This session option is disabled for approved editorial profiles. On narrow screens, **Ler nomes** zooms in on the tree and **Enquadrar** restores the full view.
+
+1. Locate [Ancestrama.html](../README.md#começar-sem-terminal) in the extracted package. If you downloaded just the HTML file, check its version and, when available, its checksum in `SHA256.txt`.
 2. Open the HTML in a browser with JavaScript enabled. If you see only a file preview, use **Open with** and choose your browser. The workshop works offline without a terminal, an account or an assistant. Its controls are in Portuguese. Choose **Como usar** for help.
 3. To try the built-in demo, choose **Experimentar com a família do Vale**. Return to **Início** to start your own project.
 
@@ -43,6 +65,10 @@ The supplied reading of the 1907 marriage entry in book B, folio 17, gives Joann
 2. To resume research, choose **Abrir projeto → Escolher arquivos ou ZIP** and open the private project ZIP. If you use a project folder, select a copy containing only that family. The ZIP can include every selected file. Keep originals and revisions in a private folder outside the skill.
 3. **There is no autosave.** Choose **Salvar projeto privado → Baixar projeto privado**. If the browser blocks the download, use **Tentar baixar de novo** to get the same file. Choose **Conferir ZIP baixado**, select your saved copy and wait for confirmation that it matches. If you leave after editing without checking the ZIP, the workshop asks for confirmation. Reopen the ZIP to check you can resume your work.
 4. Under **Quem vai ler?**, choose **Família** (family) or **Somente eu** (private). Check each edition before ticking the review box. Generate the edition and choose **Par em ZIP**. Check the extracted files under **Conferir arquivos** in the same browser with the same audience selected. Review free text, photos, captions, links, data embedded in the HTML and the PDF. Details can identify someone even when their name is hidden.
+
+**If your tree is in GEDCOM**, choose **Importar GEDCOM**. The workshop imports a [subset of versions 5.5.1 and 7 in UTF-8](referencias/gedcom.md). Review the warnings and choose the starting person. The import creates a new private project without merging trees. Keep the original and review anything left out. Imported relationships start as leads.
+
+[Source coverage for each claim](referencias/dados.md) helps you spot gaps. A citation alone can’t establish a relationship.
 
 Set aside a folder for each download type. The workshop suggests these names.
 
@@ -120,11 +146,11 @@ The draft JSON can be up to 104 MiB, including up to 64 MiB for the dataset and 
 
 Open the saved private ZIP and choose **Assistente**. Select source `livro-1907`. Provide only the source location (`onde`) and reading (`lido`). Allow changes only to `lido`. Ask “Rephrase this reading to distinguish the margin from the signature.” Under **Conferir contexto**, check the two provided fields, the single authorized field, the question and identifiers. Keep the receipt for that request on your device without sending it. For **Fonte para leitura cega**, enter a neutral question and check that the record values, original ID and image are absent.
 
-With an authorized assistant, point it to [this copy of the instructions](SKILL.md) and provide only the first fictional context. Ask for a [JSON proposal](referencias/assistente.md). In the workshop, check the response against the local receipt. Compare **Revisar proposta → Conferir diferenças** with the excerpt. Check that an attempt to change `onde` is rejected. Have the reviewer check the change to `lido`. The record should change only after **Aplicar proposta**. Save a new copy and try the same response again. The workshop should reject the outdated revision.
+With an authorized assistant, point it to [this copy of the instructions](../../SKILL.md) and provide only the first fictional context. Ask for a [JSON proposal](referencias/assistente.md). In the workshop, check the response against the local receipt. Compare **Revisar proposta → Conferir diferenças** with the excerpt. Check that an attempt to change `onde` is rejected. Have the reviewer check the change to `lido`. The record should change only after **Aplicar proposta**. Save a new copy and try the same response again. The workshop should reject the outdated revision.
 
 ## Automatic selection
 
-Use a test environment where **Ancestrama 4.1.0** already appears as the only version of `ancestrama`. The workshop itself works without an assistant. Opening the HTML, extracting the ZIP or asking an assistant to follow the guide cannot demonstrate automatic selection.
+Use a test environment where **Ancestrama 4.3.0** already appears as the only version of `ancestrama`. The workshop itself works without an assistant. Opening the HTML, extracting the ZIP or asking an assistant to follow the guide cannot demonstrate automatic selection.
 
 Use a fresh session for each request. Omit the skill name, the table and the guides. All cases are fictional. Record the request, language, assistant and version, observed skill and response outcome separately. If the client hides skill selection or multiple versions conflict, mark selection **pending**.
 
@@ -198,6 +224,6 @@ Stop delivery if data leaks, a revision is lost or the audience or layout change
 
 ## License review
 
-Before distribution, review **Como usar → Autoria e licenças**, [license](LICENSE), [credits](AVISOS.md), [Barlow](modelo/OFL.txt), [Arimo](licencas/Arimo.LICENSE), [fflate](licencas/fflate.LICENSE), [PDFKit](licencas/pdfkit.LICENSE), [SVG-to-PDFKit](licencas/svg.LICENSE) and [PDF.js](licencas/pdfjs.LICENSE). Read the [additional notices](licencas/componentes.LICENSE). Review indirect dependencies, modified fonts, map, images and notices in generated outputs. This review remains open even when notices are present.
+Before distribution, review **Como usar → Autoria e licenças**, [license](../../LICENSE), [credits](../../AVISOS.md), [Barlow](../../modelo/OFL.txt), [Arimo](../vendor/Arimo.LICENSE), [fflate](../vendor/fflate.LICENSE), [PDFKit](../vendor/pdfkit.LICENSE), [SVG-to-PDFKit](../vendor/svg.LICENSE) and [PDF.js](../vendor/pdfjs.LICENSE). Read the [additional notices](../vendor/componentes.LICENSE). Review indirect dependencies, modified fonts, map, images and notices in generated outputs. This review remains open even when notices are present.
 
 </details>

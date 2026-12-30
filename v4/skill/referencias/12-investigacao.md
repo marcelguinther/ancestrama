@@ -8,11 +8,15 @@ Monte uma linha por evento com nome literal, pessoa e papel, data do fato, data 
 - Quando dois candidatos se parecem, crie duas cronologias. Compare filiações completas, cônjuge, condição civil, endereço ou lote, idades e trajetória dos filhos. Procure também evidência de que o suposto imigrante ficou na origem. Investigue nomes reutilizados depois de morte infantil. Um registro do irmão não substitui a certidão procurada.
 - Se dois países divergem por um ano, confira os registros de ambos os locais e os anos vizinhos no acervo de origem. Amplie a janela conforme idades, recasamentos, cobertura e primeiro filho. Teste a existência de outro casal. Não force fusão mesmo com quatro avós parecidos. Indique qual documento distinguiria os casos.
 
+## O que a transcrição permite concluir
+
+Identifique o ato pela referência disponível e cite o trecho decisivo. Verifique qual pessoa ele identifica e qual afirmação sustenta. Uma transcrição identificada de nascimento que nomeie a mãe e os avós maternos pode documentar a filiação se esses dados distinguirem as famílias sem conflito relevante. A naturalidade da mãe continua em aberto se faltar informação sobre ela. A imagem pode esclarecer uma palavra duvidosa. Registre a dúvida na afirmação afetada e indique se leu a transcrição, o índice ou o original.
+
 ## Um teste com a família fictícia do Vale
 
-A [amostra](../exemplo/familia.json) contém uma leitura do casamento de 1907, livro B, folha 17 (`livro-1907`). Segundo essa leitura, a margem traz Joannes e a assinatura traz João. Trate-as como formas do mesmo ato. A amostra não traz a imagem, o ano de chegada nem uma prova do nome de batismo.
+A amostra `exemplo/familia.json` contém uma leitura do casamento de 1907, livro B, folha 17 (`livro-1907`). Segundo essa leitura, a margem traz Joannes e a assinatura traz João. Trate-as como formas do mesmo ato. A amostra não traz a imagem, o ano de chegada nem uma prova do nome de batismo.
 
-No outro ramo, o relato familiar e a inicial coincidente deixam a maternidade de Eva como pista. Duas mulheres com o mesmo nome moravam na rua. A ficha `eva` mantém `ligacao_mae.nivel` em `pista`. Consulte o nascimento de Eva, compare os nomes dos avós, endereço e declarante e verifique se os dados distinguem as duas candidatas. O batismo de Raul pertence a outra filiação.
+Na amostra, a família cita Luzia e só a inicial coincide. Duas vizinhas se chamavam Luzia Ribeiro. A maternidade de Eva continua como pista. A ficha `eva` mantém `ligacao_mae.nivel` em `pista`. Consulte o nascimento de Eva, compare os nomes dos avós, endereço e declarante e verifique se os dados distinguem as duas candidatas. O batismo de Raul pertence a outra filiação.
 
 ## Nomes, fronteiras e leitura
 
@@ -22,7 +26,7 @@ Os exemplos regionais abaixo são opcionais. Considere registros civis, religios
 2. Na Polônia sob domínio estrangeiro, confira paróquia, confissão, repartição, distrito histórico e aldeias homônimas. Pesquise Geneteka, o livro no Geneteka/Metryki ou Szukaj w Archiwach e o arquivo eclesiástico competente. Procure no acervo da jurisdição atual e nos fundos históricos cabíveis, sem deduzir o país atual do idioma do ato. Em manuscrito russo confira a forma latina entre parênteses, patronímicos, flexões e ortografia anterior às reformas. Exemplos de busca incluem João, Jan, Ян, Иван, Іоаннъ, Josefa, Józefa, Юзефа e Иосифа. Confirme a relação em cada caso. Compare formas em -ski, -ska, -ский e -ская. Pesquise também sem diacríticos, inclusive ł/l. Valide localmente a transliteração do sobrenome.
 3. Preserve as duas datas quando o livro traz calendários juliano e gregoriano. Verifique qual é qual para a região e época. Não aplique deslocamento fixo, nem explique divergência de ano por calendário sem demonstrá-la. Isole número do termo, fólio, imagem e ano do livro.
 4. Para alemão e territórios austríacos teste Karl, Carl, Carlos, ü/ue/u, ß/ss e grafias locais. Considere mudança de fronteira, nome histórico e administração francesa ou germânica conforme o período. Pesquise inventários do registro civil e da paróquia. Distingua súdito de império de nascido no país moderno.
-5. Para cruzar transcrições, use [Pesquisa → Nomes](busca.md). Leia a imagem inteira, páginas contíguas, margens e colunas. Compare a mesma mão em letras conhecidas. Marque [ilegível] e alternativas. Em OCR registre páginas sem camada de texto. Não conte duas vezes edições repetidas. Preserve o original.
+5. Para cruzar transcrições, use [Pesquisa → Nomes](busca.md). Quando houver imagem, leia a página inteira, páginas contíguas, margens e colunas. Compare a mesma mão em letras conhecidas. Marque [ilegível] e alternativas. Em OCR registre páginas sem camada de texto. Não conte duas vezes edições repetidas. Preserve o original.
 
 ## O que procurar se travar
 

@@ -1,4 +1,4 @@
-# Matriz de paridade da Ancestrama 4.1
+# Matriz de paridade da Ancestrama 4.3
 
 A referência é a suíte 3.5.0 da revisão `d99a0d116c53cdb736940a135c45601d57a47b3b`. Os 114 métodos em 15 arquivos usam material fictício. O código de cada caso abrevia `testes/teste_GRUPO.py` e o método correspondente. A prova informa o arquivo em `v4/test` e o nome exato do teste depois de `#`. Duas provas ligadas por `+` são cumulativas.
 
@@ -6,7 +6,7 @@ A referência é a suíte 3.5.0 da revisão `d99a0d116c53cdb736940a135c45601d57a
 
 Com os dois artefatos locais já construídos, execute `node v4/test/paridade.cjs --relatorio` na raiz do repositório com Node 24, Python 3, Chrome e Playwright Core disponível no ambiente de desenvolvimento. O relatório em Markdown sai pelo terminal. O comando executa a referência e os módulos JS mapeados sem criar nem alterar arquivos de distribuição. Para repetir os 13 cenários de CLI com ambos os motores, use também `node v4/test/cli.cjs --referencia`. Prova ausente, pulada ou com erro causa falha. Use `--estrito` para também bloquear qualquer caso parcial ou pendente. Executar este arquivo por `node --test` apenas confere o inventário. O módulo legado lê PDFs reais em Chrome. O restante da navegação, a inspeção visual das páginas e a validação em outros navegadores têm ensaios próprios.
 
-| Caso 3.5 | Cobertura | Prova 4.1 | Comportamento ou limite |
+| Caso 3.5 | Cobertura | Prova 4.3 | Comportamento ou limite |
 | --- | --- | --- | --- |
 | `atlantico.test_modelo_unico` | direta | `paridade_extra.cjs#atlantico.test_modelo_unico` | Modelo, capa, pôster, marcadores e público nas duas edições. |
 | `atlantico.test_reserva` | direta | `paridade_extra.cjs#atlantico.test_reserva` | Assinatura, diagrama e comparação sem revisão saem da cópia familiar. |
@@ -28,7 +28,7 @@ Com os dois artefatos locais já construídos, execute `node v4/test/paridade.cj
 | `eventos.test_sem_fonte` | direta | `paridade_extra.cjs#eventos.test_sem_fonte` | Nível provado sem documentos sinaliza nascimento e ficha. |
 | `eventos.test_certo` | direta | `paridade_extra.cjs#eventos.test_certo` | Justificativa ausente, vazia ou numérica falha. Texto válido conserva o nível certo. |
 | `eventos.test_fato_invalido` | direta | `paridade_extra.cjs#eventos.test_fato_invalido` | Quatro níveis inválidos identificam o índice do fato. |
-| `eventos.test_perda_das_fontes` | direta | `paridade_extra.cjs#eventos.test_perda_das_fontes` | Perda total e parcial das citações em nascimento, morte e fato. |
+| `eventos.test_perda_das_fontes` | direta | `paridade_extra.cjs#eventos.test_perda_das_fontes` | Mudança na 4.2. Perda mesmo parcial sem apoio revisto reduz o grau em nascimento, morte e fato. |
 | `eventos.test_integral` | direta | `paridade_extra.cjs#eventos.test_integral` | Edição privada conserva documento restrito e evento. |
 | `eventos.test_viva` | direta | `paridade_extra.cjs#eventos.test_viva` | Evento de pessoa viva não muda a projeção protegida. |
 | `eventos.test_niveis_nao_documentais` | direta | `paridade_extra.cjs#eventos.test_niveis_nao_documentais` | Provável e família permanecem. Mapa omite o nível. |
@@ -118,7 +118,7 @@ Com os dois artefatos locais já construídos, execute `node v4/test/paridade.cj
 | `vinculos.test_certo_com_justificativa_indireta` | direta | `paridade_extra.cjs#vinculos.test_certo_com_justificativa_indireta` | Justificativa indireta mantém o vínculo certo. |
 | `vinculos.test_documento_alheio_ao_par` | direta | `paridade_extra.cjs#vinculos.test_documento_alheio_ao_par` | Fonte que só cita terceiros gera aviso. Lista vazia ou ausente não gera aviso. |
 | `vinculos.test_documento_relacionado_sem_prova_da_filiacao` | direta | `paridade_extra.cjs#vinculos.test_documento_relacionado_sem_prova_da_filiacao + cli.cjs#vinculos.test_documento_relacionado_sem_prova_da_filiacao` | Documento relacionado passa. A CLI informa o escopo uma vez na conferência e na geração do HTML. |
-| `vinculos.test_certo_perde_documento_na_edicao_familiar` | direta | `paridade_extra.cjs#vinculos.test_certo_perde_documento_na_edicao_familiar` | Sem o último documento, rebaixa o vínculo e conserva a justificativa. |
+| `vinculos.test_certo_perde_documento_na_edicao_familiar` | direta | `paridade_extra.cjs#vinculos.test_certo_perde_documento_na_edicao_familiar` | Mudança na 4.2. Rebaixa o vínculo e oculta a justificativa que poderia expor a fonte. |
 | `vinculos.test_certo_conserva_documento_na_edicao_privada` | direta | `paridade_extra.cjs#vinculos.test_certo_conserva_documento_na_edicao_privada` | Documento privado e grau do vínculo permanecem na edição integral. |
-| `vinculos.test_certo_com_documento_remanescente` | direta | `paridade_extra.cjs#vinculos.test_certo_com_documento_remanescente` | Fonte remanescente conserva o grau sem justificativa adicional. |
+| `vinculos.test_certo_com_documento_remanescente` | direta | `paridade_extra.cjs#vinculos.test_certo_com_documento_remanescente` | Mudança na 4.2. Fonte remanescente sem papel revisto deixa o vínculo em aberto na edição familiar. |
 | `vinculos.test_certo_exige_documento_valido_ou_justificativa_textual` | direta | `paridade_extra.cjs#vinculos.test_certo_exige_documento_valido_ou_justificativa_textual` | Quatro formatos inválidos de documentos não sustentam certeza com justificativa booleana. |

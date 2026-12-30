@@ -1,0 +1,47 @@
+name: Sugerir fonte ou correção
+description: Indique um acervo, uma mudança de cobertura ou um método de pesquisa.
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Esta conversa é pública. Use apenas links institucionais sem credenciais e exemplos inventados.
+        Não inclua dados de pessoas, documentos, imagens, capturas de tela ou links de árvores.
+        A equipe verificará a cobertura antes de incluir uma sugestão.
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: O que você quer sugerir?
+      options:
+        - Fonte ou método de pesquisa
+        - Link indisponível
+        - Correção de período, local ou acesso
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Instituição e página pública do catálogo
+      description: Use o endereço geral da coleção, sem sessão, parâmetros de busca ou identificadores pessoais.
+    validations:
+      required: true
+  - type: textarea
+    id: cobertura
+    attributes:
+      label: Local, período, série e abrangência
+      description: Diferencie índice, imagem disponível e descrição de acervo. Indique a data da consulta e as limitações encontradas.
+    validations:
+      required: true
+  - type: textarea
+    id: verificacao
+    attributes:
+      label: Como conferir a informação sem identificar pessoas?
+      description: Descreva uma consulta de controle por localidade e ano. Sugira uma alternativa em caso de bloqueio.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacidade
+    attributes:
+      label: Conferência antes do envio
+      options:
+        - label: Revisei o texto e os links. Não há dados familiares, credenciais ou anexos.
+          required: true
