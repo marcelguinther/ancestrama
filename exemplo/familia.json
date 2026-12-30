@@ -144,7 +144,7 @@
       "id": "livro-1907",
       "titulo": "Casamento de João e Beatriz",
       "onde": "Acervo fictício do Sul, livro B, folha 17",
-      "lido": "Na margem aparece Joannes. A assinatura traz João.",
+      "lido": "Porto Alegre, 1907. João do Vale, natural do Porto, assina no rodapé como João. Na margem, outra mão escreveu Joannes do Vale. Beatriz Luz era natural e moradora de Porto Alegre.",
       "pessoas": [
         "joao",
         "beatriz"
@@ -155,7 +155,7 @@
       "id": "bat",
       "titulo": "Batismo de Raul",
       "onde": "Acervo fictício do Sul, livro C, folha 4",
-      "lido": "O termo dá os nomes dos pais e a data de nascimento.",
+      "lido": "Raul do Vale nasceu em Porto Alegre em 1910. O termo de batismo identifica os pais como João do Vale e Beatriz Luz.",
       "pais_nome": "Brasil",
       "pessoas": [
         "raul",

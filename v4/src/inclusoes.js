@@ -50,7 +50,9 @@ globalThis.Inclusoes=(()=>{
   for(const q of itens)if(q.ambas){
    const foto=q.imagem||q;
    const visivel=[foto.legenda,foto.credito,q.periodo,q.titulo,...(q.texto||[]),q.referencia].filter(Boolean);
-   Nucleo.conferirNomes([visivel.join(' '),visivel],sigilo);
+   Nucleo.conferirNomes([visivel.join(' '),visivel],sigilo,[
+    ...(a.matriz.grafias_reservadas_anteriores??[]),...(nova.grafias_reservadas_anteriores??[])
+   ]);
   }
   for(const t of ['familiar','privada']){
    const original=a.edicoes[t].d.livro,livro=plano.edicoes[t].livro;

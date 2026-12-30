@@ -4,6 +4,7 @@
   const niveis = ['provado', 'certo', 'provavel', 'pista', 'familia'];
   const lados = ['pai', 'mae'];
   const camposInformante = ['nasc', 'morte', 'ligacao_pai', 'ligacao_mae'];
+  const historicoNomes = 'grafias_reservadas_anteriores';
   const tiposGrafia = [
     'assinatura', 'registro', 'documentado', 'índice', 'indice',
     'possivel', 'possível', 'tradução', 'equivalente',
@@ -320,6 +321,10 @@
   function conferirEstruturas(dados, gente, erros) {
     if (tem(dados, 'capa') && !objeto(dados.capa)) erros.push('capa exige um objeto.');
     if (tem(dados, 'grupos') && !Array.isArray(dados.grupos)) erros.push('grupos exige uma lista.');
+    if (tem(dados, historicoNomes) &&
+        (!Array.isArray(dados[historicoNomes]) || !dados[historicoNomes].every(textoValido))) {
+      erros.push('O histórico de grafias reservadas exige uma lista de textos.');
+    }
     for (const grupo of lista(dados.grupos)) {
       if (!objeto(grupo)) erros.push('Cada grupo exige um objeto.');
       else if (tem(grupo, 'lista') && !Array.isArray(grupo.lista)) erros.push('lista do grupo exige uma lista.');
@@ -490,6 +495,7 @@
 
   function proteger(dados) {
     const sigilo = new Map(dados.pessoas.filter(reservado).map(pessoa => [pessoa.id, pessoa]));
+    const anteriores = dados[historicoNomes];
     const ids = new Set(dados.pessoas.map(pessoa => pessoa.id));
     const troca = new Map();
     let ordem = 0;
@@ -545,11 +551,32 @@
       if (!lista(pessoa.nome_paralelo?.docs).length) delete pessoa.nome_paralelo;
       if (preenchido(pessoa.origem) && !lista(pessoa.origem.docs).length) pessoa.origem = { docs: [] };
     }
-    conferirNomes(dados,sigilo.values());
+    conferirNomes(dados, sigilo.values(), anteriores);
     return `Fichas protegidas · ${sigilo.size}. Confira texto e imagens antes de circular.`;
   }
 
-  function conferirNomes(dados,pessoas) {
+  function nomesDaFicha(pessoa) {
+    return [pessoa.nome, ...lista(pessoa.outros_nomes), pessoa.nome_paralelo?.nome,
+      ...lista(pessoa.formas), ...lista(pessoa.variantes_busca),
+      ...lista(pessoa.grafias).map(grafia => grafia?.nome)].filter(textoValido);
+  }
+
+  function preservarNomesReservados(antes, depois) {
+    const nomes = new Set(lista(depois[historicoNomes]));
+    const tamanho = nomes.size;
+    for (const nome of lista(antes[historicoNomes])) nomes.add(nome);
+    const pessoas = new Map(lista(depois.pessoas).map(pessoa => [pessoa.id, pessoa]));
+    for (const pessoa of lista(antes.pessoas)) {
+      const atual = pessoas.get(pessoa.id);
+      if (!reservado(pessoa) && !(atual && reservado(atual))) continue;
+      const mantidos = new Set(atual ? nomesDaFicha(atual) : []);
+      for (const nome of nomesDaFicha(pessoa)) if (!mantidos.has(nome)) nomes.add(nome);
+    }
+    if (nomes.size === tamanho) return depois;
+    return { ...depois, [historicoNomes]: [...nomes] };
+  }
+
+  function conferirNomes(dados, pessoas, anteriores = []) {
     const partes=[];
     function ler(x,campo){
       if(typeof x==='string'){
@@ -590,15 +617,12 @@
         .map(t => [...t].join('\\x00?')).join('[ \\x00]?'));
       return new RegExp('[ \\x00]' + palavras.join('[ \\x00]') + '[ \\x00]', 'u').test(marcado || texto);
     }
+    const nomes = new Set(anteriores);
     for (const pessoa of pessoas) {
-      if (!reservado(pessoa)) continue;
-      const nomes = [pessoa.nome, ...lista(pessoa.outros_nomes), pessoa.nome_paralelo?.nome,
-        ...lista(pessoa.formas), ...lista(pessoa.variantes_busca),
-        ...lista(pessoa.grafias).map(grafia => grafia.nome)];
-      for (const nome of nomes) {
-        if (textoValido(nome) && contem(nome))
-          throw new Error('Nome reservado em texto livre. Revise a cópia de circulação.');
-      }
+      if (reservado(pessoa)) for (const nome of nomesDaFicha(pessoa)) nomes.add(nome);
+    }
+    for (const nome of nomes) if (contem(nome)) {
+      throw new Error('Nome reservado em texto livre. Revise a cópia de circulação.');
     }
   }
 
@@ -633,10 +657,11 @@
     if (erros.length) throw new Error(erros.join('\n'));
     const copia = JSON.parse(JSON.stringify(dados));
     if (!privado) avisos.push(proteger(copia));
+    delete copia[historicoNomes];
     copia.edicao = privado ? 'Privada' : 'Familiar';
     derivarRotulos(copia);
     return { dados: copia, avisos };
   }
 
-  global.Nucleo = Object.freeze({ conferir, preparar, conferirNomes, reservado });
+  global.Nucleo = Object.freeze({ conferir, preparar, conferirNomes, preservarNomesReservados, reservado });
 })(globalThis);

@@ -3,6 +3,7 @@
 const { chromium } = require('playwright-core');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
+const { readFileSync } = require('node:fs');
 const assert = require('node:assert/strict');
 const fflate = require('../vendor/fflate.js');
 
@@ -154,7 +155,7 @@ const png = Buffer.from(
     await page.click('#salvar');
     const [download] = await Promise.all([page.waitForEvent('download'), onclick('Baixar projeto privado')]);
     const arquivo = await download.path();
-    const pacote = fflate.unzipSync(require('node:fs').readFileSync(arquivo));
+    const pacote = fflate.unzipSync(readFileSync(arquivo));
     assert.deepEqual(Buffer.from(pacote[imagem.src]), png);
     assert.ok(!Object.keys(pacote).some(k => k.includes('documento-secreto.png')));
     assert.deepEqual(Buffer.from(pacote['notas.md']), Buffer.from('# Nota fictícia que deve ser preservada\r\n'));
@@ -186,7 +187,80 @@ const png = Buffer.from(
     const filho = await page.evaluate(() => Oficina.state.dados.pessoas[0]);
     assert.equal(filho.pai, 'b');
     assert.deepEqual(filho.ligacao_pai, { nivel: 'pista' });
+
+    await page.goto(app);
+    const reservada = {
+      raiz: 'p1', pessoas: [{ id: 'p1', nome: 'Nome Reservado', vivo: true, outros_nomes: ['Grafia Conservada'] }],
+      documentos: [{ id: 'd1', titulo: 'Termo de ensaio', onde: 'Livro C', pessoas: ['p1'] }],
+      livro: [{ titulo: 'Capítulo de ensaio', pessoas: ['p1'], fontes: ['d1'], texto: ['O texto cita GRÁFIA, Conservada.'] }],
+    };
+    const abrirProjeto = async entrada => {
+      await page.click('#abrir');
+      await page.locator('#arquivos').setInputFiles(entrada);
+      await page.locator('#mesa').waitFor();
+    };
+    await abrirProjeto({ name: 'ensaio.json', mimeType: 'application/json', buffer: json(reservada) });
+    assert.match(await page.innerText('#pendencias'), /Nome reservado/);
+    await etapa('', async () => {
+      await input('Nome').fill('Rui Atual');
+      await input('Privacidade').selectOption('falecida');
+      await abrirResumo(/^Nomes e grafias$/);
+      await input('Outros nomes · um por linha').fill('');
+    });
+    assert.match(await page.innerText('#pendencias'), /Nome reservado/);
+    assert.equal(await page.locator('#gerar').isDisabled(), true);
+    const baixar = async nome => {
+      const [arquivo] = await Promise.all([page.waitForEvent('download'), onclick(nome)]);
+      return arquivo.path();
+    };
+    await page.click('#salvar');
+    const zip = await baixar('Baixar projeto privado');
+    await page.locator('#copiaLocal').setInputFiles(zip);
+    await page.waitForFunction(() => document.getElementById('mudancas').textContent.includes('Cópia conferida'));
+    await page.click('#assistente');
+    await input('Registro').selectOption('d1');
+    await input('Acervo, livro ou página').check();
+    await input('Permitir alterar Leitura do registro').check();
+    await input('Pergunta').fill('O que consta no termo?');
+    await onclick('Conferir contexto');
+    const c = JSON.parse(await page.locator('#janela pre').textContent());
+    assert.deepEqual(c.campos, { onde: 'Livro C' });
+    assert.deepEqual(c.permitidos, ['lido']);
+    const comprovante = await baixar('Baixar comprovante local');
+    // Um comprovante escolhido explicitamente não pode ser substituído pelo cache.
+    await onclick('Conferir contexto');
+    const outroComprovante = await baixar('Baixar comprovante local');
+    const proposta = { versao: c.versao, projeto: c.projeto, revisao: c.revisao, recorte: c.recorte,
+      operacao: c.operacao, colecao: c.colecao, id: c.id, campos: { lido: 'Nova leitura fictícia.' },
+      justificativa: 'Conferência fictícia da folha 1.' };
+    await onclick('Revisar proposta');
+    await input('Abrir comprovante local').setInputFiles(outroComprovante);
+    await page.getByText('Comprovante local aberto. Compare agora a proposta.').waitFor();
+    await input('Proposta JSON').fill(JSON.stringify(proposta));
+    await onclick('Conferir diferenças');
+    assert.match(await page.innerText('#janela .erro'), /não corresponde ao recorte/);
+    assert.equal(await page.getByRole('button', { name: 'Aplicar proposta', exact: true }).count(), 0);
+    await page.goto(app);
+    await abrirProjeto({ name: 'copia.zip', mimeType: 'application/zip', buffer: readFileSync(zip) });
+    assert.match(await page.innerText('#pendencias'), /Nome reservado/);
+    assert.equal(await page.locator('#gerar').isDisabled(), true);
+    await page.click('#assistente');
+    await onclick('Revisar proposta');
+    await input('Proposta JSON').fill(JSON.stringify(proposta));
+    await onclick('Conferir diferenças');
+    assert.match(await page.innerText('#janela .erro'), /comprovante local/);
+    await input('Abrir comprovante local').setInputFiles(comprovante);
+    await page.getByText('Comprovante local aberto. Compare agora a proposta.').waitFor();
+    await onclick('Conferir diferenças');
+    const textoImpactos = await page.innerText('#janela');
+    assert.match(textoImpactos, /Impactos a conferir/);
+    assert.match(textoImpactos, /Rui Atual · p1/);
+    assert.match(textoImpactos, /1\. Capítulo de ensaio/);
+    assert.equal(await page.evaluate(() => Oficina.state.dados.documentos[0].lido), undefined);
+    await onclick('Aplicar proposta');
+    assert.equal(await page.evaluate(() => Oficina.state.dados.documentos[0].lido), 'Nova leitura fictícia.');
+    assert.match(await page.innerText('#pendencias'), /Nome reservado/);
     assert.deepEqual(pedidos, []);
-    console.log('Editor offline · primeira base, lugar, fatos, grafias, informante, diagrama e anexo privado conferidos');
+    console.log('Editor offline · fichas, fontes e anexos; grafias reservadas e revisão de proposta após reabertura conferidas');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

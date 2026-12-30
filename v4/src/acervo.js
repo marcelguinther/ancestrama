@@ -34,7 +34,7 @@ globalThis.Acervo=(()=>{
   // A pessoa inicial pode aparecer nas edições personalizadas, com revisão expressa.
   const nomes=matriz.pessoas.filter(p=>p.id!==matriz.raiz&&(p.vivo===true||p.reservado===true||p.privado||p.privada))
    .map(p=>({...p,vivo:true}));
-  Nucleo.conferirNomes(dados,nomes);
+  Nucleo.conferirNomes(dados,nomes,matriz.grafias_reservadas_anteriores);
  }
  function separar(matriz,tipo,html,pdf,perfil){
   const d=Nomes.ler(html),priv=tipo==='privada';

@@ -34,21 +34,21 @@ function empacotar() {
   const incluir = (destino, bytes) => { files['ancestrama/' + destino] = Buffer.from(bytes) };
   for (const nome of ['LICENSE', 'AVISOS.md', 'assets/monograma.png', 'modelo/OFL.txt',
     'modelo/terra.svg', 'exemplo/familia.json', 'referencias/fontes-brasil.md']) incluir(nome, ler('../' + nome));
-  incluir('DESIGN.md', ler('../DESIGN.md').toString().replace(' · 3.5', ' · 4.0.0'));
+  incluir('DESIGN.md', ler('../DESIGN.md').toString().replaceAll('](v4/skill/', ']('));
   for (const nome of ['Arimo', 'fflate', 'svg', 'pdfkit', 'pdfjs','componentes']) incluir('licencas/' + nome + '.LICENSE', vendor(nome + '.LICENSE'));
   incluir('agents/openai.yaml', ler('../agents/openai.yaml'));
   // A entrada única da raiz usa caminhos do repositório. A cópia instalada funciona offline.
-  incluir('SKILL.md', Buffer.from(ler('../SKILL.md').toString().replaceAll('](v4/skill/', '](')
-    .replace('](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/Ancestrama.html)', '](Ancestrama.html)')));
+  incluir('SKILL.md', Buffer.from(ler('../SKILL.md').toString().replaceAll('](v4/skill/', '](')));
   for (const nome of ['README.md', 'README.en.md']) incluir(nome, ler('skill/' + nome));
   for (const guia of ['11-operacao', '12-investigacao', '13-reconciliacao', '14-projeto', '15-entrega', 'busca', 'dados', 'assistente']) {
     const nome = 'referencias/' + guia + '.md';
     incluir(nome, ler('skill/' + nome));
   }
   incluir('scripts/adaptador.cjs', adaptador());
+  incluir('scripts/entregar.cjs', ler('entregar.cjs'));
   incluir('scripts/fflate.cjs', fflateJS);
   const html = ler('dist/Ancestrama.html');
-  if (!html.includes(fonte('agente')) || !html.includes('id="assistente"')) throw Error('Reconstrua o aplicativo com o painel Assistente.');
+  if (!html.includes(fonte('agente')) || !html.includes('id="assistente"')) throw Error('Reconstrua a oficina com o painel Assistente.');
   incluir('Ancestrama.html', html);
   const zip = zipSync(files, { level: 6, mtime: new Date(2000, 0, 1) });
   const copia = unzipSync(zip);
@@ -66,7 +66,7 @@ function empacotar() {
 module.exports = { adaptador, empacotar };
 if (require.main === module) {
   const zip = empacotar();
-  const destino = 'dist/ancestrama-skill-4.0.0.zip';
+  const destino = 'dist/ancestrama-skill-4.1.0.zip';
   fs.writeFileSync(path.join(__dirname, destino), zip);
   console.log(destino + ' · ' + zip.length + ' bytes');
 }

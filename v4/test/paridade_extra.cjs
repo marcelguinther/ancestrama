@@ -12,7 +12,7 @@ for (const nome of ['projeto', 'nucleo', 'livro', 'busca', 'memoria', 'campanhas
 const raiz = resolve(__dirname, '../..');
 const ler = nome => readFileSync(resolve(raiz, nome));
 const aplicativo = 'v4/dist/Ancestrama.html';
-const pacote = 'v4/dist/ancestrama-skill-4.0.0.zip';
+const pacote = 'v4/dist/ancestrama-skill-4.1.0.zip';
 const existe = nome => existsSync(resolve(raiz, nome));
 const base = () => structuredClone(require('../../exemplo/familia.json'));
 const pessoa = (d, id) => d.pessoas.find(p => p.id === id);
@@ -885,8 +885,7 @@ function originais() {
     'modelo/OFL.txt', 'modelo/terra.svg', 'exemplo/familia.json', 'referencias/fontes-brasil.md']) incluir(nome, ler(nome));
   incluir('agents/openai.yaml', ler('agents/openai.yaml'));
   // A entrada única da raiz usa caminhos do repositório. A cópia instalada funciona offline.
-  incluir('SKILL.md', Buffer.from(ler('SKILL.md').toString().replaceAll('](v4/skill/', '](')
-    .replace('](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/Ancestrama.html)', '](Ancestrama.html)')));
+  incluir('SKILL.md', Buffer.from(ler('SKILL.md').toString().replaceAll('](v4/skill/', '](')));
   for (const nome of ['README.md', 'README.en.md']) incluir(nome, ler('v4/skill/' + nome));
   for (const guia of ['11-operacao', '12-investigacao', '13-reconciliacao', '14-projeto', '15-entrega', 'busca', 'dados', 'assistente']) {
     const nome = 'referencias/' + guia + '.md';
@@ -895,7 +894,8 @@ function originais() {
   for (const lic of ['Arimo', 'fflate', 'svg', 'pdfkit', 'pdfjs','componentes']) {
     incluir('licencas/' + lic + '.LICENSE', ler('v4/vendor/' + lic + '.LICENSE'));
   }
-  incluir('DESIGN.md', Buffer.from(ler('DESIGN.md').toString().replace(' · 3.5', ' · 4.0.0')));
+  incluir('DESIGN.md', Buffer.from(ler('DESIGN.md').toString().replaceAll('](v4/skill/', '](')));
+  incluir('scripts/entregar.cjs', ler('v4/entregar.cjs'));
   incluir('scripts/fflate.cjs', ler('v4/vendor/fflate.js'));
   incluir('scripts/adaptador.cjs', Buffer.from(require('../skill.cjs').adaptador()));
   incluir('Ancestrama.html', ler(aplicativo));
@@ -918,7 +918,7 @@ function conferirPacote(zip) {
 }
 test('pacote.test_distribuicao', comPacote, () => {
   const zip = ler(pacote);
-  assert.equal(conferirPacote(zip), 29);
+  assert.equal(conferirPacote(zip), 30);
   // A recomposição exige também os mesmos cabeçalhos, CRC, ordem e metadados.
   assert.ok(zip.equals(require('../skill.cjs').empacotar()), 'O ZIP não corresponde ao empacotamento local');
 });

@@ -1,16 +1,41 @@
-# Ancestrama 4.0.0
+# Ancestrama 4.1.0
 
-[English](README.en.md) · [Sua pesquisa](#sua-pesquisa) · [Piloto fictício](#uma-rodada-sem-rede) · [Seleção automática](#seleção-automática) · [Registro de aceite](#registro-de-aceite)
+**A Ancestrama é uma skill de genealogia para Claude e GPT.** Comece com uma certidão, um relato ou duas pessoas com o mesmo nome. Peça ao assistente que mostre o que cada fonte comprova, onde conferir a leitura e qual documento ajudaria a resolver a dúvida.
 
-## Começar no computador sem instalar nada
+[English](README.en.md) · [Usar a skill](#usar-a-skill) · [Oficina offline](#oficina-offline) · [Roteiros de teste](#roteiros-de-teste)
 
-1. [Baixe Ancestrama.html](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/Ancestrama.html) e localize o arquivo em **Downloads**. Na [página da versão 4.0.0](https://github.com/marcelguinther/ancestrama/releases/tag/v4.0.0), escolha esse nome em **Assets**. O arquivo [SHA256.txt](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/SHA256.txt) contém as somas para conferência opcional dos downloads.
+## Usar a skill
+
+Na pasta `ancestrama/` extraída de `ancestrama-skill-4.1.0.zip`, abra as [instruções](SKILL.md) e a [amostra fictícia](exemplo/familia.json). Os links locais deste guia pressupõem essa pasta. Se já tem um assistente com acesso à skill, experimente este pedido.
+
+> Use apenas a família fictícia do Vale em `exemplo/familia.json`, sem consultar a internet. Por que João e Joannes estão na mesma ficha? Luzia era a mãe de Eva? Cite as fontes, explique o que ainda é incerto e indique o próximo documento a procurar.
+
+A leitura do casamento de 1907, livro B, folha 17, traz Joannes na margem e João na assinatura. Há um único ato, sem imagem do original na amostra. Duas vizinhas tinham o nome Luzia Ribeiro. Uma inicial deixa a filiação como pista. O nascimento de Eva pode identificar os avós, o endereço e o declarante.
+
+| Onde você pesquisa | Como começar |
+|---|---|
+| [Claude Code](https://code.claude.com/docs/en/skills) | Extraia o ZIP. Coloque a pasta inteira em `~/.claude/skills/ancestrama/`. Em uma nova sessão, digite `/ancestrama` e a pergunta. |
+| [Codex](https://developers.openai.com/codex/skills/) | Em uma pasta de trabalho separada do acervo, extraia a skill em `.agents/skills/ancestrama/`. Inicie uma sessão nessa pasta de trabalho e peça `Use $ancestrama` seguido da pergunta. |
+| [Claude](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) | Se sua conta aceitar skills personalizadas, importe o ZIP com a pasta `ancestrama/` na raiz e habilite a skill. |
+| [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) | Se a opção estiver disponível, abra a área de skills e use **Adicionar → Enviar do computador** para importar o pacote. Se o formato ou o envio estiver indisponível, use o contexto manual. |
+
+**Sem instalação.** Indique a pasta como contexto e peça ao assistente que siga `SKILL.md`. Em um chat só de texto, cole as instruções e os trechos autorizados. Essa leitura manual permite investigar uma pergunta mesmo sem seleção automática. O acesso a imagens, arquivos, navegação e scripts depende de cada ambiente. Registre apenas o que conseguir verificar nele.
+
+## Pesquisar com o assistente
+
+- **Ler uma certidão.** Peça a transcrição literal e a interpretação em separado. Para comparar candidatos, indique os eventos e as fontes conhecidas. O [guia de investigação](referencias/12-investigacao.md) mostra como testar identidades e parentescos.
+- **Retomar.** Preserve uma cópia privada da família fora da skill. Use o [manifesto do projeto](referencias/14-projeto.md) para localizar a matriz e o diário. Sem arquivos, guarde uma nota com IDs, fontes consultadas, dúvidas e próximo teste.
+- **Preparar o livro.** Um assistente com execução local pode usar `scripts/entregar.cjs` com uma matriz padrão ou um ZIP de projeto. A geração requer Node.js 24, `playwright-core` e Chrome ou Chromium. A pessoa responsável revisa a prévia de cada público antes de gerar o par definitivo. Confira o [guia de entrega](referencias/15-entrega.md).
+- **Preservar a composição.** Para um perfil reconhecido pela oficina, use o ZIP completo do projeto e forneça a soma SHA-256 externa aprovada em `--perfil-revisado`. A reabertura e a recomposição de edições aprovadas com comprovante editorial exigem a oficina.
+- **Revisar uma proposta da oficina.** Escolha o que fornecer para leitura e quais campos autorizar para correção. Guarde o comprovante do recorte localmente. Compartilhe apenas o contexto autorizado. Confira as diferenças antes de aplicar a [proposta](referencias/assistente.md).
+
+## Oficina offline
+
+1. Localize [Ancestrama.html](Ancestrama.html) no pacote extraído. Se você baixou só o HTML, confira a versão e, quando disponível, a soma em `SHA256.txt`.
 2. Abra o HTML em um navegador com JavaScript. Se aparecer só uma prévia, use **Abrir com** e escolha o navegador. A oficina funciona offline, sem terminal, conta ou assistente. **Como usar** abre a ajuda.
 3. Para conhecer a oficina antes de começar, escolha **Experimentar com a família do Vale**. A demonstração já vem no arquivo. Volte a **Início** para criar seu próprio projeto.
 
 **Celulares e tablets.** Ainda não houve aceite com participantes nem validação em aparelhos móveis reais. A abertura de HTML local, os downloads e a retomada podem variar entre aparelhos. Prefira o computador para editar e salvar. Para leitura no celular, experimente o PDF da edição revisada.
-
-**Skill opcional.** [Baixe ancestrama-skill-4.0.0.zip](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/ancestrama-skill-4.0.0.zip) e extraia a pasta `ancestrama`. Os links locais deste guia funcionam dentro dessa pasta, que contém a [oficina](Ancestrama.html), a [amostra](exemplo/familia.json) e as [instruções do assistente](SKILL.md). Se seu assistente aceita skills, use essa pasta. O repositório conserva as ferramentas da 3.5 para compatibilidade.
 
 ## Sua pesquisa
 
@@ -28,6 +53,15 @@ Reserve uma pasta para cada tipo de download. Os nomes abaixo são os sugeridos 
 | `Familia-privado.zip` | Conferir o livro integral em HTML e PDF. Guarde-o em local privado. |
 
 A oficina não envia dados a uma IA. Se usar um assistente externo, confira o tratamento de dados do serviço e compartilhe apenas trechos autorizados e necessários. Mantenha o projeto, os rascunhos e os contextos de pesquisa em local privado.
+
+---
+
+## Roteiros de teste
+
+Esta parte serve para avaliar a skill e a oficina com dados fictícios. O uso cotidiano termina nas instruções acima. Consulte a [rodada sem rede](#uma-rodada-sem-rede), a [seleção automática](#seleção-automática) ou o [registro de aceite](#registro-de-aceite) conforme o teste.
+
+<details>
+<summary>Mostrar roteiros, critérios e resultados pendentes</summary>
 
 ## Uma rodada sem rede
 
@@ -77,15 +111,15 @@ O JSON do rascunho admite até 104 MiB no total, com até 64 MiB para a matriz e
 4. Em novas rodadas, selecione **Imagem do capítulo** em **Editar fotos e legendas** e teste **Alterar legenda e crédito** e **Remover foto** em um JPEG original compatível. Teste também uma legenda em branco para retirá-la. Confira outras reproduções da foto em documentos. Após revisar a mudança para circulação, experimente **Nas duas edições** e confira ambas.
 5. Em outra cópia da matriz, remova uma ficha original e tente recompor. A oficina deve recusar. Consulte os [limites de edição e de tamanho do rascunho](referencias/15-entrega.md) antes de testar outras mudanças.
 
-## Assistente opcional
+## Conferir uma proposta da oficina
 
-Abra o ZIP privado salvo e escolha **Assistente**. Selecione a fonte `livro-1907`, marque apenas o localizador e a leitura e pergunte “Reformule a leitura distinguindo a margem da assinatura”. **Conferir contexto** deve mostrar só os dois campos, a pergunta e os identificadores. O recorte é privado e fica local. Em **Fonte para leitura cega**, use uma pergunta neutra. Confira a ausência dos campos, do ID original e da imagem.
+Abra o ZIP privado salvo e escolha **Assistente**. Selecione a fonte `livro-1907`. Forneça apenas o localizador (`onde`) e a leitura (`lido`). Autorize a correção somente de `lido`. Pergunte “Reformule a leitura distinguindo a margem da assinatura”. Em **Conferir contexto**, verifique os dois campos fornecidos, o único campo autorizado, a pergunta e os identificadores. Guarde o comprovante do recorte na sua máquina, sem enviá-lo. Em **Fonte para leitura cega**, use uma pergunta neutra. Confira a ausência de valores da ficha, do ID original e da imagem.
 
-Para testar com um assistente local autorizado, indique o [guia desta cópia](SKILL.md) e forneça apenas o primeiro recorte fictício. Peça a [proposta JSON](referencias/assistente.md). Compare **Revisar proposta → Conferir diferenças** com o recorte. A oficina só deve mudar a ficha após **Aplicar proposta**. Salve outra cópia e tente usar a mesma resposta. A revisão antiga deve ser recusada.
+Com um assistente autorizado, indique as [instruções desta cópia](SKILL.md) e forneça só o primeiro contexto fictício. Peça uma [proposta JSON](referencias/assistente.md). Na oficina, confira a resposta com o comprovante local. Compare **Revisar proposta → Conferir diferenças** com o recorte. Verifique se uma tentativa de mudar `onde` é recusada. A pessoa responsável revisa a mudança de `lido`. A ficha só deve mudar após **Aplicar proposta**. Salve outra cópia e tente reutilizar a resposta anterior. A revisão antiga deve ser recusada.
 
 ## Seleção automática
 
-Use um ambiente de teste em que **Ancestrama 4.0.0** já apareça como única versão de `ancestrama`. A oficina sozinha funciona sem assistente. Abrir o HTML, extrair o ZIP ou pedir ao assistente que siga o guia não demonstra seleção automática.
+Use um ambiente de teste em que **Ancestrama 4.1.0** já apareça como única versão de `ancestrama`. A oficina sozinha funciona sem assistente. Abrir o HTML, extrair o ZIP ou pedir ao assistente que siga o guia não demonstra seleção automática.
 
 Envie um pedido por sessão nova, sem mencionar a skill, mostrar a tabela ou carregar os guias. Todos os casos são fictícios. Registre em separado o pedido, o idioma, o assistente e a versão, a skill observada e o resultado da resposta. Se o cliente não mostrar qual skill usou ou houver conflito de versões, mantenha o acionamento como **pendente**.
 
@@ -189,7 +223,7 @@ Copie as tabelas para um arquivo local fora do pacote. Use uma linha por pessoa 
 | ZIP entre aparelhos · ida / ZIP to second device | pendente | |
 | ZIP entre aparelhos · volta / ZIP back to first device | pendente | |
 | Teclado e ampliação / Keyboard and zoom | pendente | |
-| Leitor de tela / Screen reader · oficina / app | pendente | |
+| Leitor de tela / Screen reader · oficina / workshop | pendente | |
 | Leitor de tela / Screen reader · HTML | pendente | |
 | Leitor de tela / Screen reader · PDF | pendente | |
 
@@ -200,3 +234,5 @@ Se houver exposição de dados, perda de versão, troca de público ou alteraç�
 ## Revisão de licenças
 
 Antes de distribuir, confira **Como usar → Autoria e licenças**, [licença](LICENSE), [créditos](AVISOS.md), [Barlow](modelo/OFL.txt), [Arimo](licencas/Arimo.LICENSE), [fflate](licencas/fflate.LICENSE), [PDFKit](licencas/pdfkit.LICENSE), [SVG-to-PDFKit](licencas/svg.LICENSE) e [PDF.js](licencas/pdfjs.LICENSE). Consulte os [avisos complementares](licencas/componentes.LICENSE). Revise também dependências indiretas, fontes transformadas, mapa, imagens e avisos nos arquivos gerados. A presença de avisos não conclui essa revisão.
+
+</details>

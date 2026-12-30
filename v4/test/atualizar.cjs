@@ -159,6 +159,52 @@ test('reserva uma nova ficha viva e conserva suas grafias na privada', () => {
   assert.doesNotMatch(JSON.stringify(par.familiar), /Nina Oculta|Nyna Confidencial|sigilo-9/);
 });
 
+test('recompõe a correção reservada no formato antigo e com o histórico gerado pela oficina', () => {
+  for (const comHistorico of [false, true]) {
+    const caso = exemplo();
+    const { acervo, nova } = caso;
+    ficha(nova, 'oculto-7').nome = 'Lia Corrigida';
+    ficha(nova, 'oculto-7').outros_nomes = ['Lya Corrigida'];
+    if (comHistorico) {
+      acervo.matriz.grafias_reservadas_anteriores = ['Lia Anterior'];
+      caso.nova = Nucleo.preservarNomesReservados(acervo.matriz, nova);
+      assert.deepEqual(caso.nova.grafias_reservadas_anteriores, ['Lia Anterior', 'Lia Sigilosa', 'Lya Protegida']);
+    }
+    const par = planejar(caso);
+    conferirPar(par);
+    assert.deepEqual(ficha(par.privada, 'oculto-7'), ficha(nova, 'oculto-7'));
+    assert.deepEqual(par.familiar, caso.familiar);
+    assert.doesNotMatch(JSON.stringify(par), /grafias_reservadas_anteriores|Lia Anterior/);
+  }
+});
+
+test('recusa retirar, substituir, inventar, duplicar ou omitir a nova grafia do histórico', () => {
+  for (const historico of [undefined, [], ['Outra Pessoa', 'Lia Sigilosa'], ['Lia Anterior', 'Lia Sigilosa', 'Outra Pessoa'],
+    ['Lia Anterior', 'Lia Sigilosa', 'Lia Sigilosa'], ['Lia Anterior']]) {
+    const caso = exemplo();
+    caso.acervo.matriz.grafias_reservadas_anteriores = ['Lia Anterior'];
+    ficha(caso.nova, 'oculto-7').nome = 'Lia Corrigida';
+    if (historico !== undefined) caso.nova.grafias_reservadas_anteriores = historico;
+    assert.throws(() => planejar(caso), /histórico de grafias reservadas/);
+  }
+});
+
+test('recusa expor os nomes reservados anteriores com o histórico autêntico da correção', () => {
+  for (const expor of [
+    ({ nova }) => { nova.livro[0].texto[0] = 'O termo fala de Lia Anterior.'; },
+    ({ familiar }) => { familiar.documentos[1].link = 'https://exemplo.invalid/Lya%20Protegida'; },
+    ({ acervo }) => { acervo.perfil = { quadros: [{ texto: ['O termo cita Lia Anterior.'] }] }; },
+  ]) {
+    const caso = exemplo();
+    const { acervo, nova } = caso;
+    acervo.matriz.grafias_reservadas_anteriores = ['Lia Anterior'];
+    ficha(nova, 'oculto-7').outros_nomes = ['Lya Corrigida'];
+    caso.nova = Nucleo.preservarNomesReservados(acervo.matriz, nova);
+    expor(caso);
+    assert.throws(() => planejar(caso), /Nome reservado em texto livre/);
+  }
+});
+
 for (const [nome, mudar] of [
   ['raiz diferente', ({ nova }) => { nova.raiz = 'p1'; }],
   ['ID removido mesmo sem referências pendentes', ({ acervo, privada }) => {
@@ -240,6 +286,11 @@ for (const [nome, mudar] of [
   }],
   ['pessoa visível passa a ser reservada', ({ nova }) => { ficha(nova, 'inicio').vivo = true; }],
   ['pessoa antes reservada passa a ser visível', ({ nova }) => { ficha(nova, 'oculto-7').vivo = false; }],
+  ['grafia anterior da matriz privada em novo parágrafo', ({ acervo, nova }) => {
+    acervo.matriz.grafias_reservadas_anteriores = ['Lia Anterior'];
+    nova.grafias_reservadas_anteriores = ['Lia Anterior'];
+    nova.livro[0].texto[0] = 'Conforme Lia Anterior.';
+  }],
   ['nome vivo em texto livre', ({ nova }) => { nova.livro[0].texto[0] = 'Segundo Lia Sigilosa.'; }],
   ['nome anterior da reservada após corrigir sua ficha', ({ nova }) => {
     ficha(nova, 'oculto-7').nome = 'Lia Corrigida';

@@ -20,7 +20,7 @@ Compare o traço na palavra difícil com outras ocorrências do mesmo escrivão.
 
 ## Pesquisa local
 
-Em **Pesquisa → Nomes**, preencha o nome e, se útil, o ano. Cole uma transcrição ou selecione vários textos em UTF-8. **Pesquisar no projeto** mostra candidatos e grafias, trechos e ocorrências nos índices. As sugestões servem para testar grafias. Mantenha a forma original na transcrição. Uma quebra de formulário separa páginas. Confira a imagem de cada resultado. O aplicativo não reconhece texto em imagens.
+Em **Pesquisa → Nomes**, preencha o nome e, se útil, o ano. Cole uma transcrição ou selecione vários textos em UTF-8. **Pesquisar no projeto** mostra candidatos e grafias, trechos e ocorrências nos índices. As sugestões servem para testar grafias. Mantenha a forma original na transcrição. Uma quebra de formulário separa páginas. Confira a imagem de cada resultado. A oficina não reconhece texto em imagens.
 
 ### Opções de busca
 

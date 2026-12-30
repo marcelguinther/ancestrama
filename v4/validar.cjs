@@ -41,7 +41,7 @@ async function principal(){
  try{
   const val=path.join(os.homedir(),'.codex/skills/.system/skill-creator/scripts/quick_validate.py');
   await etapa('estrutura.txt',python(val,'.'),
-   ['unzip','-q','v4/dist/ancestrama-skill-4.0.0.zip','-d',tmp],python(val,path.join(tmp,'ancestrama')),
+   ['unzip','-q','v4/dist/ancestrama-skill-4.1.0.zip','-d',tmp],python(val,path.join(tmp,'ancestrama')),
    python('-m','unittest','discover','-s','testes','-p','teste*.py'));
   assert(fs.readFileSync(path.join(tmp,'ancestrama/Ancestrama.html')).equals(fs.readFileSync(path.join(__dirname,'dist/Ancestrama.html'))));
  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
@@ -57,6 +57,7 @@ async function principal(){
    await etapa('pdf-acessivel.txt',node('pdf-acessivel'));
    if(process.env.ANCESTRAMA_AXE==='1')await etapa('acessibilidade.txt',node('acessibilidade'));
    await etapa('piloto.txt',node('piloto'));
+   await etapa('entrega-skill.txt',node('entrega-skill'));
    await etapa('paridade.md',node('paridade','--relatorio','--estrito'));
    if(process.env.FIREFOX_BIN||fs.existsSync('/Applications/Firefox.app/Contents/MacOS/firefox'))await etapa('firefox.txt',node('firefox'));
  }

@@ -1,4 +1,4 @@
-name: Verificar Ancestrama 4.0.0
+name: Verificar Ancestrama 4.1.0
 on:
   push:
     branches: [preview/v4, main]
@@ -83,7 +83,7 @@ jobs:
           python-version: '3.14'
       - name: Construir a oficina e a skill
         run: |
-          pacote=v4/dist/ancestrama-skill-4.0.0.zip
+          pacote=v4/dist/ancestrama-skill-4.1.0.zip
           node v4/build.cjs
           node v4/skill.cjs
           unzip -tq "$pacote"
@@ -96,6 +96,8 @@ jobs:
           npm install --prefix "$bancada" --no-save --ignore-scripts --no-audit --no-fund "playwright-core@$PLAYWRIGHT_VERSION"
           export NODE_PATH="$bancada/node_modules"
           node "$NODE_PATH/playwright-core/cli.js" install --with-deps --only-shell chromium
+          node v4/test/piloto.cjs
+          node v4/test/entrega-skill.cjs
           node v4/test/oficina.cjs "$RUNNER_TEMP/Prova de edição" chromium
       - name: Transferir somente o projeto fictício do Linux
         id: projeto

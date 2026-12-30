@@ -148,10 +148,12 @@ if (process.argv.includes('--navegador')) test('Chrome offline, Worker do aplica
     await p.click('#assistente');
     await campo('Registro').selectOption('livro-1907');
     await campo('Acervo, livro ou página').check();
+    await campo('Permitir alterar Leitura do registro').check();
     await campo('Pergunta').fill('Qual é a referência?');
     await botao('Conferir contexto');
     const c = JSON.parse(await p.locator('#conteudo pre').innerText());
-    delete c.pergunta;
+    await botao('Baixar contexto');
+    delete c.pergunta; delete c.permitidos;
     c.campos = { lido: 'Outra leitura de teste.' };
     c.justificativa = 'Exemplo';
     await botao('Revisar proposta');

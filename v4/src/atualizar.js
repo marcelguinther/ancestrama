@@ -3,6 +3,7 @@
 'use strict';
 globalThis.Atualizar=(()=>{
  const tipos=['familiar','privada'],lados=['pai','mae'];
+ const campoHistorico='grafias_reservadas_anteriores';
  const ficha=new Set(('nome pai mae ligacao_pai ligacao_mae sexo vivo privado privada reservado nasc morte origem conjuges fatos '+
    'origemMapa notaOrigem nome_paralelo grafias resumo outros_nomes evidencia_historica distante duvidas variantes_busca').split(' '));
  const camposPublicos=new Set('nome pai mae ligacao_pai ligacao_mae nasc morte sexo origem conjuges fatos resumo'.split(' '));
@@ -53,13 +54,28 @@ globalThis.Atualizar=(()=>{
    }
   }
  }
+ function conferirHistorico(antes,depois){
+  const historico=Nucleo.preservarNomesReservados(antes,{pessoas:depois.pessoas})[campoHistorico]??[];
+  const declarado=depois[campoHistorico];
+  const erro='O histórico de grafias reservadas diverge das fichas desta revisão.';
+  if(declarado===undefined){
+   // Matrizes antigas podem não declarar o histórico. Ainda assim filtre as grafias derivadas.
+   negar(antes[campoHistorico]===undefined,erro);
+  }else{
+   const grafias=new Set(declarado);
+   negar((grafias.size===declarado.length||igual(declarado,antes[campoHistorico]))&&
+    grafias.size===historico.length&&historico.every(nome=>grafias.has(nome)),erro);
+  }
+  return historico;
+ }
  function planejar(a,nova){
   const m=a.matriz,antes=indice(m.pessoas),depois=indice(nova.pessoas);
   negar(nova.raiz===m.raiz&&depois.has(m.raiz),'Use uma revisão da mesma matriz, com a mesma raiz.');
   const erros=Nucleo.conferir(nova).erros;
   negar(!erros.length,'Matriz com pendências. Confira os vínculos, IDs e evidências no projeto privado.');
-  for(const k of chaves(m,nova))if(!['pessoas','livro'].includes(k))
+  for(const k of chaves(m,nova))if(!['pessoas','livro',campoHistorico].includes(k))
    negar(igual(m[k],nova[k]),'Esta prova aceita mudanças em pessoas e parágrafos. Revise as demais alterações separadamente.');
+  const historico=conferirHistorico(m,nova);
   const edicoes={},mapas={};
   for(const t of tipos){
    const d=edicoes[t]=structuredClone(a.edicoes[t].d),priv=t==='privada';
@@ -145,7 +161,7 @@ globalThis.Atualizar=(()=>{
     capitulos.push({i,j,antigo,texto});publicado.push(texto);
    }
   }
-  Nucleo.conferirNomes(publicado,sigilo);
+  Nucleo.conferirNomes(publicado,sigilo,historico);
   for(const t of tipos){
    const d=edicoes[t];
    // Não transformar divergências pré-existentes de um leitor histórico em novas evidências.
@@ -159,7 +175,8 @@ globalThis.Atualizar=(()=>{
    }
   }
   if(reservadasNovas.size)Nucleo.conferirNomes([edicoes.familiar,editorial],[...reservadasNovas].map(id=>({...depois.get(id),vivo:true})));
-  Acervo.proteger(nova,edicoes.familiar);
+  Nucleo.conferirNomes(editorial,[],historico);
+  Acervo.proteger({...nova,[campoHistorico]:historico},edicoes.familiar);
   return {edicoes,mudancas,capitulos,novos:novos.size};
  }
  return {planejar};

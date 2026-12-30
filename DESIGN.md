@@ -1,6 +1,6 @@
 # Atlântico
 
-Padrão de leitura da Ancestrama · 3.5
+Padrão de leitura da Ancestrama · 4.1.0
 
 ## Como o livro abre
 
@@ -23,7 +23,7 @@ No mapa, as linhas unem eventos da mesma pessoa. Explique limites da posição e
 
 ## Publicação
 
-Use o [guia de entrega](referencias/15-entrega.md) para gerar uma edição nova. A primeira página do PDF reproduz a capa. A árvore ocupa uma página vetorial própria para zoom. Os anexos respeitam o público e as fontes encerram o livro. As fichas completas ficam no HTML e podem ser incluídas também no PDF com **fichas_pdf** verdadeiro. O leitor não precisa de rede para abrir a edição ou salvar o PDF incorporado.
+Use o [guia de entrega](v4/skill/referencias/15-entrega.md) para gerar uma edição nova. A primeira página do PDF reproduz a capa. A árvore ocupa uma página vetorial própria para zoom. Os anexos respeitam o público e as fontes encerram o livro. As fichas completas ficam no HTML e podem ser incluídas também no PDF com **fichas_pdf** verdadeiro. O leitor não precisa de rede para abrir a edição ou salvar o PDF incorporado.
 
 Valide em 320, 390 e 1366 px. Confira os créditos, a página inicial, a grafia alternativa, os traços entre gerações, o retorno ao capítulo, os links do sumário e os dados reservados. Teste o pacote extraído com uma família fictícia. As imagens de demonstração desta pasta usam somente a amostra.
 

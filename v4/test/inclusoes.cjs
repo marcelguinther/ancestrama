@@ -69,3 +69,13 @@ test('ao remover a segunda imagem mantém a legenda do capítulo na primeira',()
  a.edicoes.privada.d.livro[0].diagrama='original';
  assert.throws(()=>aplicar([retirar]),/diagrama/);
 });
+
+test('grafia reservada anterior continua protegida em novo capítulo',()=>{
+ const {m,aplicar}=amostra();
+ m.grafias_reservadas_anteriores=['Nome Reservado Antigo'];
+ const q={...base,texto:['Com agradecimentos a Nome Reservado Antigo.']};
+ assert.throws(()=>aplicar([q]),/reservado/);
+ const {privada,familiar}=aplicar([{...q,ambas:false}]);
+ assert.match(JSON.stringify(privada),/Nome Reservado Antigo/);
+ assert.doesNotMatch(JSON.stringify(familiar),/Nome Reservado Antigo/);
+});

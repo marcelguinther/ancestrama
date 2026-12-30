@@ -6,6 +6,8 @@ globalThis.Projecao=(()=>{
   const {dados,editorial}=Perfil.paraPublico(projeto.perfil,privado?'privada':'familiar');
   const problemas=Nucleo.conferir(dados).erros;
   if(problemas.length)throw Error(problemas.join('\n'));
+  const anteriores=dados.grafias_reservadas_anteriores??[];
+  delete dados.grafias_reservadas_anteriores;
   dados.edicao=privado?'Privada':'Familiar';
   dados.assinatura=editorial.assinatura;
   dados.editorial={quadros:editorial.quadros,bandeiras:editorial.bandeiras,data:editorial.data};
@@ -22,7 +24,9 @@ globalThis.Projecao=(()=>{
    if(par)p.nome_paralelo={...p.nome_paralelo,nome:Array.isArray(par)?par[1]:par,
     rotulo:Array.isArray(par)?par[0]:'Registro'};
   }
-  if(!privado)Nucleo.conferirNomes(dados,projeto.dados.pessoas);
+  if(!privado)Nucleo.conferirNomes(dados,projeto.dados.pessoas,[
+   ...anteriores,...(projeto.dados.grafias_reservadas_anteriores??[]),
+  ]);
   return {dados,avisos:['Perfil revisado · '+editorial.data,...padrao.avisos]};
  }
  return {preparar};

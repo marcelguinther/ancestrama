@@ -1,7 +1,7 @@
 interface:
-  display_name: "Ancestrama 4.0.0"
-  short_description: "Investigue sua família e crie uma árvore e um livro com fontes"
+  display_name: "Ancestrama 4.1.0"
+  short_description: "Skill de genealogia para Claude e GPT com pesquisa por fontes"
   icon_small: "./assets/monograma.png"
   icon_large: "./assets/monograma.png"
   brand_color: "#0E2939"
-  default_prompt: "Use $ancestrama para comparar as grafias de João no casamento fictício da família do Vale e explicar o que a leitura disponível comprova."
+  default_prompt: "Use $ancestrama para comparar os registros da minha família, explicar o que comprovam e indicar qual fonte pode resolver a dúvida."

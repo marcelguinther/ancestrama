@@ -268,7 +268,7 @@
   };
   tema.onchange();
   const objetivo = campo(area, 'Pergunta'), recorte = campo(area, 'Local e período'), ramo = campo(area, 'Ramo');
-  el(area, 'small', 'O plano sugere consultas. O aplicativo não acessa acervos por você.');
+  el(area, 'small', 'O plano sugere consultas. A oficina não acessa acervos por você.');
   const montar = () => Campanhas.gerar({
    temas: [...new Set([tema.value, ...checks.filter(([, c]) => c.checked).map(([t]) => t)])],
    objetivo: objetivo.value, recorte: recorte.value, ramo: ramo.value,

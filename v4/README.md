@@ -1,10 +1,10 @@
-# Ancestrama 4.0.0
+# Ancestrama 4.1.0 · Oficina e desenvolvimento da skill
 
-[Versão no GitHub](https://github.com/marcelguinther/ancestrama/releases/tag/v4.0.0) · [Guia da oficina](skill/README.md) · [English guide](skill/README.en.md)
+A Ancestrama é uma skill de genealogia para Claude e GPT. Comece pelo [guia da skill](../README.md) para investigar uma pergunta no assistente. O [roteiro de avaliação](test/avaliacao-skill.md) separa a seleção da skill, a qualidade das respostas e a entrega dos livros. A oficina incluída também funciona de forma independente.
 
 ## Começar sem terminal
 
-1. **[Baixe Ancestrama.html](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/Ancestrama.html)**. É o único arquivo necessário para usar a oficina no computador.
+1. Abra `Ancestrama.html` da pasta extraída da skill ou da distribuição local em `v4/dist/`. É o único arquivo necessário para usar a oficina no computador.
 2. Em **Downloads**, abra o arquivo em um navegador com JavaScript. Se aparecer só uma prévia de arquivo, use **Abrir com** e escolha o navegador. A oficina funciona offline, sem instalação, conta, servidor ou assistente. Abra **Como usar** para consultar a ajuda.
 3. Para explorar a demonstração, selecione **Experimentar com a família do Vale**. Busque **Joannes** na prévia e abra a fonte do casamento de 1907. Para trabalhar com seus dados, volte a **Início** e selecione **Começar uma pesquisa** ou **Abrir projeto**.
 
@@ -12,11 +12,11 @@ Use uma cópia privada, fora da pasta da ferramenta. **Salvar projeto privado �
 
 Para obter o livro em HTML e PDF, escolha o público, revise a prévia, gere a edição e selecione **Par em ZIP**. Confira a edição familiar antes de qualquer circulação, inclusive imagens, texto livre e dados incorporados. [Veja como distinguir os arquivos e retomar a pesquisa](skill/README.md#sua-pesquisa).
 
-**Skill opcional para assistentes.** [Baixe ancestrama-skill-4.0.0.zip](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/ancestrama-skill-4.0.0.zip) e extraia a pasta `ancestrama`. Use essa pasta com o assistente. O ZIP inclui a mesma oficina. Os links locais nos guias da skill partem da pasta extraída. Para conferir os downloads, consulte [SHA256.txt](https://github.com/marcelguinther/ancestrama/releases/download/v4.0.0/SHA256.txt).
+**Pelo assistente.** O [guia de entrega](skill/referencias/15-entrega.md) explica como preparar uma prévia e gerar o par revisado sem operar os controles manualmente. Os links nos guias internos partem da pasta extraída do ZIP.
 
 ## Limites e piloto com dados fictícios
 
-A versão 4.0.0 é destinada ao uso no computador. Não houve aceite com participantes nem validação em celulares e tablets físicos. A abertura local do HTML, os downloads e o retorno à sessão podem variar em dispositivos móveis. Prefira o computador para editar e salvar. Experimente o PDF revisado para leitura no celular.
+A oficina da versão 4.1.0 é destinada ao uso no computador. Não houve aceite com participantes nem validação em celulares e tablets físicos. A abertura local do HTML, os downloads e o retorno à sessão podem variar em dispositivos móveis. Prefira o computador para editar e salvar. Experimente o PDF revisado para leitura no celular.
 
 Use apenas dados fictícios no piloto e na reprodução de falhas. Estes roteiros descrevem o que observar. Registre cada tentativa na versão em uso, sem transferir resultados entre versões.
 
@@ -39,12 +39,12 @@ No [teste do Safari](skill/README.md#safari-em-primeiro-e-segundo-plano), gere e
 2. Em **Família**, confira se o nome “Iara do Vale” ficou oculto. Revise o material, marque a caixa de revisão e gere o livro. Abra o HTML baixado sem rede e confirme o download do PDF pelo leitor. Compare com o PDF separado.
 3. Em **Somente eu**, confira a mudança na ficha de Iara. Não compartilhe essa edição. Voltar para a edição familiar deve desativar os links privados e exigir nova revisão.
 4. Em **Editar dados**, altere o título, aplique e confira a prévia. Registre uma página na área **Pesquisa**. Ali também é possível consultar nomes, transcrições e índices e organizar campanhas.
-5. Salve e confira o ZIP privado. Reabra o aplicativo e selecione **Abrir projeto**. Confira título, diário, retomada e **Versão anterior**. O ZIP é privado, sem criptografia, e pode guardar todos os originais da pasta selecionada.
+5. Salve e confira o ZIP privado. Reabra a oficina e selecione **Abrir projeto**. Confira título, diário, retomada e **Versão anterior**. O ZIP é privado, sem criptografia, e pode guardar todos os originais da pasta selecionada.
 6. Crie uma pesquisa com duas pessoas e um vínculo. Tente confirmar sem fonte ou justificativa. O editor deve recusar. Inclua a evidência e tente de novo.
 
 ## Situação da migração
 
-A raiz do repositório conserva as ferramentas da versão 3.5 como referência de compatibilidade. A oficina usa o código de `v4` e recursos selecionados do leitor da 3.5. Para usar a skill, escolha o ZIP da versão 4.0.0. O manifesto v1 continua identificando a base e o diário. O ZIP guarda revisões em arquivos novos e preserva as versões de índices e notas alterados. Se o editor encontrar um índice manual, é possível salvar sem recalcular os índices. A retomada automática precisará de revisão.
+A raiz do repositório conserva as ferramentas da versão 3.5 como referência de compatibilidade. A oficina usa o código de `v4` e recursos selecionados do leitor da 3.5. Para usar a skill, escolha o ZIP da versão 4.1.0. O manifesto v1 continua identificando a base e o diário. O ZIP guarda revisões em arquivos novos e preserva as versões de índices e notas alterados. Se o editor encontrar um índice manual, é possível salvar sem recalcular os índices. A retomada automática precisará de revisão.
 
 ## Conferência e pesquisa
 
@@ -55,6 +55,8 @@ A raiz do repositório conserva as ferramentas da versão 3.5 como referência d
 - Use **Assistente** se desejar trocar um recorte. Salve o projeto antes de preparar uma solicitação cuja resposta chegará em outra sessão. O projeto e a revisão precisam coincidir na volta. Leia as diferenças antes de aplicar. O arquivo de contexto é privado. A ferramenta não envia nada automaticamente.
 
 ## Perfis e limites
+
+**Correções de nomes reservados.** A recomposição compara a matriz aprovada à nova matriz. Uma grafia intermediária ausente das duas pode exigir revisão editorial separada. Guarde as revisões privadas para confirmar a sequência das mudanças e mantenha o histórico de grafias intacto.
 
 Para abrir um perfil autorizado, indique a soma SHA-256 externa ou selecione a cópia já revisada de fora do pacote. A oficina reconhece o modelo v1 fictício definido em `src/perfil.js` e o formato declarativo v2. Exige recortes consistentes, uma revisão por público e todos os hashes. O modelo convertido inclui assinatura, ramos, quadros, bandeiras, caderno e links. O original continua no projeto. O editor bloqueia mudanças na matriz vinculada, pois exigem nova revisão externa. A oficina recusa perfis desconhecidos e não executa os scripts importados. Uma conversão válida ainda exige comparação da arte com o modelo aprovado.
 
@@ -102,7 +104,7 @@ A verificação de navegadores em `.github/workflows/previa-v4.yml` executa o ro
 
 ## Construção e testes
 
-Na raiz de desenvolvimento, o comando `node v4/build.cjs` gera `v4/dist/Ancestrama.html`. `node v4/skill.cjs` cria o pacote opcional `v4/dist/ancestrama-skill-4.0.0.zip`. Os guias em `v4/skill` são fontes para o pacote.
+Na raiz de desenvolvimento, o comando `node v4/build.cjs` gera `v4/dist/Ancestrama.html`. `node v4/skill.cjs` cria o pacote da skill `v4/dist/ancestrama-skill-4.1.0.zip`. Os guias em `v4/skill` são fontes para o pacote.
 
 A bancada usa Node 24, o ambiente Python de testes da Ancestrama 3.5, Poppler, Chrome, WebKit automatizado e Playwright Core. Aponte `WEBKIT_BIN` para o executável do motor da bancada, `NODE_PATH` para a pasta de módulos e, se necessário, `FIREFOX_BIN` para Firefox. A validação estrutural usa o validador local de skill-creator. Essas ferramentas servem à equipe. A oficina só requer um navegador moderno com JavaScript.
 
@@ -117,7 +119,7 @@ O adaptador opcional `node v4/cli.cjs` atende aos comandos de bancada `montar`, 
 
 ## Recursos de terceiros
 
-O construtor confere as somas de vendor/sha256.json e não baixa nada. Inclui os avisos no aplicativo, em **Como usar**. A fonte Barlow do leitor foi convertida de WOFF2 para TrueType. FontTools 4.69.1 e Brotli 1.2.1 permitiram preparar as fontes apenas na bancada.
+O construtor confere as somas de vendor/sha256.json e não baixa nada. Inclui os avisos na oficina, em **Como usar**. A fonte Barlow do leitor foi convertida de WOFF2 para TrueType. FontTools 4.69.1 e Brotli 1.2.1 permitiram preparar as fontes apenas na bancada.
 
 | Recurso | Origem | Arquivo |
 |---|---|---|

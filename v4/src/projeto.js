@@ -286,6 +286,9 @@
     if (perfil) {
       exigir(JSON.stringify(dados) === JSON.stringify(lerJSON(arquivos, projeto.base)),
         'A matriz está vinculada ao perfil editorial revisado. Revise o perfil e as duas edições antes de alterar a matriz.');
+    } else if (globalThis.Nucleo) {
+      const antes = projeto.base ? lerJSON(arquivos, projeto.base) : projeto.dados;
+      dados = Nucleo.preservarNomesReservados(antes, dados);
     }
     if (!projeto.base) {
       exigir(dados?.pessoas?.some(p => p?.id === dados.raiz && typeof p.id === 'string' &&

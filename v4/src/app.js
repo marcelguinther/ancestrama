@@ -267,13 +267,14 @@ globalThis.Oficina=(()=>{
  $('ajuda').onclick=()=>{
   const box=abrir('Como usar a oficina');
   for(const [title,body] of [
+   ['A skill e a oficina','A Ancestrama é uma skill de genealogia para Claude e GPT. Investigue as fontes na conversa com seu assistente. Nesta oficina, você pode organizar a pesquisa e gerar o livro sem conexão com a IA.'],
    ['1. Explore o exemplo','Abra a família do Vale e busque Joannes na prévia. Na ficha de João, selecione a fonte do casamento de 1907.'],
    ['2. Monte sua árvore','Crie um projeto ou abra uma cópia. Em Editar dados, registre pessoas, documentos e capítulos. Uma referência indica onde conferir a informação. Ela não garante o parentesco.'],
    ['3. Guarde seu trabalho','As mudanças ficam nesta sessão até você baixar o projeto privado. Use Conferir ZIP baixado para verificar a cópia privada. Se o navegador bloquear o download, escolha Tentar baixar de novo.'],
    ['4. Revise a edição','Confira o público e revise todas as páginas. O livro HTML funciona offline e leva o PDF. A edição privada e o ZIP do projeto devem ficar com você.'],
    ['5. Confira o que baixou','Em Conferir arquivos, selecione o HTML e o PDF no mesmo navegador e público. Para uma edição anterior, escolha a conferência parcial. A aba Versões mostra quem pode ser afetado por uma mudança.'],
-   ['6. Peça uma revisão, se quiser','Em Assistente, confira os campos do registro antes de baixar o contexto privado. A oficina não envia o arquivo. Para continuar em outra sessão, salve o projeto antes de preparar o contexto.'],
-   ['Privacidade e compatibilidade','Comece pela demonstração e guarde uma cópia dos originais. Use um computador para editar. A abertura de arquivos locais em celulares depende do sistema e do navegador. O aplicativo não consulta acervos nem envia dados a uma IA. Links de fontes externas abrem pela sua ação.']
+   ['6. Peça uma revisão, se quiser','Em Assistente, confira os dados que serão fornecidos e os campos em que aceita alterações. Para revisar em outra sessão, salve o projeto antes de preparar o contexto e guarde o comprovante local separado do arquivo que enviar.'],
+   ['Privacidade e compatibilidade','Comece pela demonstração e guarde uma cópia dos originais. Use um computador para editar. A abertura de arquivos locais em celulares depende do sistema e do navegador. A oficina não consulta acervos nem envia dados a uma IA. Links de fontes externas abrem pela sua ação.']
   ]){el(box,'h3',title);el(box,'p',body)}
   const details=el(box,'details');el(details,'summary','Autoria e licenças');el(details,'pre',RECURSOS.licencas);
  };

@@ -39,7 +39,7 @@ async function exercitar() {
   const pista = Campanhas.registrar(fila, [], { ...teste, resultado: 'pista' }, canais);
   assert.deepEqual(Campanhas.decidir(fila, [pista]).lote.map(t => t.id), ['bat']);
 
-  const { projeto, fichas, relatorio, contexto } = await demonstrar();
+  const { projeto, fichas, relatorio, contexto, comprovante } = await demonstrar();
   assert.deepEqual(relatorio.erros, []);
   assert.equal(fichas[0].id, 'joao');
   const { dados } = projeto;
@@ -55,10 +55,13 @@ async function exercitar() {
 
   // Vínculo dos IDs ilustrativos à nova demonstração, apenas neste teste de contrato.
   const [modelo] = json('assistente');
-  assert.throws(() => Agente.revisar(projeto, modelo), /outro projeto/);
-  const proposta = { ...modelo, projeto: contexto.projeto, revisao: contexto.revisao };
+  assert.throws(() => Agente.revisar(projeto, modelo, comprovante), /outro projeto/);
+  const proposta = { ...modelo, projeto: contexto.projeto, revisao: contexto.revisao, recorte: contexto.recorte };
+  for (const detalhe of ['1907', 'Joannes do Vale', 'João do Vale', 'rodapé', 'outra mão', 'natural do Porto', 'Beatriz Luz', 'moradora de Porto Alegre']) {
+    assert.ok(proposta.campos.lido.includes(detalhe), detalhe);
+  }
   const antes = structuredClone(dados);
-  const revisao = Agente.revisar(projeto, proposta);
+  const revisao = Agente.revisar(projeto, proposta, comprovante);
   assert.deepEqual(dados, antes);
   assert.deepEqual(revisao.diferencas, [{
     colecao: 'documentos', id: fonte.id, campo: 'lido', antes: fonte.lido, depois: proposta.campos.lido,
@@ -70,24 +73,24 @@ async function exercitar() {
   assert.ok(Memoria.retomar(reaberto).includes(nota));
   assert.deepEqual(reaberto.dados, revisao.dados);
   assert.deepEqual((await Projeto.anterior(reaberto)).dados, antes);
-  assert.throws(() => Agente.revisar(reaberto, proposta), /revisão/);
+  assert.throws(() => Agente.revisar(reaberto, proposta, comprovante), /revisão/);
 
   // Um perfil fictício revisado não admite alterar a matriz pelo adaptador.
   const { pacote, chave } = JSON.parse(ler(0));
   const arquivos = [new File([Buffer.from(pacote, 'base64')], 'perfil.zip')];
   await assert.rejects(Projeto.abrir(arquivos), { code: 'PERFIL_REVISAO' });
   const protegido = await Projeto.abrir(arquivos, chave);
-  const contextoProtegido = Agente.contexto(protegido, {
-    colecao: 'documentos', id: 'livro', pergunta: 'Qual a cota?', campos: ['onde'],
+  const { contexto: contextoProtegido, comprovante: local } = Agente.contexto(protegido, {
+    colecao: 'documentos', id: 'livro', pergunta: 'Qual a cota?', campos: ['onde'], permitidos: ['onde'],
   });
-  const { pergunta, ...origem } = contextoProtegido;
+  const { pergunta, permitidos, ...origem } = contextoProtegido;
   assert.throws(() => Agente.revisar(protegido, {
     ...origem, campos: { onde: 'Outra cota.' }, justificativa: 'Correção fictícia.',
-  }), /perfil/);
+  }, local), /perfil/);
 }
 
 test('piloto local · guias e adaptador da distribuição', async t => {
-  const caminho = path.resolve(__dirname, '../dist/ancestrama-skill-4.0.0.zip');
+  const caminho = path.resolve(__dirname, '../dist/ancestrama-skill-4.1.0.zip');
   const zip = fs.readFileSync(caminho);
   // Nunca execute o conteúdo de um pacote fornecido por terceiros.
   assert.ok(zip.equals(empacotar()), 'A distribuição precisa ser recomposta a partir das fontes locais.');

@@ -551,7 +551,7 @@
         if (mudancas.size) registrar(mudancas);
         marcar();
         dialog.close();
-        mostrar(data);
+        mostrar(Nucleo.preservarNomesReservados(state.dados, data));
       } finally {
         controle.disabled = false;
       }
