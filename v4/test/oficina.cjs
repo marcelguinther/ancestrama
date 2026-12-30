@@ -31,8 +31,23 @@ const zip=require('../vendor/fflate.js');
   await p.goto(app);
  }
  async function baixar(id,nome){
-  const [d]=await Promise.all([p.waitForEvent('download',{timeout:10000}),p.click(id)]);
+  const alvo=typeof id==='string'?p.locator(id):id;
+  await alvo.click({trial:true});
+  const [d]=await Promise.all([p.waitForEvent('download',{timeout:45000}),alvo.click()]);
   await d.saveAs(file(nome));
+  return d;
+ }
+ async function salvarProjeto(nome){
+  await p.getByRole('button',{name:'Salvar projeto privado',exact:true}).click();
+  const painel=p.locator('#janela[open] #conteudo');
+  const alvo=painel.getByRole('button',{name:'Baixar projeto privado',exact:true});
+  const d=await baixar(alvo,nome);
+  assert.match(d.suggestedFilename(),/^Projeto-privado-[a-f0-9]{8}\.zip$/i);
+  await p.locator('#conferirZip').waitFor({state:'visible'});
+  await p.locator('#copiaLocal').setInputFiles(file(nome));
+  await p.locator('#mudancas').filter({hasText:'Cópia conferida'}).waitFor();
+  assert.equal(await p.evaluate(()=>Oficina.state.pendente),false);
+  console.log(nome,'· download conferido com a cópia em memória');
  }
  const botao=n=>p.getByRole('button',{name:n,exact:true}).click();
  const campo=(n,v)=>p.getByLabel(n,{exact:true}).fill(v);
@@ -81,7 +96,7 @@ const zip=require('../vendor/fflate.js');
   await botao('Campanhas');await campo('Pergunta','Quem assinou?');await campo('Local e período','Porto 1910');await campo('Ramo','Vale');
   await botao('Planejar campanha');await campo('Justificativa','Exemplo');await campo('Fonte ou registro do bloqueio','Livro B');await botao('Registrar resultado');
   assert.match(await p.innerText('#conteudo'),/1 registros?/);
-  await p.click('#fechar');await p.click('#salvar');await baixar('#conteudo .principal','Projeto.zip');
+  await p.click('#fechar');await salvarProjeto('Projeto.zip');
   const projeto=zip.unzipSync(fs.readFileSync(file('Projeto.zip')));
   assert.match(Buffer.from(projeto['indices/CAMPANHAS.md']).toString(),/Quem assinou/);
   assert(Object.keys(projeto).some(k=>/^diario\/campanhas\/[^/]+\/decisoes.jsonl$/.test(k)));
@@ -135,7 +150,7 @@ const zip=require('../vendor/fflate.js');
    assert(!h.includes('PESSOA_RESTRITA')&&!h.includes('ASSINATURA_RESTRITA'));assert(h.includes('Pessoa reservada'));
   }
   p.once('dialog',async d=>{assert.match(d.message(),/arquivo manual/);await d.accept()});
-  await p.click('#salvar');await baixar('#conteudo .principal','manual.zip');
+  await salvarProjeto('manual.zip');
   assert.equal(Buffer.from(zip.unzipSync(fs.readFileSync(file('manual.zip')))['indices/FONTES.md']).toString(),'Arquivo manual');
   console.log('Sigilo legado, HTML avulso e recuperação do índice manual · OK');
   assert.deepEqual(erros,[]);assert.deepEqual(rede,[]);console.log('Criação, proteção, vínculos, JSON avulso e zero requisições HTTP(S) · OK');
