@@ -59,10 +59,38 @@ test('Chrome offline · revisa GEDCOM, exige confirmação, salva e reabre o ori
   await dialogo.getByText('Campos sem conversão (2)', { exact: true }).click();
   await dialogo.getByText(/Linha 24 · FILE.*Nenhum destino foi aberto/).waitFor();
 
-  async function baixar(nomeBotao, destino) {
+  async function baixar(nomeBotao, destino, projeto = false) {
     const alvo = p.getByRole('button', { name: nomeBotao, exact: true });
     await alvo.waitFor({state:'visible'});
-    const [download] = await Promise.all([p.waitForEvent('download',{timeout:30000}), alvo.click()]);
+    await alvo.click({ trial: true });
+    // O diagnóstico e o ZIP são downloads consecutivos. Confira a solicitação
+    // inicial antes de aceitar a recuperação pela própria interface.
+    if (projeto) await p.evaluate(() => {
+      const click = HTMLAnchorElement.prototype.click;
+      HTMLAnchorElement.prototype.click = function () {
+        if (this.download) {
+          window.primeiroZip = this.download;
+          HTMLAnchorElement.prototype.click = click;
+        }
+        return click.call(this);
+      };
+    });
+    const evento = p.waitForEvent('download', { timeout: 30000 }).catch(e => {
+      if (projeto && e.name === 'TimeoutError') return null;
+      throw e;
+    });
+    let [download] = await Promise.all([evento, alvo.click()]);
+    if (!download) {
+      assert.match(await p.evaluate(() => window.primeiroZip), /^Projeto-privado-[a-f0-9]{8}\.zip$/);
+      assert.equal(await p.evaluate(() => Oficina.state.pendente), true);
+      assert.deepEqual(erros, []);
+      t.diagnostic('Segundo download sem resposta. Usando Tentar baixar de novo.');
+      [download] = await Promise.all([
+        p.waitForEvent('download', { timeout: 30000 }),
+        p.getByRole('button', { name: 'Tentar baixar de novo', exact: true }).click(),
+      ]);
+      assert.equal(download.suggestedFilename(), await p.evaluate(() => window.primeiroZip));
+    }
     await download.saveAs(destino);
     return download.suggestedFilename();
   }
@@ -91,7 +119,7 @@ test('Chrome offline · revisa GEDCOM, exige confirmação, salva e reabre o ori
 
   await p.getByRole('button', { name: 'Salvar projeto privado', exact: true }).click();
   const saida = join(dir, 'projeto.zip');
-  assert.match(await baixar('Baixar projeto privado', saida), /^Projeto-privado-[a-f0-9]{8}\.zip$/);
+  assert.match(await baixar('Baixar projeto privado', saida, true), /^Projeto-privado-[a-f0-9]{8}\.zip$/);
   const arquivos = unzipSync(readFileSync(saida));
   const pasta = 'importacao/gedcom/';
   assert.deepEqual(Buffer.from(arquivos[pasta + 'original.ged']), original);
