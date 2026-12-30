@@ -1,125 +1,94 @@
-# Ancestrama 4.4.1
+<h1 align="center"><img src="assets/ancestrama.png" alt="Ancestrama" width="420"></h1>
 
-**Ancestrama is a genealogy skill for Claude and GPT.** Start with a question about an ancestor, compare records or pick up an existing family history project. You can turn your findings into an interactive family tree and a PDF book with sources.
+**Build your family tree from what you already know.** Ancestrama is a genealogy skill that compares family stories, documents and existing trees with online records to trace relationships and show the evidence behind each connection.
 
-[Download the 4.4.1 skill](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.1/ancestrama-skill-4.4.1.zip) · [Português](README.md) · [Get started](#get-started) · [Sample book](exemplo/familia-do-vale.pdf) · [Offline workshop](#offline-workshop)
+## 1. Ask Codex or Claude Code to install Ancestrama
 
-## Get started
+Copy this message into **Codex** or **Claude Code** on your computer. You can send it as written.
 
-Start with a question for [your assistant](#use-an-assistant). You can research your family without opening the workshop or building a tree.
+```text
+Install Ancestrama in this assistant and set up my family history project.
+If the skill is already installed, use the existing copy without replacing it.
+Otherwise, get ancestrama.zip and SHA256.txt from the official release at
+https://github.com/marcelguinther/ancestrama/releases/latest
 
-Choose a request, replace the **[fields in brackets]** with what you know and leave out any details you don’t have. Hide information about living people and share only excerpts you have permission to use.
+Verify the SHA-256 checksum before extracting. If it matches, install the
+entire ancestrama folder under ~/.agents/skills/ for Codex or
+~/.claude/skills/ for Claude Code.
 
-**I have a family story**
+Create a private research folder separate from the skill.
+Check the installation and read SKILL.md to start in this conversation.
+If anything blocks installation, explain what’s missing.
 
-> In my family, [who told the story] said that [family story]. How can I start checking this account?
+Ask what I want to discover about my family, what I already know and
+whether I have documents, a FamilySearch tree or a GEDCOM (.ged) file.
+```
 
-**I’m looking for a record**
+Review any requests for permission to access GitHub or create files. When the assistant asks about your family, start with a story, attach documents or bring an existing tree as a **GEDCOM (.ged)** file.
 
-> I’m looking for a [type of event] record for [name] in [place] around [year]. Search the online archives you can access. Cite the sources you checked and suggest where to look next.
+<details>
+<summary>How do I import the skill in Claude on the web, ChatGPT or Gemini?</summary>
 
-**I have a certificate**
+- **[Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)** · Open **Plugins → Add → Upload plugin** and select the Ancestrama package.
+- **[ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)** · Under **Plugins → Skills → Add → Upload from your computer**, import the skill and check that it appears in your installed skills.
+- **[Gemini](https://support.google.com/gemini/answer/18977944?hl=en)** · Under **Skills → Create → Upload**, select Ancestrama’s `SKILL.md` file, review it and select **Create**. This imports the main instructions.
 
-> My question about [name]’s certificate is [question]. Transcribe the relevant passage, mark anything you can’t read and explain what the document establishes.
+**Which file should I select?**
 
-**I found two spellings**
+Look for `ancestrama-skill-4.4.1.zip` on the [4.4.1 release page](https://github.com/marcelguinther/ancestrama/releases/tag/v4.4.1). For Claude or ChatGPT, select the package on your computer. For Gemini, extract the `ancestrama` folder and select `SKILL.md`. The guides and workshop remain in the extracted folder.
 
-> In the record for [event, place and year], the signature reads “[spelling in the signature]” and the margin says “[spelling in the margin]”. How should I record both spellings? What other document could help explain the difference?
+If Claude shows **Customize**, use **Skills → + → Create skill → Upload a skill**. If your account does not support importing skills, [open the instructions](https://raw.githubusercontent.com/marcelguinther/ancestrama/main/SKILL.md) and paste the text into your conversation.
 
-**I want to check a relationship**
+</details>
 
-> My tree lists [person A] as [person B]’s [relationship]. The source is [excerpt or reference]. What supports this relationship? How can I rule out namesakes? Leave a short note with the next step.
+## 2. Bring what you know about your family
 
-For online searches, use only the public details needed for the search. If the assistant can’t open a record, provide the book and folio or share an excerpt you have permission to use.
+Start with yourself and the people who connect one generation to the next. Gather as much information as you can. Each detail gives Ancestrama another lead to investigate.
 
-### Research guides
+- **People** · Include parents, children, siblings, grandparents, aunts, uncles, cousins and spouses, including living relatives. Record birth names, married names, nicknames and spelling variants.
+- **Times and places** · Gather dates, towns, neighborhoods, parishes, old addresses, occupations and migration routes. Approximate dates help too.
+- **Documents** · Collect certificates, baptism records, passports, letters, annotated photos, obituaries and family notebooks. Photograph the entire page and any notes on the back.
+- **Stories** · Note who told you each story. Keep both accounts when relatives remember an event differently.
 
-The [Brazilian research guide](referencias/fontes-brasil.md) covers twelve sources, including parish boundaries, immigration and records of enslaved and freed people. [Import a GEDCOM](v4/skill/referencias/gedcom.md) to review possible namesakes and preserve the original. The [research log](v4/skill/referencias/11-operacao.md) tracks images you checked, could not open or still need to read.
+Keep the originals in a private folder. Attach the files you have permission to share with the assistant or grant access to the folder through your account’s available tools. For large collections, work one branch at a time. You can add more documents as you go.
 
-## Use an assistant
+## 3. Bring an existing tree
 
-[Download the ZIP](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.1/ancestrama-skill-4.4.1.zip) and choose your assistant below. The file `ancestrama-skill-4.4.1.zip` contains one `ancestrama/` folder with instructions, guides, sample data, scripts and the optional offline workshop. For local clients, keep `SKILL.md` directly inside that folder.
+If you’re starting a new tree, [go straight to the conversation](#4-start-your-research).
 
-If you use an earlier version, keep the original private ZIP and open a copy in the workshop. To apply a previous suggestion, create a fresh excerpt and select which fields the assistant may change. [Proposal review guide in Portuguese](v4/skill/referencias/assistente.md).
+**Using FamilySearch?** Bring the [person ID or profile link](https://www.familysearch.org/pt/blog/como-usar-os-numeros-de-id-da-pessoa-no-familysearch) and links to the records attached to each person. Ask the assistant to check the sources it can access with your permission. If you need to open a restricted image yourself, share the reference or an authorized copy.
 
-| Where you work | How to start |
-|---|---|
-| [Claude Code](https://code.claude.com/docs/en/skills) | Extract the ZIP. Place the entire folder at `~/.claude/skills/ancestrama/`. Start a new session and type `/ancestrama` followed by your question. |
-| [Codex](https://developers.openai.com/codex/skills/) | In a workspace separate from your family records, extract the skill to `.agents/skills/ancestrama/`. Start a session in that workspace and ask `Use $ancestrama` followed by your question. |
-| [Claude](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) | If your account supports custom skills, import the ZIP with `ancestrama/` at its root and enable the skill. |
-| [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) | Where available, open Skills and choose **Add → Upload from your computer**. If uploads or the file format are unavailable, use manual context. |
+To transfer people, dates and relationships between tools, export a **GEDCOM (.ged)** file.
 
-**Manual context.** Point the assistant to the folder and ask it to follow `SKILL.md`. In a text-only chat, paste the instructions and relevant excerpts. You can do this without installing the skill. To test automatic selection, ask the question in a new session without mentioning the skill. Only mark it as selected if the client shows which skill it used.
+- **[FamilySearch](https://www.familysearch.org/innovate/export)** · Use a compatible tree management app from the [Solutions Gallery](https://www.familysearch.org/en/innovate/solutions-gallery/) that can retrieve your data and export GEDCOM. FamilySearch retired its direct export tool.
+- **[MyHeritage](https://www.myheritage.com/help/pt-BR/articles/12851866-como-faco-para-baixar-exportar-um-arquivo-gedcom-da-minha-arvore-genealogica-do-meu-site-da-familia)** · Under **Family tree → Manage trees**, select **Export to GEDCOM** beside your tree.
+- **[Ancestry](https://help.ancestry.com/hc/en-us/articles/53933352542867-Uploading-and-Downloading-Trees)** · As the tree owner, open **Tree Settings → Export tree**. Extract the `.ged` file from the downloaded ZIP.
+- **[Gramps](https://www.gramps-project.org/wiki/index.php/Gramps_5.2_Wiki_Manual_-_Manage_Family_Trees)** · Open your tree and choose **Family Trees → Export**, then select GEDCOM.
 
-Reading images, opening files, searching online archives and running scripts depend on the tools and permissions available in your environment. Check that the assistant identifies the sources it actually consulted. Share only the necessary material you have permission to share.
+### How to import a GEDCOM (.ged) file
 
-## From research to a book
+1. Open `Ancestrama.html` in the extracted package or [get the workshop separately](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.1/Ancestrama.html). The controls are in Portuguese. Choose **Importar GEDCOM** and select the `.ged` or `.gedcom` file.
+2. Check the relationships and conversion warnings. Choose the starting person, create the private project and save its ZIP. Each import creates a separate project. Keep original documents and photos handy as they may be missing from the export.
+3. To investigate a person or source in chat, open **Assistente → Preparar contexto**. Choose the fields and enter your question. Select **Conferir contexto**, then **Baixar contexto**. Attach the JSON to the chat and keep the local receipt on your computer.
 
-Keep a private folder for each family outside the skill. Use the [project manifest](v4/skill/referencias/14-projeto.md) to locate the current dataset and journal. Preserve IDs, original files and earlier versions. The repository retains the 3.5 tools for compatibility.
+The [importer](v4/skill/referencias/gedcom.md) accepts UTF-8 GEDCOM 5.5.1 and 7.0.x files up to 16 MiB. Imported relationships start as leads to verify. The workshop does not automatically sync with FamilySearch or the chat.
 
-An assistant with local execution can use the package’s `scripts/entregar.cjs` with a standard dataset or a project ZIP. This requires Node.js 24, `playwright-core` and Chrome or Chromium. A person must review the preview for each audience before generating the final HTML and PDF pair. Check both files and their sources. See the [delivery guide](v4/skill/referencias/15-entrega.md).
+## 4. Start your research
 
-For a project with a linked layout profile, use the complete project ZIP. The script accepts profiles recognized by the workshop when you supply the independently approved external SHA-256 checksum with `--perfil-revisado`. Reopening or rebuilding approved editions with an editorial receipt requires the offline workshop.
+Tell the assistant what you want to discover. If you’ve already asked your question, pick up where you left off.
 
-## Read the sample book
+> My question about [person or branch] is [question]. Compare the documents and tree I shared. Search FamilySearch and other accessible archives. Cross-check names, dates, places, relatives, godparents and witnesses. Cite the sources behind each relationship and explain what remains uncertain. How can I tell people with the same name apart?
 
-Open the [PDF](exemplo/familia-do-vale.pdf) and find **Árvore da família** (Family tree). In the [tree](exemplo/arvore.png), each line connects a child to a parent. The [five labels](v4/skill/referencias/dados.md) describe the evidence for that relationship.
+For each generation, review who has been identified, which records support each connection and where to look next. Bring new findings back to the conversation to trace connections between branches.
 
-| Portuguese label | English | Line | What it means |
-| --- | --- | --- | --- |
-| Documentado | Documented | Solid | A cited record supports the link. |
-| Confirmado | Confirmed | Solid | A record or written explanation supports confirmation. |
-| Provável | Probable | Dashed | The evidence points the same way but is incomplete. |
-| Relato familiar | Family account | Dashed | The family reported the relationship. |
-| Pista | Clue | Dashed | The link is a hypothesis to test. |
+## 5. Save your work and make a book
 
-A link without an assigned level also has a dashed line. Raul’s baptism (`bat`) names João and Beatriz as his parents. The dashed line from Eva to Luzia needs more evidence. Two neighbors shared Luzia’s name.
+Use the [research log](v4/skill/referencias/11-operacao.md) to review the records you checked, the images you couldn’t access and the next question for each branch.
 
-To find the marriage entry, look up `livro-1907` under **Fontes da pesquisa** (Research sources) on the last page.
+Explore the family tree, map and timeline in the workshop. To [create the book in HTML and PDF](v4/skill/referencias/15-entrega.md), choose **Somente eu** for the private edition or **Família** for the family edition. Review both before sharing. Keep the private project ZIP in a safe place. It can include original documents and is unencrypted.
 
-**Successive corrections.** When rebuilding an approved book, the workshop checks the history of protected names. If a name changed several times since approval, an intermediate spelling may require a separate editorial review. Keep the history and your private copies.
+[Brazilian sources](referencias/fontes-brasil.md) · [Immigration](referencias/imigracao.md) · [Workshop guide](v4/README.md) · [MIT license](LICENSE) · [Credits](AVISOS.md)
 
-## Offline workshop
+[Português](README.md) · [Suggest a public source](https://github.com/marcelguinther/ancestrama/issues/new?template=sugerir-fonte.yml)
 
-**New in 4.4** · Open **Pesquisa → Investigar**. In the demo with the [Vale family data](exemplo/familia.json), find João and compare the suggested spellings with his signature in the marriage record. In your tree, filter by name or ID to review opposing citations, inconsistent dates and possible namesakes. The workshop lists up to 300 findings and leaves your records intact. The [migration guide](referencias/imigracao.md) covers Germany, Italy, Portugal and Poland in Portuguese.
-
-Choose **Preparar campanha** to turn a question into a research plan. Add a place, time period and branch. Under **Campanhas → Investigar em paralelo**, review independent tasks and alternative routes. Share only authorized excerpts. The workshop organizes the queue locally without contacting archives or starting agents.
-
-**Timeline** · In the workshop, select **Incluir cronologia e perguntas com fontes** before reviewing your preview. Open **Sumário → Ver cronologia e perguntas** in the reader. Branches come from the book’s chapters. The PDF can include up to three questions linked to source pages, one per person. Review the result for each audience. This session option is disabled for approved editorial profiles. On narrow screens, **Ler nomes** zooms in on the tree and **Enquadrar** restores the full view.
-
-Open the package’s `Ancestrama.html` in a desktop browser or [download the workshop separately](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.1/Ancestrama.html). The workshop runs without a terminal, an account or an AI assistant. Its controls are in Portuguese. Choose **Experimentar com a família do Vale** to try the demo. Search for **Joannes** and open the marriage source. Choose **Começar uma pesquisa** for a new project or **Abrir projeto** to resume from a private ZIP, a folder with `genealogia.json` or an Ancestrama JSON dataset and its attachments.
-
-**If your tree is in GEDCOM**, choose **Importar GEDCOM**. The workshop imports a [subset of versions 5.5.1 and 7 in UTF-8](v4/skill/referencias/gedcom.md). Review the warnings and choose the starting person. The import creates a new private project without merging trees. Keep the original and review anything left out. Imported relationships start as leads.
-
-[Source coverage for each claim](v4/skill/referencias/dados.md) helps you spot gaps. A citation alone can’t establish a relationship.
-
-**Save before closing.** Choose **Salvar projeto privado → Baixar projeto privado**. Select **Conferir ZIP baixado** and choose your saved copy to check that it matches. Reopen it under **Abrir projeto**. See the [English guide](v4/skill/README.en.md). User acceptance testing and testing on physical phones and tablets are still pending.
-
-## Which file to keep
-
-| File | Purpose |
-|---|---|
-| `Ancestrama.html` | Open the workshop. Save your research separately in a project. |
-| `Projeto-privado-….zip` | Resume research with original files and revision history. Keep this unencrypted ZIP private. |
-| `Familia.zip` | Read the family edition in HTML and PDF. Review both before considering distribution. |
-| `Familia-privado.zip` | Read the complete book in HTML and PDF. Keep both files private. |
-
-To make the book, choose **Família** (family) or **Somente eu** (private). Review the content, confirm your review, generate the edition and choose **Par em ZIP**. Extract the pair and check it under **Conferir arquivos** in the same browser with the same audience selected. You can also download the embedded PDF from the offline HTML reader.
-
-## Privacy
-
-Work on a copy. Keep originals and project history in a private folder outside the skill and repository. Selecting a project folder can include every file inside it in the private ZIP. Before sharing a family edition, check text, photos, captions, links, embedded data and the PDF. Details can identify someone even with their name hidden.
-
-The workshop does not query archives or send data to an AI service. If using an external assistant, check how it handles data and share only necessary, authorized excerpts. Use fictional data for the pilot and public issue reports.
-
-## For developers
-
-With Node.js 24, run `node v4/build.cjs` followed by `node v4/skill.cjs` at the repository root. The ZIP and HTML go to `v4/dist/`. See the [test setup](v4/README.md) and [skill evaluation cases](v4/test/avaliacao-skill.md) in Portuguese.
-
-## License
-
-Ancestrama uses the [MIT License](LICENSE). Keep the [third-party notices](AVISOS.md) when redistributing it.
-
-## Suggest a source
-
-Use the [public contribution form](https://github.com/marcelguinther/ancestrama/issues/new?template=sugerir-fonte.yml) to propose an archive, a correction or a research method. Include institutional links and fictional examples only. Suggestions are reviewed before inclusion.
+**Ancestrama** · Marcel Guinther Silveira Barbosa
