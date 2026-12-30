@@ -704,7 +704,11 @@
     }
     ler(dados);
     // Uma quebra invisível pode separar palavras ou interromper uma palavra.
-    const bruto = partes.join(' ');
+    // Em transcrições, o hífen no fim da linha pode cortar uma palavra
+    // ou separar dois termos. Preserve as duas leituras, sem mudar o original.
+    const quebra = /([\p{L}\p{M}])[-\u00ad\u2010\u2011][ \t]*(?:\r\n?|[\n\u2028\u2029])[ \t]*(?=\p{L})/gu;
+    const juntar = t => t.replace(quebra, '$1\u200b');
+    const bruto = partes.map(juntar).join(' ');
     const texto = ' ' + chaveReservada(bruto) + ' ';
     const invisiveis = /[\p{Cf}\u034f\ufe00-\ufe0f]+/gu;
     // Conserve os pontos ambíguos em separado. Cada um pode representar uma
@@ -715,18 +719,29 @@
         .replace(/[ \0]+/g, s => s.includes(' ') ? ' ' : '\0');
     }
     const marcado = bruto.search(invisiveis) < 0 ? '' : ' ' + marcar(bruto) + ' ';
-    function contem(nome) {
+    const particulas = new Set(['de', 'da', 'das', 'do', 'dos']);
+    function contem(nome, simples = texto, especial = marcado) {
+      nome = juntar(nome);
       const chave = chaveReservada(nome);
       if (!chave) return false;
-      if (texto.includes(' ' + chave + ' ')) return true;
+      if (simples.includes(' ' + chave + ' ')) return true;
       const ambiguo = nome.search(invisiveis) >= 0;
-      if (!marcado && !ambiguo) return false;
+      const reduzir = / (?:de|das?|dos?) /.test(chave);
+      if (!especial && !ambiguo && !reduzir) return false;
       // A ambiguidade pode vir da ficha ou do texto. Cada fronteira tem
       // uma só posição possível, sem expandir combinações de grafias.
       const termo = ambiguo ? marcar(nome).replace(/^[ \0]|[ \0]$/g, '') : chave;
-      const palavras = termo.split(' ').map(p => p.split('\0')
-        .map(t => [...t].join('\\x00?')).join('[ \\x00]?'));
-      return new RegExp('[ \\x00]' + palavras.join('[ \\x00]') + '[ \\x00]', 'u').test(marcado || texto);
+      const termos = termo.split(' ');
+      const limite = '[ \\x00]';
+      // Cada partícula entre duas palavras pode ser omitida. Manter as
+      // vizinhas obrigatórias evita cadeias de alternativas sobrepostas.
+      const padrao = termos.map((p,i) => {
+        const palavra = p.split('\0').map(t => [...t].join('\\x00?')).join('[ \\x00]?') + limite;
+        const opcional = reduzir && i > 0 && i < termos.length-1 && particulas.has(p)
+          && !particulas.has(termos[i-1]) && !particulas.has(termos[i+1]);
+        return opcional ? '(?:' + palavra + ')?' : palavra;
+      }).join('');
+      return new RegExp(limite + padrao, 'u').test(especial || simples);
     }
     const nomes = new Set(anteriores);
     for (const pessoa of pessoas) {
@@ -738,15 +753,15 @@
       const campos = ['nome','resumo','titulo','texto','legenda','nasc','morte','fatos','duvidas',
         'ligacao_pai','ligacao_mae','grafias','outros_nomes','lido','transcricao','explicacao',
         'credito','onde','link','nota','imagem','foto','referencia','pais_nome','acervo','intro'];
-      const chave = ' ' + chaveReservada(nome) + ' ';
       function localizar() {
         for (const grupo of ['pessoas','livro','documentos','lugares','grupos']) {
           for (const [i,item] of lista(dados[grupo]).entries()) {
             for (const campo of campos) {
               const valor = item?.[campo];
               if (!valor || (['imagem','foto'].includes(campo) && typeof valor === 'string')) continue;
-              const texto = typeof valor === 'string' ? valor : JSON.stringify(valor,(k,v)=>k==='src'?undefined:v);
-              if ((' ' + chaveReservada(texto) + ' ').includes(chave))
+              const texto = typeof valor === 'string' ? juntar(valor) : JSON.stringify(valor,
+                (k,v) => k === 'src' ? undefined : typeof v === 'string' ? juntar(v) : v);
+              if (contem(nome, ' ' + chaveReservada(texto) + ' ', ' ' + marcar(texto) + ' '))
                 return ' Confira no recorte familiar · ' + grupo + ' · item ' + (i+1) + ' · ' + campo + '.';
             }
           }

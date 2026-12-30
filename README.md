@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/marcelguinther/ancestrama/releases/download/v4.4.0/ancestrama-skill-4.4.0.zip"><strong>Baixar a skill 4.4.0</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/marcelguinther/ancestrama/releases/download/v4.4.1/ancestrama-skill-4.4.1.zip"><strong>Baixar a skill 4.4.1</strong></a> &nbsp;·&nbsp;
   <a href="README.en.md">English</a> &nbsp;·&nbsp;
   <a href="#como-começar"><strong>Como começar</strong></a> &nbsp;·&nbsp;
   <a href="exemplo/familia-do-vale.pdf">Livro de exemplo</a> &nbsp;·&nbsp;
@@ -17,7 +17,7 @@
 
 ## Como começar
 
-**Quer ver como funciona?** Abra a demonstração do Vale na [oficina offline](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.0/Ancestrama.html). Procure Joannes na árvore e abra a fonte do casamento. Na ficha de Eva, descubra por que uma inicial ainda deixa duas candidatas à maternidade.
+**Quer ver como funciona?** Abra a demonstração do Vale na [oficina offline](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.1/Ancestrama.html). Procure Joannes na árvore e abra a fonte do casamento. Na ficha de Eva, descubra por que uma inicial ainda deixa duas candidatas à maternidade.
 
 - [Explore 12 fontes brasileiras](referencias/fontes-brasil.md#catálogo-piloto) para investigar mudanças de freguesia, imigração portuguesa e famílias de pessoas escravizadas ou libertas.
 - [Traga sua árvore GEDCOM](v4/skill/referencias/gedcom.md) para um projeto privado. Confira possíveis homônimos e guarde o original.
@@ -52,7 +52,7 @@ Segundo a leitura do casamento de 1907 (livro B, folha 17), João assinou e outr
 
 ## Usar com um assistente
 
-[Baixe a skill em ZIP](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.0/ancestrama-skill-4.4.0.zip) e escolha seu assistente. Para experimentar a árvore e o livro no computador, [abra a oficina offline](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.0/Ancestrama.html) após baixar o HTML. O arquivo `ancestrama-skill-4.4.0.zip` reúne as instruções, os guias, a família fictícia, os scripts e a oficina offline em uma pasta `ancestrama/`. Nos clientes locais, mantenha `SKILL.md` diretamente nessa pasta.
+[Baixe a skill em ZIP](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.1/ancestrama-skill-4.4.1.zip) e escolha seu assistente. Para experimentar a árvore e o livro no computador, [abra a oficina offline](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.1/Ancestrama.html) após baixar o HTML. O arquivo `ancestrama-skill-4.4.1.zip` reúne as instruções, os guias, a família fictícia, os scripts e a oficina offline em uma pasta `ancestrama/`. Nos clientes locais, mantenha `SKILL.md` diretamente nessa pasta.
 
 Se vier de uma versão anterior, preserve o ZIP privado e abra uma cópia na oficina. Para aplicar uma sugestão antiga do assistente, gere um novo recorte e escolha os campos que ele pode alterar. [Como revisar uma proposta](v4/skill/referencias/assistente.md).
 

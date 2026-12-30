@@ -216,6 +216,61 @@ test('recusa nome reservado e grafias em texto livre com pontuação, caixa e ac
   }
 });
 
+test('protege nomes reservados com hifenização e omissão de partícula', async t => {
+  for (const [caso, nome, reservado] of [
+    ['quebra de linha com hífen', 'Iara do Va-\nle', true],
+    ['partícula omitida', 'Iara Vale', true],
+    ['sobrenome distinto', 'Iara Valeiro', false],
+  ]) await t.test(caso, () => {
+    const transcricao = 'Consta no termo fictício: ' + nome + '.';
+    const base = {
+      raiz: 'r',
+      pessoas: [{ id: 'r', nome: 'Iara do Vale', vivo: true }],
+      documentos: [{ id: 'termo', titulo: 'Registro fictício', transcricao }],
+    };
+    const antes = structuredClone(base);
+    assert.equal(documento(preparar(base, true).dados, 'termo').transcricao, transcricao);
+    if (reservado) {
+      assert.throws(() => preparar(base), erro => {
+        assert.match(erro.message, /Nome reservado em texto livre/);
+        assert.doesNotMatch(erro.message, /Iara|Vale/iu);
+        return true;
+      });
+    } else {
+      assert.equal(documento(preparar(base).dados, 'termo').transcricao, transcricao);
+    }
+    assert.deepEqual(base, antes);
+  });
+});
+
+test('omite partículas internas de forma independente e localiza o capítulo', () => {
+  for (const texto of ['Iara Serra do Vale', 'Iara da Serra Vale', 'Iara Ser-\r\nra Vale']) {
+    const base = exemplo();
+    pessoa(base, 'iara').nome = 'Iara da Serra do Vale';
+    base.livro[0].texto.push(texto);
+    assert.throws(() => preparar(base), /Nome reservado.*livro · item 1 · texto/);
+    assert.equal(preparar(base, true).dados.livro[0].texto.at(-1), texto);
+  }
+});
+
+test('preserva fichas homônimas por ID na investigação da edição privada', () => {
+  require('../src/investigacao.js');
+  const base = {
+    raiz: 'r',
+    pessoas: [
+      { id: 'r', nome: 'Iara do Vale', vivo: true },
+      { id: 's', nome: 'Iara do Vale', vivo: true },
+    ],
+  };
+  const antes = structuredClone(base);
+  const { dados } = preparar(base, true);
+  const { achados } = Investigacao.analisar(dados);
+  const homonimos = achados.filter(achado => achado.tipo === 'homonimos');
+  assert.deepEqual(homonimos.map(achado => achado.pessoas), [['r', 's']]);
+  assert.deepEqual(dados.pessoas, antes.pessoas);
+  assert.deepEqual(base, antes);
+});
+
 test('protege nomes reservados com espaços invisíveis e variantes em texto e links', async t => {
   const reservada = {
     id: 'r', nome: 'Márcia do Morro', vivo: true,

@@ -1,4 +1,4 @@
-name: Verificar Ancestrama 4.4.0
+name: Verificar Ancestrama 4.4.1
 on:
   push:
     branches: [preview/v4, main]
@@ -83,7 +83,7 @@ jobs:
           python-version: '3.14'
       - name: Construir a oficina e a skill
         run: |
-          pacote=v4/dist/ancestrama-skill-4.4.0.zip
+          pacote=v4/dist/ancestrama-skill-4.4.1.zip
           node v4/build.cjs
           node v4/skill.cjs
           unzip -tq "$pacote"

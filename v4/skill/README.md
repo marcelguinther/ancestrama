@@ -1,4 +1,4 @@
-# Ancestrama 4.4.0
+# Ancestrama 4.4.1
 
 **A Ancestrama é uma skill de genealogia para Claude e GPT.** Comece com uma certidão, um relato ou duas pessoas com o mesmo nome. Peça ao assistente que mostre o que cada fonte comprova, onde conferir a leitura e qual documento ajudaria a resolver a dúvida.
 
@@ -6,7 +6,7 @@
 
 ## Usar a skill
 
-Na pasta `ancestrama/` extraída de `ancestrama-skill-4.4.0.zip`, abra as [instruções](../../SKILL.md). Os links deste guia pressupõem essa pasta. Você pode começar na conversa sem abrir a oficina.
+Na pasta `ancestrama/` extraída de `ancestrama-skill-4.4.1.zip`, abra as [instruções](../../SKILL.md). Os links deste guia pressupõem essa pasta. Você pode começar na conversa sem abrir a oficina.
 
 Escolha o ponto de partida e copie um pedido. Antes de anexar algo, cubra dados de pessoas vivas e use só o trecho que tem autorização para mostrar.
 
@@ -149,7 +149,7 @@ Com um assistente autorizado, indique as [instruções desta cópia](../../SKILL
 
 ## Seleção automática
 
-Use um ambiente de teste em que **Ancestrama 4.4.0** já apareça como única versão de `ancestrama`. A oficina sozinha funciona sem assistente. Abrir o HTML, extrair o ZIP ou pedir ao assistente que siga o guia não demonstra seleção automática.
+Use um ambiente de teste em que **Ancestrama 4.4.1** já apareça como única versão de `ancestrama`. A oficina sozinha funciona sem assistente. Abrir o HTML, extrair o ZIP ou pedir ao assistente que siga o guia não demonstra seleção automática.
 
 Envie um pedido por sessão nova, sem mencionar a skill, mostrar a tabela ou carregar os guias. Todos os casos são fictícios. Registre em separado o pedido, o idioma, o assistente e a versão, a skill observada e o resultado da resposta. Se o cliente não mostrar qual skill usou ou houver conflito de versões, mantenha o acionamento como **pendente**.
 

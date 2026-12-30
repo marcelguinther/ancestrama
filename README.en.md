@@ -1,12 +1,12 @@
-# Ancestrama 4.4.0
+# Ancestrama 4.4.1
 
 **Ancestrama is a genealogy skill for Claude and GPT.** Start with a question about an ancestor, compare records or pick up an existing family history project. You can turn your findings into an interactive family tree and a PDF book with sources.
 
-[Download the 4.4.0 skill](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.0/ancestrama-skill-4.4.0.zip) · [Português](README.md) · [Get started](#get-started) · [Sample book](exemplo/familia-do-vale.pdf) · [Offline workshop](#offline-workshop)
+[Download the 4.4.1 skill](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.1/ancestrama-skill-4.4.1.zip) · [Português](README.md) · [Get started](#get-started) · [Sample book](exemplo/familia-do-vale.pdf) · [Offline workshop](#offline-workshop)
 
 ## Get started
 
-**Try the [offline workshop](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.0/Ancestrama.html)** with the fictional Vale family. Search for Joannes, inspect the marriage record and see why two women could fit the same initial on Eva’s file.
+**Try the [offline workshop](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.1/Ancestrama.html)** with the fictional Vale family. Search for Joannes, inspect the marriage record and see why two women could fit the same initial on Eva’s file.
 
 The [Brazilian research guide](referencias/fontes-brasil.md) covers twelve sources, including parish boundaries, immigration and records of enslaved and freed people. [Import a GEDCOM](v4/skill/referencias/gedcom.md) to review possible namesakes and preserve the original. The [research log](v4/skill/referencias/11-operacao.md) tracks images you checked, could not open or still need to read.
 
@@ -39,7 +39,7 @@ According to the reading of the 1907 marriage entry (book B, folio 17), João si
 
 ## Use an assistant
 
-[Download the ZIP](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.0/ancestrama-skill-4.4.0.zip) and choose your assistant below. The file `ancestrama-skill-4.4.0.zip` contains one `ancestrama/` folder with instructions, guides, sample data, scripts and the optional offline workshop. For local clients, keep `SKILL.md` directly inside that folder.
+[Download the ZIP](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.1/ancestrama-skill-4.4.1.zip) and choose your assistant below. The file `ancestrama-skill-4.4.1.zip` contains one `ancestrama/` folder with instructions, guides, sample data, scripts and the optional offline workshop. For local clients, keep `SKILL.md` directly inside that folder.
 
 If you use an earlier version, keep the original private ZIP and open a copy in the workshop. To apply a previous suggestion, create a fresh excerpt and select which fields the assistant may change. [Proposal review guide in Portuguese](v4/skill/referencias/assistente.md).
 

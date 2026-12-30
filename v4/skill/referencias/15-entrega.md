@@ -170,6 +170,8 @@ Durante a conferência, **Continuar editando** volta às propostas para ajustes 
 
 ## Conferir
 
+**Nomes reservados.** A busca automática considera a hifenização no fim da linha e a omissão das partículas *da*, *das*, *de*, *do* e *dos* no meio do nome. Mesmo sem alerta, procure manualmente outras grafias, iniciais e abreviações no HTML e no PDF da edição familiar. A busca pode bloquear uma menção a um homônimo. Confira o contexto e os IDs na matriz privada sem retirar a proteção da ficha.
+
 Compare o HTML e o PDF com a mesma edição filtrada. Confira nomes, vínculo, diagrama, capítulos e fontes. Teste busca sem resultado, homônimos, acesso ao mapa, volta à leitura, teclado e download do PDF. Examine em 320 e 390 px e em desktop, verificando legendas e a legibilidade dos ramos. Renderize páginas do PDF, inclusive as últimas. Registre as limitações de acesso e as divergências que ainda podem alterar a árvore. Atualize as notas de projeto. Entregue primeiro a versão que pode circular, deixando arquivos reservados em separado. Nunca inclua dados de pesquisa, caminhos locais ou material de uma família no ZIP da skill.
 
 Examine também o JSON incorporado, o texto extraível e os metadados. A revisão visual inclui capa, árvore, páginas densas, quadros, anexos e bibliografia. Confirme que o recorte familiar omitiu todo dado reservado. Se não puder abrir os arquivos, entregue a proposta editorial e enumere as verificações pendentes.

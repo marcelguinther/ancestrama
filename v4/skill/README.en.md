@@ -1,4 +1,4 @@
-# Ancestrama 4.4.0
+# Ancestrama 4.4.1
 
 **Ancestrama is a genealogy skill for Claude and GPT.** Start with a certificate, a family story or two people who share a name. Ask what each source supports, where to check the reading and which record could resolve the question.
 
@@ -6,7 +6,7 @@
 
 ## Use the skill
 
-Open the [instructions](../../SKILL.md) inside the `ancestrama/` folder extracted from `ancestrama-skill-4.4.0.zip`. Local links in this guide assume that folder structure. You can start in a conversation without opening the workshop.
+Open the [instructions](../../SKILL.md) inside the `ancestrama/` folder extracted from `ancestrama-skill-4.4.1.zip`. Local links in this guide assume that folder structure. You can start in a conversation without opening the workshop.
 
 Pick a starting point and adapt a request. Before attaching anything, cover details that identify living people and share only the excerpt you have permission to show.
 
@@ -154,7 +154,7 @@ With an authorized assistant, point it to [this copy of the instructions](../../
 
 ## Automatic selection
 
-Use a test environment where **Ancestrama 4.4.0** already appears as the only version of `ancestrama`. The workshop itself works without an assistant. Opening the HTML, extracting the ZIP or asking an assistant to follow the guide cannot demonstrate automatic selection.
+Use a test environment where **Ancestrama 4.4.1** already appears as the only version of `ancestrama`. The workshop itself works without an assistant. Opening the HTML, extracting the ZIP or asking an assistant to follow the guide cannot demonstrate automatic selection.
 
 Use a fresh session for each request. Omit the skill name, the table and the guides. All cases are fictional. Record the request, language, assistant and version, observed skill and response outcome separately. If the client hides skill selection or multiple versions conflict, mark selection **pending**.
 

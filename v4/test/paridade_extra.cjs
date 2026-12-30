@@ -12,7 +12,7 @@ for (const nome of ['projeto', 'nucleo', 'livro', 'busca', 'memoria', 'campanhas
 const raiz = resolve(__dirname, '../..');
 const ler = nome => readFileSync(resolve(raiz, nome));
 const aplicativo = 'v4/dist/Ancestrama.html';
-const pacote = 'v4/dist/ancestrama-skill-4.4.0.zip';
+const pacote = 'v4/dist/ancestrama-skill-4.4.1.zip';
 const existe = nome => existsSync(resolve(raiz, nome));
 const base = () => structuredClone(require('../../exemplo/familia.json'));
 const pessoa = (d, id) => d.pessoas.find(p => p.id === id);
