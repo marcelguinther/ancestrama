@@ -132,7 +132,7 @@ jobs:
           - {os: ubuntu-24.04, motor: webkit}
           - {os: windows-2025, motor: chrome}
           - {os: windows-2025, motor: firefox}
-          - {os: macos-26-intel, motor: chrome}
+          - {os: macos-26-intel, motor: chrome-for-testing}
           - {os: macos-26-intel, motor: webkit}
     env:
       MOTOR: ${{ matrix.motor }}
@@ -149,6 +149,7 @@ jobs:
           node -p '"NODE_PATH="+require("node:path").join(process.env.RUNNER_TEMP,"bancada","node_modules")' >> "$GITHUB_ENV"
           cli="$bancada/node_modules/playwright-core/cli.js"
           case "$MOTOR" in
+            chrome-for-testing) node "$cli" install --no-shell chromium ;;
             chrome|msedge) echo "Canal da imagem do executor" ;;
             *)
               if [ "$RUNNER_OS" = Linux ]; then

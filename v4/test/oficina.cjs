@@ -13,6 +13,7 @@ const zip=require('../vendor/fflate.js');
  const motor=process.argv[3]||'chrome';
  const iniciar={
   chrome:()=>chromium.launch({channel:'chrome'}),
+  'chrome-for-testing':()=>chromium.launch({channel:'chromium',args:['--disable-gpu']}),
   msedge:()=>chromium.launch({channel:'msedge'}),
   chromium:()=>chromium.launch(),
   firefox:()=>firefox.launch(),
@@ -158,7 +159,14 @@ const zip=require('../vendor/fflate.js');
   console.log('Sigilo legado, HTML avulso e recuperação do índice manual · OK');
   assert.deepEqual(erros,[]);assert.deepEqual(rede,[]);console.log('Criação, proteção, vínculos, JSON avulso e zero requisições HTTP(S) · OK');
  }catch(e){
-  if(p){console.error((await p.locator('body').innerText()).slice(-650));await p.screenshot({path:file('falha.png')})}
+  // Um navegador travado pode recusar os próprios diagnósticos.
+  console.error(e.stack?.slice(0,1200));
+  if(p&&!p.isClosed()){
+   try{
+    console.error((await p.locator('body').innerText({timeout:5000})).slice(-650));
+    await p.screenshot({path:file('falha.png'),timeout:5000});
+   }catch(falha){console.error('Diagnóstico indisponível:',falha.message.slice(0,200))}
+  }
   throw e
  }finally{await browser.close()}
 })().catch(e=>{console.error(e.message.slice(0,900));process.exitCode=1});

@@ -102,7 +102,7 @@ Trabalhe em cópia e guarde os originais. O limite do projeto é de 4.096 entrad
 
 No modelo padrão, o PDF inclui idioma, títulos, parágrafos, links e alternativas para figuras. O leitor abre a árvore enquadrada. Em telas estreitas, use **Ampliar** para ler os nomes e **Enquadrar** para recuperar a visão geral. A busca anuncia a contagem de resultados. A marcação e os testes automáticos não certificam conformidade PDF/UA.
 
-A verificação de navegadores em `.github/workflows/previa-v4.yml` executa o roteiro de `test/oficina.cjs` com Chromium, Firefox e WebKit no Linux, Chrome, Edge e Firefox no Windows e Chrome e WebKit no macOS. A preparação do executor é exclusiva da equipe. Para repetir em um navegador de teste já disponível, execute `node v4/test/oficina.cjs PASTA_NOVA firefox` após a construção, com o Firefox do Playwright. Também são aceitos `chromium`, `chrome`, `msedge` e `webkit`.
+A verificação de navegadores em `.github/workflows/previa-v4.yml` executa o roteiro de `test/oficina.cjs` com Chromium, Firefox e WebKit no Linux, Chrome, Edge e Firefox no Windows e Chrome for Testing e WebKit no macOS. O executor Intel usa a versão do Chrome for Testing vinculada ao Playwright, com renderização por software. A preparação do executor é exclusiva da equipe. Para repetir em um navegador de teste já disponível, execute `node v4/test/oficina.cjs PASTA_NOVA firefox` após a construção, com o Firefox do Playwright. Também são aceitos `chromium`, `chrome`, `chrome-for-testing`, `msedge` e `webkit`.
 
 ## Construção e testes
 
