@@ -82,7 +82,7 @@ function empacotar() {
 module.exports = { adaptador, empacotar, guiaInstalado };
 if (require.main === module) {
   const zip = empacotar();
-  const destino = 'dist/ancestrama-skill-4.4.1.zip';
+  const destino = 'dist/ancestrama-skill-4.4.2.zip';
   fs.writeFileSync(path.join(__dirname, destino), zip);
   console.log(destino + ' · ' + zip.length + ' bytes');
 }

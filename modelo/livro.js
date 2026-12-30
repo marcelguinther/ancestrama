@@ -274,10 +274,9 @@ const abas=[
  ['linhas','Linhas','M3 5h18M3 12h18M3 19h18M9 3v4M15 10v4M7 17v4'],
  ['livro','Livro','M12 21q-5-4-10-2V3q5-2 10 2 5-4 10-2v16q-5-2-10 2V5'],
  ['fontes','Fontes',''],
- ['aberto','Em aberto','M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M9 9q0-4 4-3t0 6q-1 0-1 2M12 18v.1'],
- ['distantes','Parentes Distantes','M2 20q0-6 7-6t7 6M6 7a3 3 0 1 1 6 0 3 3 0 1 1-6 0M16 5q6 2 0 5M17 14q5 0 5 6']
+ ['aberto','Em aberto','M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M9 9q0-4 4-3t0 6q-1 0-1 2M12 18v.1']
 ];
-const extra=['linhas','aberto','distantes'];
+const extra=['linhas','aberto'];
 const tab=([id,t,p])=>'<button data-aba="'+id+'" class="'+(extra.includes(id)?'secundario':'')+'">'+(p?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>':'')+t+'</button>';
 $('nav').innerHTML=abas.map(tab).join('')+'<button id="mais" aria-expanded="false" aria-controls="extras">Mais ▾</button><div id="extras" hidden>'+abas.filter(a=>extra.includes(a[0])).map(tab).join('')+'</div>';
 let atual='',pagina=-1,posicao=0,raiz=db.raiz;
@@ -352,18 +351,17 @@ function explorar(view){
  box.onpointermove=ev=>{if(drag&&ev.buttons===1){box.scrollLeft=drag[2]+drag[0]-ev.clientX;box.scrollTop=drag[3]+drag[1]-ev.clientY}};
  box.onpointerup=box.onpointercancel=()=>drag=null;
 }
-function lista(view){
- const duvida=view==='aberto',diretos=new Set(rede(db.raiz).rede.map(v=>v.p.id));
+function emAberto(){
  const itens=db.pessoas.map(p=>{
   let notas=[...(p.duvidas||[])];
   for(const lado of ['pai','mae']){
    const r=p['ligacao_'+lado];if(!p[lado]||firme(r?.nivel)||r?.nivel==='familia')continue;
    notas.push([lado==='mae'?'Mãe':'Pai',people.get(p[lado])?.nome,r?.contra,r?.falta||r?.porque].filter(Boolean).join(' · '));
   }
-  if(duvida?!notas.length:diretos.has(p.id))return '';
-  return '<div>'+who(p.id)+(duvida?notas.map(x=>'<p>'+e(x)+'</p>').join(''):'<small>'+e(date(p))+'</small>')+'</div>';
+  if(!notas.length)return '';
+  return '<div>'+who(p.id)+notas.map(x=>'<p>'+e(x)+'</p>').join('')+'</div>';
  }).join('');
- main.innerHTML='<section class="painel lista"><h2>'+(duvida?'Em aberto':'Parentes Distantes')+'</h2><p>'+(duvida?'Perguntas e vínculos que ainda precisam de confirmação.':'Fichas fora da ascendência direta, incluindo familiares e candidatos em pesquisa.')+'</p>'+(itens||'<p>Nenhuma ficha nesta seção.</p>')+'</section>';
+ main.innerHTML='<section class="painel lista"><h2>Em aberto</h2><p>Perguntas e vínculos que ainda precisam de confirmação.</p>'+(itens||'<p>Nenhuma ficha nesta seção.</p>')+'</section>';
 }
 function abrir(view,guardar=true){
  if(guardar&&atual==='livro'&&$('.pagina'))posicao=$('.pagina').scrollTop;
@@ -373,7 +371,7 @@ function abrir(view,guardar=true){
  if(view==='livro')ler();
  else if(view==='fontes'){main.innerHTML=acervos();$('#consulta').oninput=$('#grupo').onchange=filtrar;filtrar()}
  else if(['arvore','mapa','linhas'].includes(view))explorar(view);
- else lista(view);
+ else if(view==='aberto')emAberto();
 }
 $('#marca').onclick=()=>abrirPagina(-1);
 $('#fechar').onclick=()=>modal.close();

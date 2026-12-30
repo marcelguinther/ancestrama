@@ -18,7 +18,7 @@ async function conferir(frame,nome) {
   assert.deepEqual(erros,[],nome+' · axe-core');
 }
 
-test('oficina, busca, ficha e editor em sessão offline',async t=>{
+test('oficina, busca, árvore por gerações, ficha e editor em sessão offline',async t=>{
   const b=await chromium.launch({channel:'chrome'});
   t.after(()=>b.close());
   const p=await b.newPage({offline:true,viewport:{width:1366,height:840}});
@@ -41,6 +41,24 @@ test('oficina, busca, ficha e editor em sessão offline',async t=>{
   await p.keyboard.press('Escape');
   await leitor.locator('#painel').waitFor({state:'hidden'});
   assert.equal(await leitor.evaluate(()=>document.activeElement.id),'busca');
+  await leitor.locator('nav > button[data-aba="arvore"]').press('Enter');
+  const joao=leitor.locator('main.geracoes button.no[data-pessoa="joao"]');
+  await joao.waitFor();
+  await conferir(leitor,'Árvore por gerações');
+  await leitor.focus('main.geracoes button.no[data-pessoa="raul"]');
+  for(const [tecla,id] of [['ArrowDown','eva'],['ArrowRight','luz'],['ArrowLeft','eva'],
+    ['ArrowUp','raul'],['ArrowRight','joao']]){
+    await p.keyboard.press(tecla);
+    assert.equal(await leitor.evaluate(()=>document.activeElement.dataset.pessoa),id,tecla);
+  }
+  await p.keyboard.press('Space');
+  await leitor.locator('#painel').waitFor({state:'visible'});
+  assert.match(await leitor.innerText('#painel .registro h3'),/João do Vale/);
+  assert.deepEqual(await leitor.locator('#painel .trilha [data-id]').evaluateAll(
+    botoes=>botoes.slice(0,2).map(b=>b.dataset.id)),['joao','raul']);
+  await p.keyboard.press('Escape');
+  await leitor.locator('#painel').waitFor({state:'hidden'});
+  assert(await joao.evaluate(el=>el===document.activeElement),'O foco deve voltar ao nome que abriu a ficha');
   await p.focus('#editar');
   await p.keyboard.press('Enter');
   await p.locator('#janela').waitFor();

@@ -69,3 +69,5 @@
 !/.gitattributes
 !/v4/test/avaliacao-skill.md
 !/.github/ISSUE_TEMPLATE/sugerir-fonte.yml
+
+!/v4/vendor/*.woff2

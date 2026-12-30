@@ -1,4 +1,4 @@
-# Ancestrama 4.4.1
+# Ancestrama 4.4.2
 
 **A Ancestrama é uma skill de genealogia para Claude e GPT.** Comece com uma certidão, um relato ou duas pessoas com o mesmo nome. Peça ao assistente que mostre o que cada fonte comprova, onde conferir a leitura e qual documento ajudaria a resolver a dúvida.
 
@@ -6,7 +6,7 @@
 
 ## Usar a skill
 
-Na pasta `ancestrama/` extraída de `ancestrama-skill-4.4.1.zip`, abra as [instruções](../../SKILL.md). Os links deste guia pressupõem essa pasta. Você pode começar na conversa sem abrir a oficina.
+Na pasta `ancestrama/` extraída de `ancestrama-skill-4.4.2.zip`, abra as [instruções](../../SKILL.md). Os links deste guia pressupõem essa pasta. Você pode começar na conversa sem abrir a oficina.
 
 Escolha um pedido, substitua os **[campos entre colchetes]** pelo que você sabe e apague o que faltar. Oculte dados de pessoas vivas e compartilhe apenas trechos autorizados.
 
@@ -57,7 +57,7 @@ Para buscas online, use apenas dados públicos necessários à pesquisa. Se o as
 
 Use **Preparar campanha** para levar a dúvida à pesquisa. Complete local, período e ramo. Em **Campanhas → Investigar em paralelo**, confira o que pode avançar junto e as alternativas para bloqueios. Distribua só os recortes autorizados. A oficina organiza a fila localmente, sem abrir sites ou iniciar agentes.
 
-**Cronologia** · Na oficina, marque **Incluir cronologia e perguntas com fontes** antes de revisar a prévia. Abra **Sumário → Ver cronologia e perguntas** no leitor. Os ramos vêm dos capítulos. O PDF acrescenta até três perguntas sobre pessoas diferentes com fonte e página, quando houver dados em aberto com referência. Confira se a pergunta e a fonte fazem sentido para o público escolhido. Essa opção é da sessão e fica desativada em perfis aprovados. No celular, use **Ler nomes** na árvore para aproximar a pessoa central e **Enquadrar** para voltar.
+**Cronologia** · Na oficina, marque **Incluir cronologia e perguntas com fontes** antes de revisar a prévia. Abra **Sumário → Ver cronologia e perguntas** no leitor. Os ramos vêm dos capítulos. O PDF acrescenta até três perguntas sobre pessoas diferentes com fonte e página, quando houver dados em aberto com referência. Confira se a pergunta e a fonte fazem sentido para o público escolhido. Essa opção é da sessão e fica desativada em perfis aprovados. Na aba **Árvore**, cada coluna mostra uma geração. Toque em um nome para ver a ficha. Use a miniatura para mudar de geração no celular e **Filtros** para consultar a legenda.
 
 1. Localize [Ancestrama.html](../README.md#começar-sem-terminal) no pacote extraído. Se você baixou só o HTML, confira a versão e, quando disponível, a soma em `SHA256.txt`.
 2. Abra o HTML em um navegador com JavaScript. Se aparecer só uma prévia, use **Abrir com** e escolha o navegador. A oficina funciona offline, sem terminal, conta ou assistente. **Como usar** abre a ajuda.
@@ -151,7 +151,7 @@ Com um assistente autorizado, indique as [instruções desta cópia](../../SKILL
 
 ## Seleção automática
 
-Use um ambiente de teste em que **Ancestrama 4.4.1** já apareça como única versão de `ancestrama`. A oficina sozinha funciona sem assistente. Abrir o HTML, extrair o ZIP ou pedir ao assistente que siga o guia não demonstra seleção automática.
+Use um ambiente de teste em que **Ancestrama 4.4.2** já apareça como única versão de `ancestrama`. A oficina sozinha funciona sem assistente. Abrir o HTML, extrair o ZIP ou pedir ao assistente que siga o guia não demonstra seleção automática.
 
 Envie um pedido por sessão nova, sem mencionar a skill, mostrar a tabela ou carregar os guias. Todos os casos são fictícios. Registre em separado o pedido, o idioma, o assistente e a versão, a skill observada e o resultado da resposta. Se o cliente não mostrar qual skill usou ou houver conflito de versões, mantenha o acionamento como **pendente**.
 

@@ -35,7 +35,7 @@ Review any requests for permission to access GitHub or create files. When the as
 
 **Which file should I select?**
 
-Look for `ancestrama-skill-4.4.1.zip` on the [4.4.1 release page](https://github.com/marcelguinther/ancestrama/releases/tag/v4.4.1). For Claude or ChatGPT, select the package on your computer. For Gemini, extract the `ancestrama` folder and select `SKILL.md`. The guides and workshop remain in the extracted folder.
+Look for `ancestrama-skill-4.4.2.zip` on the [4.4.2 release page](https://github.com/marcelguinther/ancestrama/releases/tag/v4.4.2). For Claude or ChatGPT, select the package on your computer. For Gemini, extract the `ancestrama` folder and select `SKILL.md`. The guides and workshop remain in the extracted folder.
 
 If Claude shows **Customize**, use **Skills → + → Create skill → Upload a skill**. If your account does not support importing skills, [open the instructions](https://raw.githubusercontent.com/marcelguinther/ancestrama/main/SKILL.md) and paste the text into your conversation.
 
@@ -67,7 +67,7 @@ To transfer people, dates and relationships between tools, export a **GEDCOM (.g
 
 ### How to import a GEDCOM (.ged) file
 
-1. Open `Ancestrama.html` in the extracted package or [get the workshop separately](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.1/Ancestrama.html). The controls are in Portuguese. Choose **Importar GEDCOM** and select the `.ged` or `.gedcom` file.
+1. Open `Ancestrama.html` in the extracted package or [get the workshop separately](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.2/Ancestrama.html). The controls are in Portuguese. Choose **Importar GEDCOM** and select the `.ged` or `.gedcom` file.
 2. Check the relationships and conversion warnings. Choose the starting person, create the private project and save its ZIP. Each import creates a separate project. Keep original documents and photos handy as they may be missing from the export.
 3. To investigate a person or source in chat, open **Assistente → Preparar contexto**. Choose the fields and enter your question. Select **Conferir contexto**, then **Baixar contexto**. Attach the JSON to the chat and keep the local receipt on your computer.
 

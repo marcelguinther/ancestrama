@@ -86,17 +86,39 @@ test('cronologia opcional, teclado, separação de públicos e referências pagi
       assert.equal(await eventos.count(),5);
       assert.match(await leitor.locator('#perguntas').innerText(),/Pessoa do Vale 5/);
       assert.doesNotMatch(await leitor.locator('#perguntas').innerText(),/Pessoa do Vale 0/);
+      if(width<=390)await leitor.click('#mais');
+      await leitor.locator('nav button[data-aba=aberto]:visible').click();
+      await leitor.locator('main button[data-aba=cronologia]').press('Enter');
+      assert.equal(await eventos.count(),privada?11:10);
       await leitor.locator('nav [data-aba=arvore]').first().click();
+      // A amostra não liga os onze registros. Só a raiz entra nas colunas.
+      const arvore=leitor.locator('main.geracoes');
+      const raiz=arvore.locator('button.no[data-pessoa="p0"]');
+      await raiz.waitFor();
+      assert.equal(await arvore.locator('.no').count(),1);
+      assert.equal(await arvore.locator('.elo').count(),0);
+      assert.match(await raiz.getAttribute('aria-label'),/^Pessoa do Vale 0 ·/);
+      assert.match(await raiz.innerText(),/Pessoa[\s\S]*0/);
+      assert.equal(await leitor.locator('nav [data-aba=distantes]').count(),0);
       if(width<=390){
-        const tamanho=()=>leitor.locator('.viewport svg').evaluate(s=>s.getBoundingClientRect().width);
+        assert.ok(await raiz.evaluate(el=>el.clientWidth>0 && el.scrollWidth<=el.clientWidth+1));
+        const tamanho=()=>raiz.evaluate(el=>el.getBoundingClientRect().width);
+        const comando=name=>arvore.getByRole('button',{name,exact:true}).click();
+        await comando('Enquadrar');
         const inicial=await tamanho();
-        assert.match(await leitor.locator('.guia').innerText(),/arraste/);
-        assert.ok(await leitor.locator('.lerNomes').evaluate(el=>el.scrollWidth<=el.clientWidth && el.offsetHeight<55));
-        await leitor.getByRole('button',{name:'Ler nomes'}).click();
+        await comando('Ampliar');
         assert.ok(await tamanho()>inicial);
-        await leitor.getByRole('button',{name:'Enquadrar'}).click();
+        await comando('Enquadrar');
         assert.equal(await tamanho(),inicial);
       }
+      // A busca conserva os registros permitidos fora da ascendência.
+      await leitor.fill('#busca','AmostraReservada');
+      assert.equal(await leitor.locator('#achados button').count(),privada?1:0);
+      await leitor.fill('#busca','Pessoa do Vale 5');
+      await leitor.locator('#achados [data-id="p5"]').press('Enter');
+      assert.match(await leitor.locator('#painel .registro h3').innerText(),/Pessoa do Vale 5/);
+      await leitor.keyboard.press('Escape');
+      await arvore.locator('button.no[data-pessoa="p5"]').waitFor();
       await leitor.close();
     }
   }

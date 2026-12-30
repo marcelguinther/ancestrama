@@ -1,0 +1,128 @@
+/* Só a árvore interativa usa estas fontes. A impressão conserva o Atlântico. */
+@font-face{font-family:"DM Arvore";src:url(data:font/woff2;base64,@@DM@@) format("woff2");font-weight:100 1000}
+@font-face{font-family:"DM Arvore";src:url(data:font/woff2;base64,@@EXT@@) format("woff2");font-weight:100 1000;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:"Serif Arvore";src:url(data:font/woff2;base64,@@SERIF@@) format("woff2");font-weight:200 900}
+@media screen {
+.na-arvore{--serif:"Serif Arvore",Georgia,serif;--borda:#dce4e4;--mar:#0d3140}
+.na-arvore :is(header,.geracoes,dialog){font:14px/1.4 "DM Arvore",sans-serif}
+.na-arvore header{display:flex;align-items:center;gap:3vw;padding:0 2vw;background:var(--mar);color:white;border:0;height:64px}
+.na-arvore .publico-arv{order:3;font-size:13px;color:#d6e5e9;white-space:nowrap;margin-left:-1.5vw}
+.na-arvore .topo{display:contents}
+.na-arvore #marca{font:550 26px/1 var(--serif);letter-spacing:-.04em;gap:8px;white-space:nowrap}
+.na-arvore #marca svg{display:none}
+.na-arvore #marca:before{content:'';background:url(data:image/png;base64,@@MONOGRAMA@@) center/contain no-repeat;width:34px;height:34px}
+.na-arvore nav{padding:0;gap:1.7vw;height:100%}
+.na-arvore nav>button{color:#d2e2e6;font-weight:500}
+.na-arvore nav>button[aria-current],.na-arvore #mais.ativo{color:white;border-color:#79d7bc}
+.na-arvore header :is(#marca,nav>button):hover{color:#b1f6e7}
+.na-arvore .busca{margin-left:auto;order:2;width:min(24vw,340px);color:#e4efef}
+.na-arvore #busca{color:white;border-color:#ffffff45;background:#ffffff0d;font-size:14px}
+.na-arvore #busca::placeholder{color:#e4efef}
+.na-arvore :is(#extras,#achados){color:var(--texto)}
+.na-arvore :focus-visible,.geracoes .acao:focus-within{outline:3px solid #d89412;outline-offset:2px}
+.geracoes{display:flex;flex-direction:column;min-width:0;overflow:hidden;position:relative;color:#173342}
+.geracoes [hidden]{display:none!important}
+.geracoes :is(.guia,.opcoes,.acao,.resumo,.base-arvore,.ramos,.escala,.chave,.chave span,.miniatura,button){display:flex;align-items:center;gap:9px}
+.geracoes button{color:inherit;justify-content:center;min-height:0}
+.geracoes button:hover{color:var(--verde);text-decoration:none}
+.geracoes .guia{position:static;height:68px;padding:0 2vw;justify-content:space-between;max-width:none;background:white;flex:none;border-bottom:1px solid var(--borda);border-radius:0;pointer-events:auto;font-size:14px}
+.geracoes .resumo{min-width:0;gap:16px}
+.geracoes h1{font:550 29px/1.15 var(--serif);letter-spacing:-.03em;margin:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.geracoes .resumo span{color:#506770;white-space:nowrap}
+.geracoes .acao{position:relative;height:36px;min-width:36px;justify-content:center;font-size:13px;font-weight:600;border-radius:8px;border:1px solid #d4dede;cursor:pointer}
+.geracoes .acao:has(span){padding:0 11px}
+.geracoes .acao span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26vw}
+.geracoes .acao svg,.trilha svg{width:18px;height:18px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;fill:none;flex:none}
+.geracoes .acao select{position:absolute;inset:0;min-height:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.geracoes .acao:is(:hover,[aria-pressed=true],.aplicado){background:#e9f6f2;border-color:#97cbbf;color:var(--verde)}
+.geracoes .viewport{min-height:0;isolation:isolate;position:relative;flex:1;background:#f8faf9;scroll-padding-top:42px;scrollbar-color:#a2b9b7 transparent}
+.geracoes .quadro{min-height:100%;background:radial-gradient(#2e63591a .72px,transparent .8px) 4px 5px/18px 18px}
+.geracoes .cabecalhos{position:sticky;top:0;z-index:3;height:36px;display:flex;align-items:center;background:#eff4f3;border-bottom:1px solid #dae4e2;cursor:default}
+.geracoes .cabecalhos span{flex:1;color:#50666b;font-weight:600;font-size:12px;text-align:center}
+.geracoes .cabecalhos span+span{border-left:1px solid #cddad8}
+.geracoes .desenho{position:relative;user-select:none;-webkit-user-select:none}
+.geracoes .ligacoes{position:absolute;inset:0;pointer-events:none}
+.geracoes .no{position:absolute;text-align:center;font-weight:610;line-height:1.08;letter-spacing:-.012em;border-radius:7px;background:var(--claro);color:var(--forte);padding:0 4px;flex-direction:column;gap:2px;transition:opacity .15s,background .15s}
+.geracoes .no span:first-child{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+.geracoes .no small{color:inherit;font-size:.86em;font-weight:480;white-space:nowrap}
+.na-arvore .sinal-origem{display:inline-flex;align-items:center;gap:2px;vertical-align:baseline;line-height:.9;margin-right:.28em;letter-spacing:0}
+.na-arvore .sinal-origem img{display:inline-block;border-radius:2px;width:1.18em;height:.79em;box-shadow:0 0 0 .6px #88979f}
+.geracoes .no.proximo{border-radius:10px}
+.geracoes .no:is(.proximo,.caminho,:hover,:focus-visible){background:var(--forte);color:white}
+.geracoes .no:is(:hover,:focus-visible){z-index:2;box-shadow:0 4px 12px #102f4428;outline:2px solid var(--forte);outline-offset:2px}
+.geracoes .seguindo .no:not(.caminho){opacity:.42}
+.geracoes .seguindo .elo:not(.caminho){opacity:.21}
+.geracoes .elo.caminho{stroke-width:3.3}
+.geracoes .chamada-livro{position:absolute;top:18px;overflow:hidden;border-radius:12px;color:white;align-items:stretch;background:var(--mar);box-shadow:0 6px 16px #153c4619}
+.geracoes .chamada-livro img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%}
+.geracoes .chamada-livro span{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;justify-content:end;padding:14px 17px;background:linear-gradient(10deg,#071e2df7,#0c24356e 75%,transparent)}
+.geracoes .chamada-livro strong{font:530 clamp(19px,1.52vw,28px)/1.15 var(--serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.geracoes .chamada-livro small{display:flex;align-items:center;color:white;gap:6px;margin-top:6px;font-size:13px}
+.geracoes .chamada-livro:hover small{text-decoration:underline}
+.geracoes .base-arvore{height:58px;border-top:1px solid var(--borda);padding:0 2vw;justify-content:space-between;flex:none;font-size:13px}
+.geracoes .ramos{min-width:0;gap:4px}
+.geracoes .ramos button{min-width:0;padding:8px 9px;border-radius:7px;gap:6px;font-weight:550}
+.geracoes .ramos button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.geracoes .ramos button[aria-pressed=true]{background:#e7efee;font-weight:650}
+.geracoes .ramos i{width:10px;height:10px;border-radius:50%;flex:none}
+.geracoes .chave{gap:16px;color:#455c66;min-height:36px;white-space:nowrap}
+.geracoes .chave svg,.amostra svg{width:26px;height:10px}
+.geracoes .escala{gap:4px;flex:none}.geracoes .ramos:empty~.escala{margin-left:auto}
+.geracoes .escala button{border:none;min-width:34px;min-height:34px}
+.geracoes #percentual{min-width:45px;font-variant-numeric:tabular-nums}
+.geracoes #tudoArv{border-left:1px solid var(--borda);border-radius:0;padding-left:13px;margin-left:5px}
+.geracoes #tudoArv:after{content:'Ver tudo'}
+.geracoes .base-arvore label{display:none}
+.geracoes .miniatura{padding:6px 12px;gap:6px;border-top:1px solid var(--borda);flex:none;font-size:12px}
+.geracoes .miniatura button{border:0;min-width:30px}
+.geracoes .visao{flex:1;position:relative;height:50px;background:#eef3f2;cursor:pointer;touch-action:none}
+.geracoes .visao svg{width:100%;height:100%}
+.geracoes .janela{position:absolute;box-shadow:inset 0 0 0 1.6px #006e65;background:#0b887815;border-radius:4px}
+.na-arvore dialog{width:min(455px,100%);max-width:100%;margin:0 0 0 auto;height:100%;max-height:100%;padding:22px 25px;border-radius:0;box-shadow:-10px 0 40px #102f4421;font-size:15px;line-height:1.56}
+.na-arvore dialog::backdrop{background:#0c273735}
+.na-arvore dialog :is(h2,h3){font:550 23px/1.12 var(--serif);letter-spacing:-.03em}
+.na-arvore dialog .registro>h3:first-child{font-size:31px;margin-bottom:6px}
+.na-arvore .origem{display:block;color:#0c6058;margin:14px 0 6px}
+.na-arvore .percurso{padding:13px 16px;border-radius:10px;background:#eff6f4;margin:14px 0 18px}
+.na-arvore .percurso p{margin:6px 0}
+.na-arvore .trilha,.na-arvore .amostra{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.na-arvore .trilha svg{width:14px;height:14px}
+.na-arvore .opcao{display:block;width:100%;padding:12px 8px;border-bottom:1px solid var(--borda)}
+.na-arvore .opcao[aria-pressed=true]{background:#e7efee}
+.na-arvore .opcao+h3{margin-top:20px}
+.so-arvore header,.ampla .guia .resumo,.ampla .opcoes>:not(#expandir),.geracoes.ampla .base-arvore{display:none}
+.geracoes.ampla .guia{position:absolute;bottom:10px;right:12px;z-index:5;padding:0;height:auto;top:auto;left:auto;border-radius:8px}
+}
+@media screen and (max-height:835px) and (min-width:761px){
+.na-arvore header,.geracoes .guia{height:52px}.geracoes h1{font-size:24px}.geracoes .base-arvore{height:43px}.geracoes .cabecalhos{height:32px}
+}
+@media screen and (max-width:1240px){
+.na-arvore .publico-arv,.na-arvore nav>button svg{display:none}.geracoes .base-arvore .chave{display:none}.na-arvore nav{gap:1.2vw}.na-arvore header{gap:2vw}
+}
+@media screen and (max-width:990px){
+.na-arvore:not(.so-arvore) header{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:0;padding:4px 14px 0}
+.na-arvore #marca{font-size:22px;gap:6px;margin:0}
+.na-arvore .busca{order:0;width:100%}.na-arvore #busca{min-height:34px;height:35px;font-size:14px;padding-right:4px;padding-left:32px}
+.na-arvore nav{grid-column:1/-1;justify-content:space-between;gap:4px;padding:0;height:41px}
+.na-arvore #achados{min-width:min(88vw,380px)}
+.geracoes .guia{height:66px;padding:0 14px}.geracoes .guia .resumo{display:block}.geracoes h1{font-size:21px}
+.geracoes .resumo span{display:block;font-size:12px;white-space:normal}
+.geracoes .opcoes{gap:5px}.geracoes .guia .opcoes{flex:none}.geracoes .opcoes .acao{padding:0;width:35px;min-width:35px;gap:0}
+.geracoes .opcoes .acao span,.geracoes .opcoes .acao span+svg{display:none}
+.geracoes .base-arvore{height:53px;padding:0 12px}
+.geracoes .base-arvore label{display:flex;max-width:46vw;min-width:0;padding:0 8px;gap:4px}
+.geracoes .base-arvore .ramos,.geracoes #tudoArv:after{display:none}
+.geracoes #tudoArv{padding-left:6px;margin:0}
+.geracoes .escala{gap:0}
+.na-arvore dialog{padding:18px}
+}
+@media screen and (max-width:420px){
+.na-arvore header{padding:4px 9px 0;grid-template-columns:auto 1fr;column-gap:10px}
+.na-arvore #marca{font-size:19px}.na-arvore #marca:before{width:27px;height:27px}
+.na-arvore #busca{font-size:12px}
+.geracoes .guia{padding:0 9px;gap:4px}
+.geracoes h1{font-size:18px}.geracoes .opcoes .acao{width:32px;min-width:32px}
+.geracoes .resumo span{font-size:11px}.geracoes .resumo h1{font-size:17px}.geracoes .base-arvore{padding:0 7px;gap:3px}
+.geracoes .miniatura{padding:4px 8px}.geracoes .opcoes #datasArvore{display:none}
+}
+@media (prefers-reduced-motion:reduce){.geracoes .no{transition:none}}

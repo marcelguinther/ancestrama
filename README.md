@@ -35,7 +35,7 @@ Se o assistente pedir permissão para acessar o GitHub ou criar arquivos, confir
 
 **Qual arquivo devo selecionar?**
 
-Na [página da versão 4.4.1](https://github.com/marcelguinther/ancestrama/releases/tag/v4.4.1), procure o pacote `ancestrama-skill-4.4.1.zip`. Para o Claude ou o ChatGPT, selecione o pacote no computador. Para o Gemini, extraia a pasta `ancestrama` e selecione o arquivo `SKILL.md`. Os guias e a oficina ficam na pasta extraída.
+Na [página da versão 4.4.2](https://github.com/marcelguinther/ancestrama/releases/tag/v4.4.2), procure o pacote `ancestrama-skill-4.4.2.zip`. Para o Claude ou o ChatGPT, selecione o pacote no computador. Para o Gemini, extraia a pasta `ancestrama` e selecione o arquivo `SKILL.md`. Os guias e a oficina ficam na pasta extraída.
 
 Se o Claude mostrar **Personalizar**, use **Skills → + → Criar skill → Enviar uma skill**. Se sua conta não permitir importar a skill, você pode [abrir as instruções](https://raw.githubusercontent.com/marcelguinther/ancestrama/main/SKILL.md) e colar o texto na conversa.
 
@@ -67,7 +67,7 @@ Para aproveitar uma árvore existente, procure a opção de exportar **GEDCOM (.
 
 ### Como importar um arquivo GEDCOM (.ged)
 
-1. Abra o `Ancestrama.html` do pacote extraído ou [baixe a oficina](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.1/Ancestrama.html). Clique em **Importar GEDCOM** e selecione o arquivo `.ged` ou `.gedcom`.
+1. Abra o `Ancestrama.html` do pacote extraído ou [baixe a oficina](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.2/Ancestrama.html). Clique em **Importar GEDCOM** e selecione o arquivo `.ged` ou `.gedcom`.
 2. Confira os parentescos e os avisos de conversão. Escolha a pessoa inicial, crie o projeto privado e salve o ZIP. Cada importação cria um projeto separado. Traga também as fotos e os documentos originais, que podem ficar de fora da transferência.
 3. Para investigar uma pessoa ou fonte na conversa, abra **Assistente → Preparar contexto**. Selecione os campos e escreva sua pergunta. Use **Conferir contexto** e depois **Baixar contexto**. Anexe o JSON ao chat e guarde o comprovante no computador.
 

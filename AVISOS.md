@@ -2,6 +2,10 @@
 
 Marcel Guinther Silveira Barbosa desenvolve a Ancestrama. As contribuições desta edição seguem a [licença MIT](LICENSE).
 
+## Árvore interativa
+
+[DM Sans](https://github.com/googlefonts/dm-fonts) e [Source Serif 4](https://github.com/adobe-fonts/source-serif) são distribuídas em WOFF2 por Fontsource sob a licença SIL Open Font License 1.1. Os avisos e as licenças acompanham a oficina e o leitor HTML.
+
 ## Mapa
 
 O arquivo [terra.svg](modelo/terra.svg) usa contornos terrestres de [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), disponibilizados em domínio público.

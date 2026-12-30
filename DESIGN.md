@@ -1,12 +1,12 @@
 # Atlântico
 
-Padrão de leitura da Ancestrama · 4.4.1
+Padrão de leitura da Ancestrama · 4.4.2
 
 ## Como o livro abre
 
 O leitor abre na capa azul com a ilustração do Atlântico. Mostre o público da edição, o número de capítulos, o título e, quando fornecidos, o subtítulo e a assinatura. Uma fotografia escolhida pela família pode ocupar o lugar da ilustração. Preserve o crédito. O título do livro vem de **capa.titulo** ou **titulo**. Use **capa.subtitulo** para o recorte geográfico ou temporal. Para identificar o responsável, preencha **assinatura**. Na circulação, a assinatura exige **assinatura_publica** igual a verdadeiro e uma revisão do texto.
 
-A página ocupa a largura do celular. No computador, tem até 560 px e fica centralizada. A busca permanece acessível a partir de todas as abas. O rodapé leva à leitura, ao sumário e ao PDF. A troca de aba preserva o capítulo e a posição de leitura. Em telas estreitas, o menu Mais reúne Linhas, Em aberto e Parentes Distantes.
+A página ocupa a largura do celular. No computador, tem até 560 px e fica centralizada. A busca permanece acessível a partir de todas as abas. O rodapé leva à leitura, ao sumário e ao PDF. A troca de aba preserva o capítulo e a posição de leitura. Em telas estreitas, o menu Mais reúne Linhas e Em aberto.
 
 ## Hierarquia e cor
 
@@ -17,7 +17,7 @@ A página ocupa a largura do celular. No computador, tem até 560 px e fica cent
 
 ## Exploração
 
-A pessoa inicial ocupa o centro da árvore. Círculos marcam as gerações. A cor indica o ramo. A linha tracejada destaca uma ligação em estudo ou baseada em relato. Leia o grau e a justificativa na ficha. Nome, grafia alternativa, datas e bandeira devem vir dos dados. As formas possíveis continuam identificadas como hipóteses. O campo **pais** de um lugar situa a localidade e não atribui cidadania à pessoa.
+A aba Árvore mostra a pessoa inicial à esquerda e uma coluna por geração. Nomes em DM Sans, título em Source Serif 4 e cores por ramo. O traçado distingue documento, confirmação da família, relato, vínculo provável e pista. Abra Filtros para ler a legenda. Na tela estreita, a miniatura permite percorrer as gerações. O PDF conserva a árvore radial. Leia o grau e a justificativa na ficha. Nome, grafia alternativa, datas e bandeira devem vir dos dados. As formas possíveis continuam identificadas como hipóteses. O campo **pais** de um lugar situa a localidade e não atribui cidadania à pessoa.
 
 No mapa, as linhas unem eventos da mesma pessoa. Explique limites da posição em **nota**. O controle de ano aparece quando há eventos datados em mais de um ano. As referências podem ser filtradas por nome, código e grupo. Inclua localizador estável onde o acervo exigir login.
 

@@ -3,7 +3,7 @@ name: ancestrama
 description: "Pesquise a história de uma família, identifique antepassados e investigue parentesco ou migração familiar. Use para ler certidões, comparar grafias e homônimos, retomar uma pesquisa genealógica ou criar e revisar árvores e livros de família com fontes em HTML e PDF. Inclui a oficina Ancestrama e a importação de árvores GEDCOM. Exclua árvores de decisão, migração de software, catálogos comerciais e tarefas apenas de edição ou compressão de arquivos, mesmo de documentos e fotos de família."
 license: MIT
 metadata:
-  version: "4.4.1"
+  version: "4.4.2"
   author: "Marcel Guinther Silveira Barbosa"
 ---
 
