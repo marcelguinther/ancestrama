@@ -6,36 +6,35 @@
 
 ## Get started
 
-**Try the [offline workshop](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.1/Ancestrama.html)** with the fictional Vale family. Search for Joannes, inspect the marriage record and see why two women could fit the same initial on Eva’s file.
+Start with a question for [your assistant](#use-an-assistant). You can research your family without opening the workshop or building a tree.
+
+Choose a request, replace the **[fields in brackets]** with what you know and leave out any details you don’t have. Hide information about living people and share only excerpts you have permission to use.
+
+**I have a family story**
+
+> In my family, [who told the story] said that [family story]. How can I start checking this account?
+
+**I’m looking for a record**
+
+> I’m looking for a [type of event] record for [name] in [place] around [year]. Search the online archives you can access. Cite the sources you checked and suggest where to look next.
+
+**I have a certificate**
+
+> My question about [name]’s certificate is [question]. Transcribe the relevant passage, mark anything you can’t read and explain what the document establishes.
+
+**I found two spellings**
+
+> In the record for [event, place and year], the signature reads “[spelling in the signature]” and the margin says “[spelling in the margin]”. How should I record both spellings? What other document could help explain the difference?
+
+**I want to check a relationship**
+
+> My tree lists [person A] as [person B]’s [relationship]. The source is [excerpt or reference]. What supports this relationship? How can I rule out namesakes? Leave a short note with the next step.
+
+For online searches, use only the public details needed for the search. If the assistant can’t open a record, provide the book and folio or share an excerpt you have permission to use.
+
+### Research guides
 
 The [Brazilian research guide](referencias/fontes-brasil.md) covers twelve sources, including parish boundaries, immigration and records of enslaved and freed people. [Import a GEDCOM](v4/skill/referencias/gedcom.md) to review possible namesakes and preserve the original. The [research log](v4/skill/referencias/11-operacao.md) tracks images you checked, could not open or still need to read.
-
-
-Start a conversation with [an assistant](#use-an-assistant). The workshop is optional. You can investigate a question without building a tree or preparing a book.
-
-### Questions to try
-
-Pick a starting point and adapt a request. Before attaching anything, cover details that identify living people and share only the excerpt you have permission to show.
-
-| What I have | Request to adapt |
-|---|---|
-| Just a memory | My grandmother said her father arrived by ship. I don’t know the year or the port. Where do I start? |
-| I have a certificate | Who is named as the mother in this excerpt? Transcribe the line, mark anything you can’t read and explain what the wording establishes. |
-| I have a family tree | My tree links Eva to Luzia. Can you check the source for that relationship and leave a short note so I can pick up where we left off? |
-
-If the assistant can’t open a link, paste the text or attach an excerpt you have permission to share. If all you have is a reference, give any details you know about the book, folio or entry.
-
-### Try it without sharing documents
-
-Copy the request below. It includes everything you need from the [fictional do Vale family](exemplo/familia.json).
-
-> Stay offline and use only this fictional example. A reading of the 1907 marriage entry in book B, folio 17, says the groom signed João and someone else wrote Joannes in the margin. The family says Luzia was Eva’s mother. Only an initial matches and two neighbors were named Luzia Ribeiro. Why are both spellings in the same profile? Which Luzia was Eva’s mother? Leave a note for next time.
-
-**One possible answer**
-
-According to the reading of the 1907 marriage entry (book B, folio 17), João signed his name and another hand wrote Joannes in the margin. Both spellings come from one entry. The sample includes no scan, and the spelling at birth is still unknown. The initial alone can’t distinguish the two women named Luzia.
-
-**Note for next time** · A family story and a matching initial link Eva to Luzia. Keep that relationship as a lead. Look for Eva’s birth record and compare the maternal grandparents, address and informant with what’s known about both families.
 
 ## Use an assistant
 
@@ -82,13 +81,13 @@ To find the marriage entry, look up `livro-1907` under **Fontes da pesquisa** (R
 
 ## Offline workshop
 
-**New in 4.4** · Open **Pesquisa → Investigar**. In the Vale demo, find João and compare the suggested spellings with his signature in the marriage record. In your tree, filter by name or ID to review opposing citations, inconsistent dates and possible namesakes. The workshop lists up to 300 findings and leaves your records intact. The [migration guide](referencias/imigracao.md) covers Germany, Italy, Portugal and Poland in Portuguese.
+**New in 4.4** · Open **Pesquisa → Investigar**. In the demo with the [Vale family data](exemplo/familia.json), find João and compare the suggested spellings with his signature in the marriage record. In your tree, filter by name or ID to review opposing citations, inconsistent dates and possible namesakes. The workshop lists up to 300 findings and leaves your records intact. The [migration guide](referencias/imigracao.md) covers Germany, Italy, Portugal and Poland in Portuguese.
 
 Choose **Preparar campanha** to turn a question into a research plan. Add a place, time period and branch. Under **Campanhas → Investigar em paralelo**, review independent tasks and alternative routes. Share only authorized excerpts. The workshop organizes the queue locally without contacting archives or starting agents.
 
 **Timeline** · In the workshop, select **Incluir cronologia e perguntas com fontes** before reviewing your preview. Open **Sumário → Ver cronologia e perguntas** in the reader. Branches come from the book’s chapters. The PDF can include up to three questions linked to source pages, one per person. Review the result for each audience. This session option is disabled for approved editorial profiles. On narrow screens, **Ler nomes** zooms in on the tree and **Enquadrar** restores the full view.
 
-Open the package’s `Ancestrama.html` in a desktop browser. The workshop runs without a terminal, an account or an AI assistant. Its controls are in Portuguese. Choose **Experimentar com a família do Vale** to try the demo. Search for **Joannes** and open the marriage source. Choose **Começar uma pesquisa** for a new project or **Abrir projeto** to resume from a private ZIP, a folder with `genealogia.json` or an Ancestrama JSON dataset and its attachments.
+Open the package’s `Ancestrama.html` in a desktop browser or [download the workshop separately](https://github.com/marcelguinther/ancestrama/releases/download/v4.4.1/Ancestrama.html). The workshop runs without a terminal, an account or an AI assistant. Its controls are in Portuguese. Choose **Experimentar com a família do Vale** to try the demo. Search for **Joannes** and open the marriage source. Choose **Começar uma pesquisa** for a new project or **Abrir projeto** to resume from a private ZIP, a folder with `genealogia.json` or an Ancestrama JSON dataset and its attachments.
 
 **If your tree is in GEDCOM**, choose **Importar GEDCOM**. The workshop imports a [subset of versions 5.5.1 and 7 in UTF-8](v4/skill/referencias/gedcom.md). Review the warnings and choose the starting person. The import creates a new private project without merging trees. Keep the original and review anything left out. Imported relationships start as leads.
 

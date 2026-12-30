@@ -8,27 +8,29 @@
 
 Na pasta `ancestrama/` extraída de `ancestrama-skill-4.4.1.zip`, abra as [instruções](../../SKILL.md). Os links deste guia pressupõem essa pasta. Você pode começar na conversa sem abrir a oficina.
 
-Escolha o ponto de partida e copie um pedido. Antes de anexar algo, cubra dados de pessoas vivas e use só o trecho que tem autorização para mostrar.
+Escolha um pedido, substitua os **[campos entre colchetes]** pelo que você sabe e apague o que faltar. Oculte dados de pessoas vivas e compartilhe apenas trechos autorizados.
 
-| O que tenho | Pedido para adaptar |
-|---|---|
-| Só uma lembrança | Minha avó dizia que o pai dela chegou de navio. Não sei o ano nem o porto. Por onde começo? |
-| Tenho uma certidão | Quem aparece como mãe neste trecho? Transcreva a linha, marque o que estiver ilegível e explique o que dá para concluir. |
-| Tenho uma árvore | Minha árvore liga Eva a Luzia. Pode conferir a fonte desse vínculo e deixar uma nota curta para eu retomar? |
+**Só tenho uma lembrança**
 
-Se o assistente não abrir um link, cole o trecho ou anexe um recorte autorizado. Se tiver só uma referência, diga o que sabe sobre o livro, a folha ou o ato.
+> Na minha família, [quem contou] dizia que [relato]. Por onde começo a verificar essa história?
 
-### Experimente sem enviar documentos
+**Quero encontrar um registro**
 
-Copie o pedido abaixo. Ele já contém os dados necessários da [família fictícia do Vale](../../exemplo/familia.json).
+> Procuro o registro de [tipo de evento] de [nome] em [local], por volta de [ano]. Pesquise nos acervos online disponíveis. Cite as fontes que conseguiu consultar e indique onde continuar a busca.
 
-> Use só este exemplo fictício, sem internet. Na leitura do casamento de 1907, livro B, folha 17, o noivo assina João e outra pessoa escreve Joannes na margem. A família diz que Luzia era mãe de Eva. Só uma inicial coincide e duas vizinhas se chamavam Luzia Ribeiro. Por que as duas grafias estão na mesma ficha? Qual Luzia era a mãe? Deixe uma nota para retomar.
+**Tenho uma certidão**
 
-**Uma resposta possível**
+> Na certidão de [nome], quero esclarecer [dúvida]. Transcreva o trecho relevante, marque o que estiver ilegível e explique o que o documento comprova.
 
-Segundo a leitura do casamento de 1907 (livro B, folha 17), João assinou e outra mão escreveu Joannes na margem. É um único ato. A amostra não inclui a imagem, e a grafia de nascimento continua em aberto. A inicial não distingue as duas Luzias.
+**Encontrei duas grafias**
 
-**Nota para retomar** · Só o relato e uma inicial ligam Eva a Luzia. Guarde o vínculo como pista. Procure o nascimento de Eva e compare os avós maternos, o endereço e o declarante com o que se sabe das duas famílias.
+> No registro de [evento, local e ano], a assinatura diz “[grafia na assinatura]” e a margem traz “[grafia na margem]”. Como registro as duas formas? Que outro documento pode esclarecer a diferença?
+
+**Quero conferir um parentesco**
+
+> Minha árvore indica que [pessoa A] era [parentesco] de [pessoa B]. A fonte é [trecho ou referência]. O que sustenta esse vínculo? Como distinguir pessoas com o mesmo nome? Deixe uma nota com o próximo passo.
+
+Para buscas online, use apenas dados públicos necessários à pesquisa. Se o assistente não conseguir abrir um registro, indique o livro e a folha ou envie um recorte autorizado.
 
 ### Onde usar a skill
 
@@ -51,7 +53,7 @@ Segundo a leitura do casamento de 1907 (livro B, folha 17), João assinou e outr
 
 ## Oficina offline
 
-**Novo em 4.4** · Abra **Pesquisa → Investigar**. Na família do Vale, selecione João e compare as grafias sugeridas com a assinatura do casamento. Em sua árvore, filtre por nome ou ID para revisar citações contrárias, datas incompatíveis e possíveis homônimos. A oficina mostra até 300 itens e mantém todas as fichas originais. Confira o [guia de imigração](../../referencias/imigracao.md) para Alemanha, Itália, Portugal e Polônia.
+**Novo em 4.4** · Abra **Pesquisa → Investigar**. Na demonstração com os [dados da família do Vale](../../exemplo/familia.json), selecione João e compare as grafias sugeridas com a assinatura do casamento. Em sua árvore, filtre por nome ou ID para revisar citações contrárias, datas incompatíveis e possíveis homônimos. A oficina mostra até 300 itens e mantém todas as fichas originais. Confira o [guia de imigração](../../referencias/imigracao.md) para Alemanha, Itália, Portugal e Polônia.
 
 Use **Preparar campanha** para levar a dúvida à pesquisa. Complete local, período e ramo. Em **Campanhas → Investigar em paralelo**, confira o que pode avançar junto e as alternativas para bloqueios. Distribua só os recortes autorizados. A oficina organiza a fila localmente, sem abrir sites ou iniciar agentes.
 
