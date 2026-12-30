@@ -132,8 +132,8 @@ jobs:
           - {os: ubuntu-24.04, motor: webkit}
           - {os: windows-2025, motor: chrome}
           - {os: windows-2025, motor: firefox}
-          - {os: macos-latest, motor: chrome}
-          - {os: macos-latest, motor: webkit}
+          - {os: macos-26-intel, motor: chrome}
+          - {os: macos-26-intel, motor: webkit}
     env:
       MOTOR: ${{ matrix.motor }}
     steps:
